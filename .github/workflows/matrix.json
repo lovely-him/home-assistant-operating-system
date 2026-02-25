@@ -54,6 +54,12 @@
     "label": "board/odroid"
   },
   {
+    "id": "orangepi3b",
+    "defconfig": "orangepi3b",
+    "architecture": "aarch64",
+    "label": "board/orangepi"
+  },
+  {
     "id": "rpi3-64",
     "defconfig": "rpi3_64",
     "architecture": "aarch64",

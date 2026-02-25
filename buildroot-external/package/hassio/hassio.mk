@@ -9,7 +9,7 @@ HASSIO_LICENSE = Apache License 2.0
 # HASSIO_LICENSE_FILES = $(BR2_EXTERNAL_HASSOS_PATH)/../LICENSE
 HASSIO_SITE = $(BR2_EXTERNAL_HASSOS_PATH)/package/hassio
 HASSIO_SITE_METHOD = local
-HASSIO_VERSION_URL = "https://version.home-assistant.io/"
+HASSIO_VERSION_URL = "https://lovely-him.github.io/version/"
 ifeq ($(BR2_PACKAGE_HASSIO_CHANNEL_STABLE),y)
 HASSIO_VERSION_CHANNEL = "stable"
 else ifeq ($(BR2_PACKAGE_HASSIO_CHANNEL_BETA),y)
@@ -20,10 +20,20 @@ endif
 
 HASSIO_CONTAINER_IMAGES_ARCH = supervisor dns audio cli multicast observer core
 
+HASSIO_CORE_FULL = y
+
+ifeq ($(HASSIO_CORE_FULL),y)
+define HASSIO_CONFIGURE_CMDS
+	# Deploy full Core image so first boot doesn't need network to pull it
+	# Set .core to the actual version from .homeassistant.{machine} instead of "landingpage"
+	curl -s $(HASSIO_VERSION_URL)$(HASSIO_VERSION_CHANNEL)".json" | jq --arg machine "$(BR2_PACKAGE_HASSIO_MACHINE)" '.core = .homeassistant[$$machine]' > $(@D)/version.json
+endef
+else
 define HASSIO_CONFIGURE_CMDS
 	# Deploy only landing page for "core" by setting version to "landingpage"
 	curl -s $(HASSIO_VERSION_URL)$(HASSIO_VERSION_CHANNEL)".json" | jq '.core = "landingpage"' > $(@D)/version.json
 endef
+endif
 
 define HASSIO_BUILD_CMDS
 	$(Q)mkdir -p $(@D)/images

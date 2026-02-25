@@ -10,3 +10,4 @@ output*/
 
 # vscode generated files
 .vscode*
+.claude/settings.local.json

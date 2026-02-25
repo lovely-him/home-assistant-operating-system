@@ -1,0 +1,2474 @@
+DDR Version V1.10 20210810
+ln
+ddrconfig:7
+LPDDR4X, 324MHz
+BW=32 Col=10 Bk=8 CS0 Row=17 CS1 Row=17 CS=2 Die BW=8 Size=8192MB
+tdqss: cs0 dqs0: 48ps, dqs1: -48ps, dqs2: 48ps, dqs3: -72ps,
+tdqss: cs1 dqs0: 48ps, dqs1: -48ps, dqs2: 24ps, dqs3: -24ps,
+
+change to: 324MHz
+PHY drv:clk:36,ca:36,DQ:29,odt:60
+vrefinner:16%, vrefout:41%
+dram drv:40,odt:0
+clk skew:0x60
+
+change to: 528MHz
+PHY drv:clk:36,ca:36,DQ:29,odt:60
+vrefinner:16%, vrefout:41%
+dram drv:40,odt:0
+clk skew:0x58
+
+change to: 780MHz
+PHY drv:clk:36,ca:36,DQ:29,odt:60
+vrefinner:16%, vrefout:41%
+dram drv:40,odt:0
+clk skew:0x58
+
+change to: 1056MHz(final freq)
+PHY drv:clk:36,ca:36,DQ:29,odt:60
+vrefinner:16%, vrefout:22%
+dram drv:40,odt:80
+vref_ca:00000071
+clk skew:0x32
+cs 0:
+the read training result:
+DQS0:0x43, DQS1:0x42, DQS2:0x45, DQS3:0x40,
+min  :0x11  0xf 0x11  0xf  0x2  0x6  0x5  0x6 , 0x8  0x8  0x5  0x1  0xa 0x12 0x11 0x11 ,
+       0x2  0x1  0xe  0xe  0x9  0xa  0xa  0x8 , 0x7  0x7  0xa  0x2  0xe  0xe  0xe  0xa ,
+mid  :0x2a 0x29 0x2b 0x2b 0x1e 0x1e 0x20 0x22 ,0x25 0x25 0x22 0x20 0x27 0x2e 0x2f 0x2e ,
+      0x1f 0x1f 0x2b 0x2a 0x26 0x27 0x26 0x26 ,0x24 0x22 0x26 0x1c 0x29 0x2a 0x2a 0x27 ,
+max  :0x43 0x43 0x46 0x48 0x3b 0x37 0x3c 0x3e ,0x43 0x42 0x3f 0x3f 0x44 0x4b 0x4e 0x4c ,
+      0x3c 0x3d 0x49 0x47 0x44 0x44 0x43 0x44 ,0x42 0x3e 0x43 0x37 0x45 0x47 0x46 0x44 ,
+range:0x32 0x34 0x35 0x39 0x39 0x31 0x37 0x38 ,0x3b 0x3a 0x3a 0x3e 0x3a 0x39 0x3d 0x3b ,
+      0x3a 0x3c 0x3b 0x39 0x3b 0x3a 0x39 0x3c ,0x3b 0x37 0x39 0x35 0x37 0x39 0x38 0x3a ,
+the write training result:
+DQS0:0x38, DQS1:0x2c, DQS2:0x38, DQS3:0x29,
+min  :0x58 0x5a 0x5b 0x5b 0x4e 0x4f 0x51 0x56 0x57 ,0x4b 0x4d 0x4a 0x47 0x4f 0x55 0x55 0x56 0x53 ,
+      0x4b 0x4b 0x56 0x54 0x53 0x53 0x56 0x54 0x57 ,0x48 0x4a 0x4b 0x44 0x4f 0x4f 0x4f 0x4e 0x4a ,
+mid  :0x74 0x75 0x76 0x76 0x67 0x68 0x6b 0x6f 0x70 ,0x68 0x63 0x62 0x61 0x67 0x6e 0x6f 0x70 0x6c ,
+      0x66 0x64 0x71 0x71 0x6d 0x6c 0x6e 0x6e 0x6f ,0x65 0x5f 0x65 0x5d 0x6a 0x6a 0x68 0x69 0x62 ,
+max  :0x91 0x90 0x92 0x91 0x81 0x81 0x85 0x89 0x8a ,0x85 0x7a 0x7b 0x7b 0x80 0x87 0x89 0x8b 0x86 ,
+      0x82 0x7d 0x8c 0x8f 0x87 0x85 0x87 0x88 0x88 ,0x82 0x75 0x80 0x77 0x85 0x85 0x81 0x85 0x7b ,
+range:0x39 0x36 0x37 0x36 0x33 0x32 0x34 0x33 0x33 ,0x3a 0x2d 0x31 0x34 0x31 0x32 0x34 0x35 0x33 ,
+      0x37 0x32 0x36 0x3b 0x34 0x32 0x31 0x34 0x31 ,0x3a 0x2b 0x35 0x33 0x36 0x36 0x32 0x37 0x31 ,
+cs 1:
+the read training result:
+DQS0:0x44, DQS1:0x43, DQS2:0x46, DQS3:0x3f,
+min  :0x11  0xf 0x11 0x10  0x2  0x6  0x4  0x7 , 0x8  0x8  0x5  0x2  0xa 0x12 0x11 0x12 ,
+       0x2  0x1  0xf  0xf  0xa  0xb  0xb  0x8 , 0x7  0x6  0x8  0x1  0xd  0xd  0xc  0x9 ,
+mid  :0x2b 0x29 0x2c 0x2c 0x1f 0x20 0x21 0x23 ,0x25 0x24 0x21 0x20 0x28 0x2e 0x2f 0x2f ,
+      0x1e 0x1d 0x2a 0x29 0x25 0x26 0x26 0x25 ,0x23 0x21 0x25 0x1a 0x27 0x28 0x27 0x25 ,
+max  :0x45 0x44 0x47 0x49 0x3c 0x3a 0x3e 0x3f ,0x43 0x40 0x3e 0x3e 0x46 0x4b 0x4e 0x4c ,
+      0x3a 0x39 0x46 0x44 0x40 0x42 0x41 0x42 ,0x3f 0x3c 0x42 0x34 0x42 0x44 0x43 0x41 ,
+range:0x34 0x35 0x36 0x39 0x3a 0x34 0x3a 0x38 ,0x3b 0x38 0x39 0x3c 0x3c 0x39 0x3d 0x3a ,
+      0x38 0x38 0x37 0x35 0x36 0x37 0x36 0x3a ,0x38 0x36 0x3a 0x33 0x35 0x37 0x37 0x38 ,
+the write training result:
+DQS0:0x38, DQS1:0x2c, DQS2:0x38, DQS3:0x29,
+min  :0x59 0x5b 0x5c 0x5b 0x4f 0x50 0x52 0x58 0x57 ,0x4b 0x4b 0x48 0x46 0x4e 0x53 0x53 0x54 0x51 ,
+      0x48 0x49 0x54 0x52 0x51 0x51 0x53 0x52 0x56 ,0x4e 0x4e 0x50 0x4b 0x55 0x54 0x54 0x55 0x4f ,
+mid  :0x75 0x76 0x77 0x76 0x68 0x69 0x6b 0x71 0x71 ,0x67 0x63 0x60 0x5f 0x67 0x6d 0x6d 0x70 0x6c ,
+      0x64 0x62 0x6f 0x6f 0x6b 0x6a 0x6c 0x6b 0x6e ,0x6a 0x69 0x6a 0x65 0x6f 0x6f 0x6e 0x6f 0x68 ,
+max  :0x92 0x91 0x93 0x92 0x82 0x82 0x85 0x8a 0x8c ,0x84 0x7b 0x78 0x79 0x80 0x87 0x88 0x8c 0x87 ,
+      0x81 0x7c 0x8a 0x8d 0x86 0x84 0x85 0x85 0x86 ,0x86 0x84 0x84 0x80 0x8a 0x8b 0x89 0x89 0x82 ,
+range:0x39 0x36 0x37 0x37 0x33 0x32 0x33 0x32 0x35 ,0x39 0x30 0x30 0x33 0x32 0x34 0x35 0x38 0x36 ,
+      0x39 0x33 0x36 0x3b 0x35 0x33 0x32 0x33 0x30 ,0x38 0x36 0x34 0x35 0x35 0x37 0x35 0x34 0x33 ,
+CA Training result:
+cs:0 min  :0x40 0x3f 0x3c 0x3a 0x3a 0x38 0x3f ,0x41 0x3f 0x3a 0x38 0x3c 0x38 0x3d ,
+cs:0 mid  :0x80 0x7f 0x7a 0x7a 0x79 0x78 0x70 ,0x80 0x7d 0x7a 0x78 0x79 0x76 0x6e ,
+cs:0 max  :0xc1 0xbf 0xb8 0xba 0xb8 0xb8 0xa2 ,0xc0 0xbc 0xbb 0xb8 0xb7 0xb5 0xa0 ,
+cs:0 range:0x81 0x80 0x7c 0x80 0x7e 0x80 0x63 ,0x7f 0x7d 0x81 0x80 0x7b 0x7d 0x63 ,
+cs:1 min  :0x3e 0x44 0x39 0x40 0x3a 0x3e 0x3e ,0x3f 0x44 0x38 0x3f 0x3a 0x3d 0x40 ,
+cs:1 mid  :0x82 0x80 0x7b 0x7b 0x7a 0x79 0x73 ,0x83 0x80 0x7c 0x7a 0x7c 0x79 0x73 ,
+cs:1 max  :0xc6 0xbc 0xbd 0xb6 0xba 0xb5 0xa9 ,0xc7 0xbd 0xc1 0xb6 0xbe 0xb6 0xa6 ,
+cs:1 range:0x88 0x78 0x84 0x76 0x80 0x77 0x6b ,0x88 0x79 0x89 0x77 0x84 0x79 0x66 ,
+out
+U-Boot SPL board init
+U-Boot SPL 2017.09-orangepi (Apr 28 2024 - 10:26:42)
+Trying to boot from MMC1
+No misc partition
+Trying fit image at 0x4000 sector
+## Verified-boot: 0
+## Checking atf-1 0x00040000 ... sha256(0d5225a4ab...) + OK
+## Checking u-boot 0x00a00000 ... sha256(70bfd7d923...) + OK
+## Checking fdt-1 0x00abd0b8 ... sha256(2bc08ffc1d...) + OK
+## Checking atf-2 0x00069000 ... sha256(6ede7a3b44...) + OK
+## Checking atf-3 0x0006b000 ... sha256(fde0ef262b...) + OK
+## Checking atf-4 0xfdcc1000 ... sha256(3e94d16e6a...) + OK
+## Checking atf-5 0xfdcce000 ... sha256(c9eb312bf2...) + OK
+## Checking atf-6 0xfdcd0000 ... sha256(befba422b8...) + OK
+Jumping to U-Boot(0x00a00000) via ARM Trusted Firmware(0x00040000)
+Total: 696.87 ms
+
+INFO:    Preloader serial: 2
+NOTICE:  BL31: v2.3():v2.3-607-gbf602aff1:cl
+NOTICE:  BL31: Built : 10:16:03, Jun  5 2023
+INFO:    GICv3 without legacy support detected.
+INFO:    ARM GICv3 driver initialized in EL3
+INFO:    pmu v1 is valid 220114
+INFO:    dfs DDR fsp_param[0].freq_mhz= 1056MHz
+INFO:    dfs DDR fsp_param[1].freq_mhz= 324MHz
+INFO:    dfs DDR fsp_param[2].freq_mhz= 528MHz
+INFO:    dfs DDR fsp_param[3].freq_mhz= 780MHz
+INFO:    Using opteed sec cpu_context!
+INFO:    boot cpu mask: 0
+INFO:    BL31: Initializing runtime services
+WARNING: No OPTEE provided by BL2 boot loader, Booting device without OPTEE initialization. SMC`s destined for OPTEE will return SMC_UNK
+ERROR:   Error initializing runtime service opteed_fast
+INFO:    BL31: Preparing for EL3 exit to normal world
+INFO:    Entry point address = 0xa00000
+INFO:    SPSR = 0x3c9
+
+
+U-Boot 2025.01 (Feb 21 2026 - 17:03:32 +0000)
+
+DRAM:  8 GiB (effective 7.7 GiB)
+PMIC:  RK809 (on=0x80, off=0x08)
+Core:  317 devices, 30 uclasses, devicetree: separate
+MMC:   mmc@fe2b0000: 1, mmc@fe2c0000: 2, mmc@fe310000: 0
+Loading Environment from nowhere... OK
+In:    serial@fe660000
+Out:   serial@fe660000
+Err:   serial@fe660000
+Model: Xunlong Orange Pi 3B
+Net:   No ethernet found.
+Scanning for bootflows in all bootdevs
+Seq  Method       State   Uclass    Part  Name                      Filename
+---  -----------  ------  --------  ----  ------------------------  ----------------
+Scanning bootdev 'mmc@fe2b0000.bootdev':
+  0  script       ready   mmc          2  mmc@fe2b0000.bootdev.part /boot.scr
+** Booting bootflow 'mmc@fe2b0000.bootdev.part_2' with script
+switch to partitions #0, OK
+mmc1 is current device
+loading env...
+MMC read: dev # 1, block # 1212416, count 64 ... 64 blocks read: OK
+## Error: bad CRC, import failed
+1 bytes read in 1 ms (1000 Bytes/s)
+84 bytes read in 1 ms (82 KiB/s)
+Loading standard device tree rk3566-orangepi-3b-v2.1.dtb
+114305 bytes read in 12 ms (9.1 MiB/s)
+Working FDT set to 12000000
+Trying to boot slot A, 2 attempts remaining. Loading kernel ...
+29776384 bytes read in 1622 ms (17.5 MiB/s)
+storing env...
+MMC write: dev # 1, block # 1212416, count 64 ... 64 blocks written: OK
+Starting kernel
+## Flattened Device Tree blob at 12000000
+   Booting using the fdt blob at 0x12000000
+Working FDT set to 12000000
+   Loading Device Tree to 00000000ece6f000, end 00000000ecef3fff ... OK
+Working FDT set to ece6f000
+
+Starting kernel ...
+
+[    0.000000] Booting Linux on physical CPU 0x0000000000 [0x412fd050]
+[    0.000000] Linux version 6.12.67-haos (builder@2d49f7234370) (aarch64-buildroot-linux-gnu-gcc.br_real (Buildroot 2024.08-rc1-4302-g606ff05398) 13.4.0, GNU ld (GNU Binutils) 2.43.1) #1 SMP PREEMPT Sat Feb 21 16:51:40 UTC 2026
+[    0.000000] KASLR enabled
+[    0.000000] Machine model: Xunlong Orange Pi 3B v2.1
+[    0.000000] earlycon: uart8250 at MMIO32 0x00000000fe660000 (options '')
+[    0.000000] printk: legacy bootconsole [uart8250] enabled
+[    0.000000] efi: UEFI not found.
+[    0.000000] OF: reserved mem: Reserved memory: No reserved-memory node in the DT
+[    0.000000] Zone ranges:
+[    0.000000]   DMA      [mem 0x0000000000200000-0x00000000ffffffff]
+[    0.000000]   DMA32    empty
+[    0.000000]   Normal   [mem 0x0000000100000000-0x00000001ffffffff]
+[    0.000000] Movable zone start for each node
+[    0.000000] Early memory node ranges
+[    0.000000]   node   0: [mem 0x0000000000200000-0x00000000efffffff]
+[    0.000000]   node   0: [mem 0x0000000100000000-0x00000001ffffffff]
+[    0.000000] Initmem setup node 0 [mem 0x0000000000200000-0x00000001ffffffff]
+[    0.000000] On node 0, zone DMA: 512 pages in unavailable ranges
+[    0.000000] cma: Reserved 384 MiB at 0x00000000d4e00000 on node -1
+[    0.000000] psci: probing for conduit method from DT.
+[    0.000000] psci: PSCIv1.1 detected in firmware.
+[    0.000000] psci: Using standard PSCI v0.2 function IDs
+[    0.000000] psci: MIGRATE_INFO_TYPE not supported.
+[    0.000000] psci: SMC Calling Convention v1.2
+[    0.000000] percpu: Embedded 24 pages/cpu s60312 r8192 d29800 u98304
+[    0.000000] Detected VIPT I-cache on CPU0
+[    0.000000] CPU features: detected: GIC system register CPU interface
+[    0.000000] CPU features: detected: Virtualization Host Extensions
+[    0.000000] CPU features: kernel page table isolation forced ON by KASLR
+[    0.000000] CPU features: detected: Kernel page table isolation (KPTI)
+[    0.000000] CPU features: detected: ARM errata 1165522, 1319367, or 1530923
+[    0.000000] alternatives: applying boot alternatives
+[    0.000000] Kernel command line: zram.enabled=1 zram.num_devices=3 systemd.machine_id= fsck.repair=yes systemd.condition-first-boot=true root=PARTUUID=8d3d53e3-6d49-4c38-8349-aff6859e82fd ro rootwait rauc.slot=A console=tty0 console=ttyS2,1500000n8 loglevel=7 earlycon=uart8250,mmio32,0xfe660000
+[    0.000000] Dentry cache hash table entries: 1048576 (order: 11, 8388608 bytes, linear)
+[    0.000000] Inode-cache hash table entries: 524288 (order: 10, 4194304 bytes, linear)
+[    0.000000] Built 1 zonelists, mobility grouping on.  Total pages: 2031104
+[    0.000000] mem auto-init: stack:all(zero), heap alloc:on, heap free:off
+[    0.000000] software IO TLB: area num 4.
+[    0.000000] software IO TLB: mapped [mem 0x00000000d0e00000-0x00000000d4e00000] (64MB)
+[    0.000000] SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=4, Nodes=1
+[    0.000000] rcu: Preemptible hierarchical RCU implementation.
+[    0.000000] rcu:     RCU restricting CPUs from NR_CPUS=8 to nr_cpu_ids=4.
+[    0.000000]  Trampoline variant of Tasks RCU enabled.
+[    0.000000]  Tracing variant of Tasks RCU enabled.
+[    0.000000] rcu: RCU calculated value of scheduler-enlistment delay is 10 jiffies.
+[    0.000000] rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=4
+[    0.000000] RCU Tasks: Setting shift to 2 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=4.
+[    0.000000] RCU Tasks Trace: Setting shift to 2 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=4.
+[    0.000000] NR_IRQS: 64, nr_irqs: 64, preallocated irqs: 0
+[    0.000000] GICv3: GIC: Using split EOI/Deactivate mode
+[    0.000000] GICv3: 320 SPIs implemented
+[    0.000000] GICv3: 0 Extended SPIs implemented
+[    0.000000] GICv3: MBI range [296:319]
+[    0.000000] GICv3: Using MBI frame 0x00000000fd410000
+[    0.000000] Root IRQ handler: gic_handle_irq
+[    0.000000] GICv3: GICv3 features: 16 PPIs
+[    0.000000] GICv3: GICD_CTRL.DS=0, SCR_EL3.FIQ=1
+[    0.000000] GICv3: CPU0: found redistributor 0 region 0:0x00000000fd460000
+[    0.000000] ITS: No ITS available, not enabling LPIs
+[    0.000000] rcu: srcu_init: Setting srcu_struct sizes based on contention.
+[    0.000000] arch_timer: cp15 timer(s) running at 24.00MHz (phys).
+[    0.000000] clocksource: arch_sys_counter: mask: 0xffffffffffffff max_cycles: 0x588fe9dc0, max_idle_ns: 440795202592 ns
+[    0.000001] sched_clock: 56 bits at 24MHz, resolution 41ns, wraps every 4398046511097ns
+[    0.003179] Console: colour dummy device 80x25
+[    0.003640] printk: legacy console [tty0] enabled
+[    0.004840] Calibrating delay loop (skipped), value calculated using timer frequency.. 48.00 BogoMIPS (lpj=240000)
+[    0.005883] pid_max: default: 32768 minimum: 301
+[    0.010606] LSM: initializing lsm=lockdown,capability,apparmor
+[    0.013207] AppArmor: AppArmor initialized
+[    0.014711] Mount-cache hash table entries: 16384 (order: 5, 131072 bytes, linear)
+[    0.015519] Mountpoint-cache hash table entries: 16384 (order: 5, 131072 bytes, linear)
+[    0.023519] rcu: Hierarchical SRCU implementation.
+[    0.024040] rcu:     Max phase no-delay instances is 1000.
+[    0.025034] Timer migration: 1 hierarchy levels; 8 children per group; 1 crossnode level
+[    0.031164] EFI services will not be available.
+[    0.032321] smp: Bringing up secondary CPUs ...
+[    0.033806] Detected VIPT I-cache on CPU1
+[    0.033919] GICv3: CPU1: found redistributor 100 region 0:0x00000000fd480000
+[    0.033985] CPU1: Booted secondary processor 0x0000000100 [0x412fd050]
+[    0.035164] Detected VIPT I-cache on CPU2
+[    0.035259] GICv3: CPU2: found redistributor 200 region 0:0x00000000fd4a0000
+[    0.035310] CPU2: Booted secondary processor 0x0000000200 [0x412fd050]
+[    0.036451] Detected VIPT I-cache on CPU3
+[    0.036540] GICv3: CPU3: found redistributor 300 region 0:0x00000000fd4c0000
+[    0.036588] CPU3: Booted secondary processor 0x0000000300 [0x412fd050]
+[    0.036761] smp: Brought up 1 node, 4 CPUs
+[    0.042528] SMP: Total of 4 processors activated.
+[    0.043010] CPU: All CPU(s) started at EL2
+[    0.043427] CPU features: detected: 32-bit EL0 Support
+[    0.043942] CPU features: detected: 32-bit EL1 Support
+[    0.044460] CPU features: detected: Data cache clean to the PoU not required for I/D coherence
+[    0.045318] CPU features: detected: Common not Private translations
+[    0.045943] CPU features: detected: CRC32 instructions
+[    0.046466] CPU features: detected: RCpc load-acquire (LDAPR)
+[    0.047043] CPU features: detected: LSE atomic instructions
+[    0.047601] CPU features: detected: Privileged Access Never
+[    0.048158] CPU features: detected: RAS Extension Support
+[    0.048755] CPU features: detected: Speculative Store Bypassing Safe (SSBS)
+[    0.049540] alternatives: applying system-wide alternatives
+[    0.055379] Memory: 7474472K/8124416K available (16960K kernel code, 2582K rwdata, 7104K rodata, 2304K init, 665K bss, 252456K reserved, 393216K cma-reserved)
+[    0.060355] devtmpfs: initialized
+[    0.085345] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 19112604462750000 ns
+[    0.086392] futex hash table entries: 1024 (order: 4, 65536 bytes, linear)
+[    0.100322] 2G module region forced by RANDOMIZE_MODULE_REGION_FULL
+[    0.101019] 0 pages in range for non-PLT usage
+[    0.101028] 516832 pages in range for PLT usage
+[    0.103066] pinctrl core: initialized pinctrl subsystem
+[    0.105083] DMI not present or invalid.
+[    0.110323] NET: Registered PF_NETLINK/PF_ROUTE protocol family
+[    0.113395] DMA: preallocated 1024 KiB GFP_KERNEL pool for atomic allocations
+[    0.114867] DMA: preallocated 1024 KiB GFP_KERNEL|GFP_DMA pool for atomic allocations
+[    0.116764] DMA: preallocated 1024 KiB GFP_KERNEL|GFP_DMA32 pool for atomic allocations
+[    0.117656] audit: initializing netlink subsys (disabled)
+[    0.118582] audit: type=2000 audit(0.110:1): state=initialized audit_enabled=0 res=1
+[    0.119931] thermal_sys: Registered thermal governor 'fair_share'
+[    0.119945] thermal_sys: Registered thermal governor 'bang_bang'
+[    0.120567] thermal_sys: Registered thermal governor 'step_wise'
+[    0.121170] thermal_sys: Registered thermal governor 'user_space'
+[    0.121772] thermal_sys: Registered thermal governor 'power_allocator'
+[    0.122469] cpuidle: using governor ladder
+[    0.123593] cpuidle: using governor menu
+[    0.124724] hw-breakpoint: found 6 breakpoint and 4 watchpoint registers.
+[    0.125630] ASID allocator initialised with 32768 entries
+[    0.127459] Serial: AMBA PL011 UART driver
+[    0.145565] /vop@fe040000: Fixed dependency cycle(s) with /hdmi@fe0a0000
+[    0.146385] /hdmi@fe0a0000: Fixed dependency cycle(s) with /vop@fe040000
+[    0.153439] /pcie@fe260000: Fixed dependency cycle(s) with /pcie@fe260000/legacy-interrupt-controller
+[    0.179113] gpio gpiochip0: Static allocation of GPIO base is deprecated, use dynamic allocation.
+[    0.180747] rockchip-gpio fdd60000.gpio: probed /pinctrl/gpio@fdd60000
+[    0.181917] gpio gpiochip1: Static allocation of GPIO base is deprecated, use dynamic allocation.
+[    0.183204] rockchip-gpio fe740000.gpio: probed /pinctrl/gpio@fe740000
+[    0.184415] gpio gpiochip2: Static allocation of GPIO base is deprecated, use dynamic allocation.
+[    0.185718] rockchip-gpio fe750000.gpio: probed /pinctrl/gpio@fe750000
+[    0.186822] gpio gpiochip3: Static allocation of GPIO base is deprecated, use dynamic allocation.
+[    0.188092] rockchip-gpio fe760000.gpio: probed /pinctrl/gpio@fe760000
+[    0.189320] gpio gpiochip4: Static allocation of GPIO base is deprecated, use dynamic allocation.
+[    0.190676] rockchip-gpio fe770000.gpio: probed /pinctrl/gpio@fe770000
+[    0.193651] /hdmi@fe0a0000: Fixed dependency cycle(s) with /hdmi-con
+[    0.194400] /hdmi-con: Fixed dependency cycle(s) with /hdmi@fe0a0000
+[    0.202125] HugeTLB: registered 1.00 GiB page size, pre-allocated 0 pages
+[    0.202836] HugeTLB: 0 KiB vmemmap can be freed for a 1.00 GiB page
+[    0.203468] HugeTLB: registered 32.0 MiB page size, pre-allocated 0 pages
+[    0.204145] HugeTLB: 0 KiB vmemmap can be freed for a 32.0 MiB page
+[    0.204773] HugeTLB: registered 2.00 MiB page size, pre-allocated 0 pages
+[    0.205451] HugeTLB: 0 KiB vmemmap can be freed for a 2.00 MiB page
+[    0.206079] HugeTLB: registered 64.0 KiB page size, pre-allocated 0 pages
+[    0.206755] HugeTLB: 0 KiB vmemmap can be freed for a 64.0 KiB page
+[    0.210687] cryptd: max_cpu_qlen set to 1000
+[    0.213983] ACPI: Interpreter disabled.
+[    0.215649] iommu: Default domain type: Translated
+[    0.216169] iommu: DMA domain TLB invalidation policy: strict mode
+[    0.218863] SCSI subsystem initialized
+[    0.220063] usbcore: registered new interface driver usbfs
+[    0.220678] usbcore: registered new interface driver hub
+[    0.221264] usbcore: registered new device driver usb
+[    0.222302] mc: Linux media interface: v0.10
+[    0.222847] videodev: Linux video capture interface: v2.00
+[    0.223461] pps_core: LinuxPPS API ver. 1 registered
+[    0.223967] pps_core: Software ver. 5.3.6 - Copyright 2005-2007 Rodolfo Giometti <giometti@linux.it>
+[    0.224895] PTP clock support registered
+[    0.225947] EDAC MC: Ver: 3.0.0
+[    0.226818] scmi_core: SCMI protocol bus registered
+[    0.228130] FPGA manager framework
+[    0.229944] NetLabel: Initializing
+[    0.230306] NetLabel:  domain hash size = 128
+[    0.230748] NetLabel:  protocols = UNLABELED CIPSOv4 CALIPSO
+[    0.231412] NetLabel:  unlabeled traffic allowed by default
+[    0.232272] vgaarb: loaded
+[    0.233559] clocksource: Switched to clocksource arch_sys_counter
+[    0.237003] VFS: Disk quotas dquot_6.6.0
+[    0.237592] VFS: Dquot-cache hash table entries: 512 (order 0, 4096 bytes)
+[    0.239666] AppArmor: AppArmor Filesystem Enabled
+[    0.240265] pnp: PnP ACPI: disabled
+[    0.256551] NET: Registered PF_INET protocol family
+[    0.257592] IP idents hash table entries: 131072 (order: 8, 1048576 bytes, linear)
+[    0.267695] tcp_listen_portaddr_hash hash table entries: 4096 (order: 4, 65536 bytes, linear)
+[    0.268818] Table-perturb hash table entries: 65536 (order: 6, 262144 bytes, linear)
+[    0.269785] TCP established hash table entries: 65536 (order: 7, 524288 bytes, linear)
+[    0.271749] TCP bind hash table entries: 65536 (order: 9, 2097152 bytes, linear)
+[    0.274795] TCP: Hash tables configured (established 65536 bind 65536)
+[    0.276286] MPTCP token hash table entries: 8192 (order: 6, 196608 bytes, linear)
+[    0.277461] UDP hash table entries: 4096 (order: 5, 131072 bytes, linear)
+[    0.278342] UDP-Lite hash table entries: 4096 (order: 5, 131072 bytes, linear)
+[    0.279635] NET: Registered PF_UNIX/PF_LOCAL protocol family
+[    0.280252] NET: Registered PF_XDP protocol family
+[    0.280755] PCI: CLS 0 bytes, default 64
+[    0.287858] kvm [1]: nv: 554 coarse grained trap handlers
+[    0.289041] kvm [1]: IPA Size Limit: 40 bits
+[    0.289558] kvm [1]: GICv3: no GICV resource entry
+[    0.290048] kvm [1]: disabling GICv2 emulation
+[    0.290532] kvm [1]: GIC system register CPU interface enabled
+[    0.291159] kvm [1]: vgic interrupt IRQ9
+[    0.291609] kvm [1]: VHE mode initialized successfully
+[    0.295473] Initialise system trusted keyrings
+[    0.296012] Key type blacklist registered
+[    0.296814] workingset: timestamp_bits=46 max_order=21 bucket_order=0
+[    0.297540] zbud: loaded
+[    0.307582] squashfs: version 4.0 (2009/01/31) Phillip Lougher
+[    0.311885] fuse: init (API version 7.41)
+[    0.319375] integrity: Platform Keyring initialized
+[    0.397001] Key type asymmetric registered
+[    0.397433] Asymmetric key parser 'x509' registered
+[    0.398177] Block layer SCSI generic (bsg) driver version 0.4 loaded (major 242)
+[    0.399246] io scheduler mq-deadline registered
+[    0.399716] io scheduler kyber registered
+[    0.400361] io scheduler bfq registered
+[    0.420818] ledtrig-cpu: registered to indicate activity on CPUs
+[    0.432242] dma-pl330 fe530000.dma-controller: Loaded driver for PL330 DMAC-241330
+[    0.433040] dma-pl330 fe530000.dma-controller:       DBUFF-128x8bytes Num_Chans-8 Num_Peri-32 Num_Events-16
+[    0.437372] dma-pl330 fe550000.dma-controller: Loaded driver for PL330 DMAC-241330
+[    0.438155] dma-pl330 fe550000.dma-controller:       DBUFF-128x8bytes Num_Chans-8 Num_Peri-32 Num_Events-16
+[    0.451565] Serial: 8250/16550 driver, 8 ports, IRQ sharing enabled
+[    0.459199] fe650000.serial: ttyS1 at MMIO 0xfe650000 (irq = 25, base_baud = 1500000) is a 16550A
+[    0.460634] serial serial0: tty port ttyS1 registered
+[    0.462851] fe660000.serial: ttyS2 at MMIO 0xfe660000 (irq = 26, base_baud = 1500000) is a 16550A
+[    0.464190] printk: legacy console [ttyS2] enabled
+[    0.464190] printk: legacy console [ttyS2] enabled
+[    0.465112] printk: legacy bootconsole [uart8250] disabled
+[    0.465112] printk: legacy bootconsole [uart8250] disabled
+[    0.485652] Serial: AMBA driver
+[    0.501679] loop: module loaded
+[    0.502685] zram: Added device: zram0
+[    0.503785] zram: Added device: zram1
+[    0.504758] zram: Added device: zram2
+[    0.515070] tun: Universal TUN/TAP device driver, 1.6
+[    0.516653] thunder_xcv, ver 1.0
+[    0.517056] thunder_bgx, ver 1.0
+[    0.517424] nicpf, ver 1.0
+[    0.518608] hns3: Hisilicon Ethernet Network Driver for Hip08 Family - version
+[    0.519271] hns3: Copyright (c) 2017 Huawei Corporation.
+[    0.519844] hclge is initializing
+[    0.522284] VFIO - User Level meta-driver version: 0.3
+[    0.534609] xhci-hcd xhci-hcd.0.auto: xHCI Host Controller
+[    0.535179] xhci-hcd xhci-hcd.0.auto: new USB bus registered, assigned bus number 1
+[    0.535964] ehci-platform fd800000.usb: EHCI Host Controller
+[    0.535989] ohci-platform fd840000.usb: Generic Platform OHCI controller
+[    0.536168] xhci-hcd xhci-hcd.0.auto: USB3 root hub has no ports
+[    0.536171] ehci-platform fd880000.usb: EHCI Host Controller
+[    0.536183] xhci-hcd xhci-hcd.0.auto: hcc params 0x0220fe64 hci version 0x110 quirks 0x0000808002000010
+[    0.536205] ehci-platform fd880000.usb: new USB bus registered, assigned bus number 2
+[    0.536285] xhci-hcd xhci-hcd.0.auto: irq 30, io mem 0xfcc00000
+[    0.536412] ehci-platform fd880000.usb: irq 33, io mem 0xfd880000
+[    0.536466] ohci-platform fd8c0000.usb: Generic Platform OHCI controller
+[    0.536506] ohci-platform fd8c0000.usb: new USB bus registered, assigned bus number 3
+[    0.536509] ehci-platform fd800000.usb: new USB bus registered, assigned bus number 4
+[    0.536687] ehci-platform fd800000.usb: irq 32, io mem 0xfd800000
+[    0.536825] usb usb1: New USB device found, idVendor=1d6b, idProduct=0002, bcdDevice= 6.12
+[    0.536844] usb usb1: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+[    0.536854] usb usb1: Product: xHCI Host Controller
+[    0.536863] usb usb1: Manufacturer: Linux 6.12.67-haos xhci-hcd
+[    0.536871] usb usb1: SerialNumber: xhci-hcd.0.auto
+[    0.537782] hub 1-0:1.0: USB hub found
+[    0.538362] ohci-platform fd8c0000.usb: irq 35, io mem 0xfd8c0000
+[    0.538987] hub 1-0:1.0: 1 port detected
+[    0.548258] ohci-platform fd840000.usb: new USB bus registered, assigned bus number 5
+[    0.548524] xhci-hcd xhci-hcd.1.auto: xHCI Host Controller
+[    0.549133] ohci-platform fd840000.usb: irq 34, io mem 0xfd840000
+[    0.549473] xhci-hcd xhci-hcd.1.auto: new USB bus registered, assigned bus number 6
+[    0.550945] xhci-hcd xhci-hcd.1.auto: hcc params 0x0220fe64 hci version 0x110 quirks 0x0000808002000010
+[    0.551869] xhci-hcd xhci-hcd.1.auto: irq 31, io mem 0xfd000000
+[    0.552659] xhci-hcd xhci-hcd.1.auto: xHCI Host Controller
+[    0.553179] xhci-hcd xhci-hcd.1.auto: new USB bus registered, assigned bus number 7
+[    0.554012] xhci-hcd xhci-hcd.1.auto: Host supports USB 3.0 SuperSpeed
+[    0.554893] usb usb6: New USB device found, idVendor=1d6b, idProduct=0002, bcdDevice= 6.12
+[    0.555653] usb usb6: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+[    0.556311] usb usb6: Product: xHCI Host Controller
+[    0.556759] usb usb6: Manufacturer: Linux 6.12.67-haos xhci-hcd
+[    0.557297] usb usb6: SerialNumber: xhci-hcd.1.auto
+[    0.558530] hub 6-0:1.0: USB hub found
+[    0.558939] hub 6-0:1.0: 1 port detected
+[    0.559930] usb usb7: We don't know the algorithms for LPM for this host, disabling LPM.
+[    0.560877] usb usb7: New USB device found, idVendor=1d6b, idProduct=0003, bcdDevice= 6.12
+[    0.561639] usb usb7: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+[    0.562296] usb usb7: Product: xHCI Host Controller
+[    0.562744] usb usb7: Manufacturer: Linux 6.12.67-haos xhci-hcd
+[    0.563281] usb usb7: SerialNumber: xhci-hcd.1.auto
+[    0.563611] ehci-platform fd880000.usb: USB 2.0 started, EHCI 1.00
+[    0.564479] hub 7-0:1.0: USB hub found
+[    0.564892] hub 7-0:1.0: 1 port detected
+[    0.566124] usb usb2: New USB device found, idVendor=1d6b, idProduct=0002, bcdDevice= 6.12
+[    0.566536] usbcore: registered new interface driver usb-storage
+[    0.566867] usb usb2: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+[    0.567532] usbcore: registered new interface driver usbserial_generic
+[    0.568026] usb usb2: Product: EHCI Host Controller
+[    0.568633] usbserial: USB Serial support registered for generic
+[    0.569027] usb usb2: Manufacturer: Linux 6.12.67-haos ehci_hcd
+[    0.570161] usb usb2: SerialNumber: fd880000.usb
+[    0.571475] hub 2-0:1.0: USB hub found
+[    0.571897] hub 2-0:1.0: 1 port detected
+[    0.572614] mousedev: PS/2 mouse device common for all mice
+[    0.575442] i2c_dev: i2c /dev entries driver
+[    0.579888] Driver for 1-wire Dallas network protocol.
+[    0.583647] ehci-platform fd800000.usb: USB 2.0 started, EHCI 1.00
+[    0.584683] usb usb4: New USB device found, idVendor=1d6b, idProduct=0002, bcdDevice= 6.12
+[    0.585491] usb usb4: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+[    0.585994] device-mapper: uevent: version 1.0.3
+[    0.586140] usb usb4: Product: EHCI Host Controller
+[    0.587017] usb usb4: Manufacturer: Linux 6.12.67-haos ehci_hcd
+[    0.587021] device-mapper: ioctl: 4.48.0-ioctl (2023-03-01) initialised: dm-devel@lists.linux.dev
+[    0.587545] usb usb4: SerialNumber: fd800000.usb
+[    0.589568] hub 4-0:1.0: USB hub found
+[    0.590002] hub 4-0:1.0: 1 port detected
+[    0.590681] sdhci: Secure Digital Host Controller Interface driver
+[    0.591253] sdhci: Copyright(c) Pierre Ossman
+[    0.591931] Synopsys Designware Multimedia Card Interface Driver
+[    0.593697] sdhci-pltfm: SDHCI platform and OF driver helper
+[    0.596238] No iBFT detected.
+[    0.597892] arm-scmi arm-scmi.2.auto: Using scmi_smc_transport
+[    0.598445] arm-scmi arm-scmi.2.auto: SCMI max-rx-timeout: 30ms
+[    0.599209] scmi_protocol scmi_dev.1: Enabled polling mode TX channel - prot_id:16
+[    0.600375] arm-scmi arm-scmi.2.auto: SCMI Notifications - Core Enabled.
+[    0.601056] arm-scmi arm-scmi.2.auto: SCMI Protocol v2.0 'rockchip:' Firmware version 0x0
+[    0.603745] SMCCC: SOC_ID: ARCH_SOC_ID not implemented, skipping ....
+[    0.605023] hid: raw HID events driver (C) Jiri Kosina
+[    0.606663] usbcore: registered new interface driver usbhid
+[    0.607185] usbhid: USB HID core driver
+[    0.607925] usb usb5: New USB device found, idVendor=1d6b, idProduct=0001, bcdDevice= 6.12
+[    0.608689] usb usb5: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+[    0.609348] usb usb5: Product: Generic Platform OHCI controller
+[    0.609887] usb usb5: Manufacturer: Linux 6.12.67-haos ohci_hcd
+[    0.610425] usb usb5: SerialNumber: fd840000.usb
+[    0.611715] hub 5-0:1.0: USB hub found
+[    0.612143] hub 5-0:1.0: 1 port detected
+[    0.613337] usb usb3: New USB device found, idVendor=1d6b, idProduct=0001, bcdDevice= 6.12
+[    0.614152] usb usb3: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+[    0.614816] usb usb3: Product: Generic Platform OHCI controller
+[    0.615356] usb usb3: Manufacturer: Linux 6.12.67-haos ohci_hcd
+[    0.615894] usb usb3: SerialNumber: fd8c0000.usb
+[    0.616931] hw perfevents: enabled with armv8_cortex_a55 PMU driver, 7 (0,8000003f) counters available
+[    0.617108] hub 3-0:1.0: USB hub found
+[    0.618193] hub 3-0:1.0: 1 port detected
+[    0.624572] IPVS: Registered protocols (TCP, UDP, SCTP, AH, ESP)
+[    0.625207] IPVS: Connection hash table configured (size=4096, memory=32Kbytes)
+[    0.626116] IPVS: ipvs loaded.
+[    0.626417] IPVS: [rr] scheduler registered.
+[    0.628356] NET: Registered PF_INET6 protocol family
+[    0.632931] Segment Routing with IPv6
+[    0.633399] In-situ OAM (IOAM) with IPv6
+[    0.634116] NET: Registered PF_PACKET protocol family
+[    0.634690] Bridge firewalling registered
+[    0.635399] Key type dns_resolver registered
+[    0.657509] registered taskstats version 1
+[    0.658208] Loading compiled-in X.509 certificates
+[    0.663394] Loaded X.509 cert 'Build time autogenerated kernel key: 2ca8abe86b8ffa28d5d2fee45ea9c6b53ba7a088'
+[    0.686207] zswap: loaded using pool lz4/zsmalloc
+[    0.687434] Key type .fscrypt registered
+[    0.687808] Key type fscrypt-provisioning registered
+[    0.688821] Key type encrypted registered
+[    0.689214] AppArmor: AppArmor sha256 policy hashing enabled
+[    0.800831] vdda0v9_image: Bringing 600000uV into 900000-900000uV
+[    0.832986] vcca1v8_image: Bringing 600000uV into 1800000-1800000uV
+[    0.848521] input: rk805 pwrkey as /devices/platform/fdd40000.i2c/i2c-0/0-0020/rk805-pwrkey.5.auto/input/input0
+[    0.861949] rk808-rtc rk808-rtc.6.auto: registered as rtc0
+[    0.865204] rk808-rtc rk808-rtc.6.auto: setting system clock to 2026-02-25T03:51:24 UTC (1771991484)
+[    0.869060] fan53555-regulator 0-0040: FAN53555 Option[8] Rev[1] Detected!
+[    0.872912] dwmmc_rockchip fe2b0000.mmc: IDMAC supports 32-bit address mode.
+[    0.873698] dwmmc_rockchip fe2b0000.mmc: Using internal DMA controller.
+[    0.873702] dwmmc_rockchip fe2c0000.mmc: IDMAC supports 32-bit address mode.
+[    0.874306] dwmmc_rockchip fe2b0000.mmc: Version ID is 270a
+[    0.874374] dwmmc_rockchip fe2b0000.mmc: DW MMC controller at irq 67,32 bit host data width,256 deep fifo
+[    0.875007] dwmmc_rockchip fe2c0000.mmc: Using internal DMA controller.
+[    0.876955] dwmmc_rockchip fe2c0000.mmc: Version ID is 270a
+[    0.877536] dwmmc_rockchip fe2c0000.mmc: DW MMC controller at irq 68,32 bit host data width,256 deep fifo
+[    0.884668] dwmmc_rockchip fe2c0000.mmc: allocated mmc-pwrseq
+[    0.885236] mmc_host mmc2: card is non-removable.
+[    0.899581] rk_gmac-dwmac fe010000.ethernet: IRQ eth_lpi not found
+[    0.899821] mmc_host mmc1: Bus speed (slot 0) = 375000Hz (slot req 400000Hz, actual 375000HZ div = 0)
+[    0.900162] rk_gmac-dwmac fe010000.ethernet: IRQ sfty not found
+[    0.902525] rk_gmac-dwmac fe010000.ethernet: clock input or output? (input).
+[    0.903181] rk_gmac-dwmac fe010000.ethernet: Can not read property: tx_delay.
+[    0.903890] rk_gmac-dwmac fe010000.ethernet: set tx_delay to 0x30
+[    0.904451] rk_gmac-dwmac fe010000.ethernet: Can not read property: rx_delay.
+[    0.905096] rk_gmac-dwmac fe010000.ethernet: set rx_delay to 0x10
+[    0.905662] rk_gmac-dwmac fe010000.ethernet: integrated PHY? (no).
+[    0.906271] rk_gmac-dwmac fe010000.ethernet: clock input from PHY
+[    0.911839] rk_gmac-dwmac fe010000.ethernet: init for RGMII_ID
+[    0.912772] rk_gmac-dwmac fe010000.ethernet: User ID: 0x30, Synopsys ID: 0x51
+[    0.913436] rk_gmac-dwmac fe010000.ethernet:         DWMAC4/5
+[    0.913953] rk_gmac-dwmac fe010000.ethernet: DMA HW capability register supported
+[    0.914635] rk_gmac-dwmac fe010000.ethernet: RX Checksum Offload Engine supported
+[    0.915350] rk_gmac-dwmac fe010000.ethernet: TX Checksum insertion supported
+[    0.915988] rk_gmac-dwmac fe010000.ethernet: Wake-Up On Lan supported
+[    0.916669] rk_gmac-dwmac fe010000.ethernet: TSO supported
+[    0.917095] mmc0: SDHCI controller on fe310000.mmc [fe310000.mmc] using ADMA
+[    0.917163] rk_gmac-dwmac fe010000.ethernet: Enable RX Mitigation via HW Watchdog Timer
+[    0.918643] rk_gmac-dwmac fe010000.ethernet: Enabled RFS Flow TC (entries=10)
+[    0.919364] rk_gmac-dwmac fe010000.ethernet: TSO feature enabled
+[    0.919921] rk_gmac-dwmac fe010000.ethernet: Using 32/32 bits DMA host/device width
+[    0.953251] mmc_host mmc1: Bus speed (slot 0) = 50000000Hz (slot req 50000000Hz, actual 50000000HZ div = 0)
+[    0.954343] mmc1: new high speed SDXC card at address 0001
+[    0.956264] mmcblk1: mmc1:0001 SD16G 58.2 GiB
+[    0.965174] GPT:Primary header thinks Alt. header is not at the end of the disk.
+[    0.965904] GPT:6291455 != 122138623
+[    0.966241] GPT:Alternate GPT header not at the end of the disk.
+[    0.966782] GPT:6291455 != 122138623
+[    0.967112] GPT: Use GNU Parted to correct GPT errors.
+[    0.967625]  mmcblk1: p1 p2 p3 p4 p5 p6 p7 p8 p9
+[    1.024363] rockchip-dw-pcie 3c0000000.pcie: host bridge /pcie@fe260000 ranges:
+[    1.025059] rockchip-dw-pcie 3c0000000.pcie:       IO 0x00f4100000..0x00f41fffff -> 0x00f4100000
+[    1.025845] rockchip-dw-pcie 3c0000000.pcie:      MEM 0x00f4200000..0x00f5ffffff -> 0x00f4200000
+[    1.026625] rockchip-dw-pcie 3c0000000.pcie:      MEM 0x0300000000..0x033fffffff -> 0x0040000000
+[    1.027554] rockchip-dw-pcie 3c0000000.pcie: iATU: unroll T, 8 ob, 8 ib, align 64K, limit 8G
+[    1.037830] mmc0: Failed to initialize a non-removable card
+[    1.103592] mmc_host mmc2: Bus speed (slot 0) = 375000Hz (slot req 400000Hz, actual 375000HZ div = 0)
+[    1.216645] mmc_host mmc2: Bus speed (slot 0) = 150000000Hz (slot req 150000000Hz, actual 150000000HZ div = 0)
+[    1.623575] dwmmc_rockchip fe2c0000.mmc: Successfully tuned phase to 219
+[    1.626902] mmc2: new ultra high speed SDR104 SDIO card at address 0001
+[    2.133570] rockchip-dw-pcie 3c0000000.pcie: Phy link never came up
+[    2.134580] rockchip-dw-pcie 3c0000000.pcie: PCI host bridge to bus 0000:00
+[    2.135218] pci_bus 0000:00: root bus resource [bus 00-0f]
+[    2.135709] pci_bus 0000:00: root bus resource [io  0x0000-0xfffff] (bus address [0xf4100000-0xf41fffff])
+[    2.136552] pci_bus 0000:00: root bus resource [mem 0xf4200000-0xf5ffffff]
+[    2.137161] pci_bus 0000:00: root bus resource [mem 0x300000000-0x33fffffff] (bus address [0x40000000-0x7fffffff])
+[    2.138103] pci 0000:00:00.0: [1d87:3566] type 01 class 0x060400 PCIe Root Port
+[    2.138770] pci 0000:00:00.0: ROM [mem 0x00000000-0x0000ffff pref]
+[    2.139321] pci 0000:00:00.0: PCI bridge to [bus 01-ff]
+[    2.139790] pci 0000:00:00.0:   bridge window [io  0x0000-0x0fff]
+[    2.140331] pci 0000:00:00.0:   bridge window [mem 0x00000000-0x000fffff]
+[    2.140938] pci 0000:00:00.0:   bridge window [mem 0x00000000-0x000fffff 64bit pref]
+[    2.141672] pci 0000:00:00.0: supports D1 D2
+[    2.142056] pci 0000:00:00.0: PME# supported from D0 D1 D3hot
+[    2.146649] pci_bus 0000:01: busn_res: can not insert [bus 01-ff] under [bus 00-0f] (conflicts with (null) [bus 00-0f])
+[    2.147819] pci 0000:00:00.0: ROM [mem 0xf4200000-0xf420ffff pref]: assigned
+[    2.148457] pci 0000:00:00.0: PCI bridge to [bus 01-ff]
+[    2.148930] pci_bus 0000:00: resource 4 [io  0x0000-0xfffff]
+[    2.149434] pci_bus 0000:00: resource 5 [mem 0xf4200000-0xf5ffffff]
+[    2.149989] pci_bus 0000:00: resource 6 [mem 0x300000000-0x33fffffff]
+[    2.152016] pcieport 0000:00:00.0: PME: Signaling with IRQ 74
+[    2.152853] pcieport 0000:00:00.0: AER: enabled with IRQ 74
+[    2.153685] printk: legacy console [netcon0] enabled
+[    2.154135] netconsole: network logging started
+[    2.155006] clk: Disabling unused clocks
+[    2.155969] PM: genpd: Disabling unused power domains
+[    2.156654] dw-apb-uart fe660000.serial: forbid DMA for kernel console
+[    2.157300] md: Waiting for all devices to be available before autodetect
+[    2.157903] md: If you don't use raid, use raid=noautodetect
+[    2.158406] md: Autodetecting RAID arrays.
+[    2.158771] md: autorun ...
+[    2.159022] md: ... autorun DONE.
+[    2.162858] F2FS-fs (mmcblk1p4): Magic Mismatch, valid(0xf2f52010) - read(0xe0f5e1e2)
+[    2.163618] F2FS-fs (mmcblk1p4): Can't find valid F2FS filesystem in 1th superblock
+[    2.164759] F2FS-fs (mmcblk1p4): Magic Mismatch, valid(0xf2f52010) - read(0x5)
+[    2.165401] F2FS-fs (mmcblk1p4): Can't find valid F2FS filesystem in 2th superblock
+[    2.167845] erofs: (device mmcblk1p4): mounted with root inode @ nid 37.
+[    2.168555] VFS: Mounted root (erofs filesystem) readonly on device 179:4.
+[    2.169246] devtmpfs: mounted
+[    2.170426] Freeing unused kernel memory: 2304K
+[    2.170998] Run /sbin/init as init process
+[    2.791958] systemd[1]: Inserted module 'autofs4'
+[    2.855279] systemd[1]: MachineID '' is not valid, ignoring: Invalid argument
+[    2.873637] systemd[1]: systemd 256.17 running in system mode (+PAM +AUDIT -SELINUX +APPARMOR -IMA -SMACK +SECCOMP -GCRYPT -GNUTLS +OPENSSL -ACL +BLKID +CURL -ELFUTILS -FIDO2 -IDN2 -IDN +IPTC +KMOD +LIBCRYPTSETUP +LIBCRYPTSETUP_PLUGINS +LIBFDISK +PCRE2 -PWQUALITY -P11KIT -QRENCODE -TPM2 -BZIP2 -LZ4 -XZ +ZLIB -ZSTD -BPF_FRAMEWORK -XKBCOMMON -UTMP -SYSVINIT -LIBARCHIVE)
+[    2.876518] systemd[1]: Detected architecture arm64.
+[    2.877032] systemd[1]: Kernel command line argument says we are in first boot.
+
+Welcome to Home Assistant OS 17.1!
+
+[    2.895272] systemd[1]: Hostname set to <homeassistant>.
+[    2.896885] systemd[1]: Initializing machine ID from random generator.
+[    2.990525] systemd[1]: Failed to create timezone change event source: No such file or directory
+[    3.566245] systemd[1]: Populated /etc with preset unit settings.
+[    3.786130] systemd[1]: Queued start job for default target Multi-User System.
+[    3.850627] systemd[1]: Created slice Slice /system/ha-cli.
+[  OK  ] Created slice Slice /system/ha-cli.
+[    3.865941] systemd[1]: Created slice Slice /system/modprobe.
+[  OK  ] Created slice Slice /system/modprobe.
+[    3.885989] systemd[1]: Created slice Slice /system/serial-getty.
+[  OK  ] Created slice Slice /system/serial-getty.
+[    3.905964] systemd[1]: Created slice Slice /system/systemd-fsck.
+[  OK  ] Created slice Slice /system/systemd-fsck.
+[    3.925975] systemd[1]: Created slice Slice /system/systemd-growfs.
+[  OK  ] Created slice Slice /system/systemd-growfs.
+[    3.945379] systemd[1]: Created slice User and Session Slice.
+[  OK  ] Created slice User and Session Slice.
+[    3.963992] systemd[1]: Started Dispatch Password Requests to Console Directory Watch.
+[  OK  ] Started Dispatch Password Requests to Console Directory Watch.
+[    3.983868] systemd[1]: Started Forward Password Requests to Wall Directory Watch.
+[  OK  ] Started Forward Password Requests to Wall Directory Watch.
+[    4.003735] systemd[1]: Expecting device /dev/disk/by-label/hassos-boot...
+         Expecting device /dev/disk/by-label/hassos-boot...
+[    4.023649] systemd[1]: Expecting device /dev/disk/by-label/hassos-data...
+         Expecting device /dev/disk/by-label/hassos-data...
+[    4.043639] systemd[1]: Expecting device /dev/disk/by-label/hassos-overlay...
+         Expecting device /dev/disk/by-label/hassos-overlay...
+[    4.063629] systemd[1]: Expecting device /dev/ttyS2...
+         Expecting device /dev/ttyS2...
+[    4.083611] systemd[1]: Expecting device /dev/zram2...
+         Expecting device /dev/zram2...
+[    4.103675] systemd[1]: Reached target Local Encrypted Volumes.
+[  OK  ] Reached target Local Encrypted Volumes.
+[    4.123733] systemd[1]: Reached target HassOS hardware targets.
+[  OK  ] Reached target HassOS hardware targets.
+[    4.143692] systemd[1]: Reached target HassOS zram targets.
+[  OK  ] Reached target HassOS zram targets.
+[    4.163672] systemd[1]: Reached target Local Integrity Protected Volumes.
+[  OK  ] Reached target Local Integrity Protected Volumes.
+[    4.183751] systemd[1]: Reached target NFS client services.
+[  OK  ] Reached target NFS client services.
+[    4.203691] systemd[1]: Reached target Path Units.
+[  OK  ] Reached target Path Units.
+[    4.223702] systemd[1]: Reached target Preparation for Remote File Systems.
+[  OK  ] Reached target Preparation for Remote File Systems.
+[    4.243669] systemd[1]: Reached target Remote Encrypted Volumes.
+[  OK  ] Reached target Remote Encrypted Volumes.
+[    4.263657] systemd[1]: Reached target Remote File Systems.
+[  OK  ] Reached target Remote File Systems.
+[    4.283658] systemd[1]: Reached target Remote Verity Protected Volumes.
+[  OK  ] Reached target Remote Verity Protected Volumes.
+[    4.303679] systemd[1]: Reached target Slice Units.
+[  OK  ] Reached target Slice Units.
+[    4.323780] systemd[1]: Reached target Local Verity Protected Volumes.
+[  OK  ] Reached target Local Verity Protected Volumes.
+[    4.344128] systemd[1]: Listening on D-Bus System Message Bus Socket.
+[  OK  ] Listening on D-Bus System Message Bus Socket.
+[    4.423852] systemd[1]: Listening on RPCbind Server Activation Socket.
+[  OK  ] Listening on RPCbind Server Activation Socket.
+[    4.443818] systemd[1]: Reached target RPC Port Mapper.
+[  OK  ] Reached target RPC Port Mapper.
+[    4.468166] systemd[1]: Listening on Process Core Dump Socket.
+[  OK  ] Listening on Process Core Dump Socket.
+[    4.486492] systemd[1]: Listening on Credential Encryption/Decryption.
+[  OK  ] Listening on Credential Encryption/Decryption.
+[    4.504617] systemd[1]: Listening on Journal Audit Socket.
+[  OK  ] Listening on Journal Audit Socket.
+[    4.524206] systemd[1]: Listening on Journal Socket (/dev/log).
+[  OK  ] Listening on Journal Socket (/dev/log).
+[    4.544201] systemd[1]: Listening on Journal Sockets.
+[  OK  ] Listening on Journal Sockets.
+[    4.545976] systemd[1]: Listening on udev Control Socket.
+[  OK  ] Listening on udev Control Socket.
+[    4.564014] systemd[1]: Listening on udev Kernel Socket.
+[  OK  ] Listening on udev Kernel Socket.
+[    4.589043] systemd[1]: Mounting Huge Pages File System...
+         Mounting Huge Pages File System...
+[    4.684346] systemd[1]: Mounting POSIX Message Queue File System...
+         Mounting POSIX Message Queue File System...
+[    4.690946] systemd[1]: Mounting Kernel Debug File System...
+         Mounting Kernel Debug File System...
+[    4.704106] systemd[1]: Kernel Trace File System was skipped because of an unmet condition check (ConditionPathExists=/sys/kernel/tracing).
+[    4.710483] systemd[1]: Starting D-Bus System Message Bus...
+         Starting D-Bus System Message Bus...
+[    4.728457] systemd[1]: Starting Create List of Static Device Nodes...
+         Starting Create List of Static Device Nodes...
+[    4.734593] systemd[1]: Starting Load Kernel Module configfs...
+         Starting Load Kernel Module configfs...
+[    4.758653] systemd[1]: Starting Load Kernel Module drm...
+         Starting Load Kernel Module drm...
+[    4.778111] systemd[1]: Starting Load Kernel Module efi_pstore...
+         Starting Load Kernel Module efi_pstore...
+[    4.784350] systemd[1]: Starting Load Kernel Module fuse...
+         Starting Load Kernel Module fuse...
+[    4.813881] systemd[1]: Starting Journal Service...
+         Starting Journal Service...
+[    4.820145] systemd[1]: Starting Generate network units from Kernel command line...
+         Starting Generate network units from Kernel command line...
+[    4.839520] systemd[1]: Starting Remount Root and Kernel File Systems...
+         Starting Remount Root and Kernel File Systems...
+[    4.864342] systemd[1]: Starting Load udev Rules from Credentials...
+         Starting Load udev Rules from Credentials...
+[    4.875327] systemd[1]: Starting Coldplug All udev Devices...
+         Starting Coldplug All udev Devices...
+[    4.898329] systemd[1]: Starting Disk Manager...
+         Starting Disk Manager...
+[    4.917916] systemd-journald[144]: Collecting audit messages is enabled.
+[    4.919205] systemd[1]: Starting HassOS ZRAM tmp...
+         Starting HassOS ZRAM tmp...
+[    4.950075] systemd[1]: Starting HassOS ZRAM var...
+         Starting HassOS ZRAM var...
+[    4.971418] systemd[1]: Started D-Bus System Message Bus.
+[  OK  ] Started D-Bus System Message Bus.
+[    4.981213] audit: type=1130 audit(1771991488.600:2): pid=1 uid=0 auid=4294967295 ses=4294967295 subj=unconfined msg='unit=dbus-broker comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[    4.982036] systemd[1]: Mounted Huge Pages File System.
+[  OK  ] Mounted Huge Pages File System.
+[    4.985479] systemd[1]: Mounted POSIX Message Queue File System.
+[  OK  ] Mounted POSIX Message Queue File System.
+[    5.004705] systemd[1]: Mounted Kernel Debug File System.
+[  OK  ] Mounted Kernel Debug File System.
+[    5.007960] systemd[1]: Finished Create List of Static Device Nodes.
+[  OK  ] Finished Create List of Static Device Nodes.
+[    5.024646] audit: type=1130 audit(1771991488.650:3): pid=1 uid=0 auid=4294967295 ses=4294967295 subj=unconfined msg='unit=kmod-static-nodes comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[    5.025871] systemd[1]: modprobe@configfs.service: Deactivated successfully.
+[    5.028255] systemd[1]: Finished Load Kernel Module configfs.
+[  OK  ] Finished Load Kernel Module configfs.
+[    5.044126] audit: type=1130 audit(1771991488.670:4): pid=1 uid=0 auid=4294967295 ses=4294967295 subj=unconfined msg='unit=modprobe@configfs comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[    5.045884] systemd[1]: modprobe@drm.service: Deactivated successfully.
+[    5.045938] audit: type=1131 audit(1771991488.670:5): pid=1 uid=0 auid=4294967295 ses=4294967295 subj=unconfined msg='unit=modprobe@configfs comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[    5.049046] systemd[1]: Finished Load Kernel Module drm.
+[  OK  ] Finished Load Kernel Module drm.
+[    5.052412] systemd[1]: modprobe@efi_pstore.service: Deactivated successfully.
+[    5.053693] audit: type=1130 audit(1771991488.670:6): pid=1 uid=0 auid=4294967295 ses=4294967295 subj=unconfined msg='unit=modprobe@drm comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[    5.055483] audit: type=1131 audit(1771991488.670:7): pid=1 uid=0 auid=4294967295 ses=4294967295 subj=unconfined msg='unit=modprobe@drm comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[    5.058160] systemd[1]: Finished Load Kernel Module efi_pstore.
+[  OK  ] Finished Load Kernel Module efi_pstore.
+[    5.061399] systemd[1]: modprobe@fuse.service: Deactivated successfully.
+[    5.062797] systemd[1]: Finished Load Kernel Module fuse.
+[  OK  ] Finished Load Kernel Module fuse    5.063680] audit: type=1130 audit(1771991488.680:8): pid=1 uid=0 auid=4294967295 ses=4294967295 subj=unconfined msg='unit=modprobe@efi_pstore comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[    5.065824] audit: type=1131 audit(1771991488.680:9): pid=1 uid=0 auid=4294967295 ses=4294967295 subj=unconfined msg='unit=modprobe@efi_pstore comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+
+[    5.068869] systemd[1]: Started Journal Service.
+[  OK  ] Started Journal Service.
+[    5.069809] audit: type=1130 audit(1771991488.690:10): pid=1 uid=0 auid=4294967295 ses=4294967295 subj=unconfined msg='unit=modprobe@fuse comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[    5.084515] zram2: detected capacity change from 0 to 32768
+[    5.085917] zram1: detected capacity change from 0 to 65536
+[  OK  ] Finished Generate network units from Kernel command line.
+[  OK  ] Finished Remount Root and Kernel File Systems.
+[    5.124042] kauditd_printk_skb: 3 callbacks suppressed
+[    5.124056] audit: type=1130 audit(1771991488.750:14): pid=1 uid=0 auid=4294967295 ses=4294967295 subj=unconfined msg='unit=systemd-remount-fs comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[  OK  ] Finished Load udev Rules from Credentials.
+[    5.145333] audit: type=1130 audit(1771991488.770:15): pid=1 uid=0 auid=4294967295 ses=4294967295 subj=unconfined msg='unit=systemd-udev-load-credentials comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[  OK  ] Reached target Preparation for Network.
+         Mounting FUSE Control File System...
+         Mounting Kernel Configuration File System...
+         Starting Create Static Device Nodes in /dev gracefully...
+[  OK  ] Mounted FUSE Control File System.
+[  OK  ] Mounted Kernel Configuration File System.
+[  OK  ] Finished Create Static Device Nodes in /dev gracefully.
+[    5.384960] audit: type=1130 audit(1771991489.010:16): pid=1 uid=0 auid=4294967295 ses=4294967295 subj=unconfined msg='unit=systemd-tmpfiles-setup-dev-early comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+         Starting Create Static Device Nodes in /dev...
+[  OK  ] Finished Coldplug All udev Devices.
+[    5.574556] audit: type=1130 audit(1771991489.200:17): pid=1 uid=0 auid=4294967295 ses=4294967295 subj=unconfined msg='unit=systemd-udev-trigger comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[  OK  ] Finished Create Static Device Nodes in /dev.
+[    5.604323] audit: type=1130 audit(1771991489.230:18): pid=1 uid=0 auid=4294967295 ses=4294967295 subj=unconfined msg='unit=systemd-tmpfiles-setup-dev comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[  OK  ] Reached target Preparation for Local File Systems.
+[    5.637166] audit: type=1334 audit(1771991489.260:19): prog-id=6 op=LOAD
+[    5.637815] audit: type=1334 audit(1771991489.260:20): prog-id=7 op=LOAD
+         Starting Rule-based Manager for Device Events and Files...
+[  OK  ] Started Rule-based Manager for Device Events and Files.
+[    5.844875] audit: type=1130 audit(1771991489.470:21): pid=1 uid=0 auid=4294967295 ses=4294967295 subj=unconfined msg='unit=systemd-udevd comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[  OK  ] Found device /dev/zram2.
+[    5.988343] rk_gmac-dwmac fe010000.ethernet end0: renamed from eth0
+[  OK  ] Found device /dev/ttyS2.
+[  OK  ] Found device /dev/disk/by-label/hassos-boot.
+         Starting File System Check on /dev/disk/by-label/hassos-boot...
+[  OK  ] Found device /dev/disk/by-label/hassos-overlay.
+[  OK  ] Found device /dev/disk/by-label/hassos-data.
+[  OK  ] Finished File System Check on /dev/disk/by-label/hassos-boot.
+[    6.611656] audit: type=1130 audit(1771991490.230:22): pid=1 uid=0 auid=4294967295 ses=4294967295 subj=unconfined msg='unit=systemd-fsck@dev-disk-by\x2dlabel-hassos\x2dboot comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+         Mounting HassOS boot partition...
+         Starting File System Check on /dev/disk/by-label/hassos-data...
+         Starting File System Check on /dev/disk/by-label/hassos-overlay...
+[    6.969418] rockchip-vop2 fe040000.vop: Adding to iommu group 0
+[    7.009621] rockchip-drm display-subsystem: bound fe040000.vop (ops vop2_component_ops [rockchipdrm])
+[    7.035474] dwhdmi-rockchip fe0a0000.hdmi: Detected HDMI TX controller v2.11a with HDCP (DWC HDMI 2.0 TX PHY)
+[    7.036700] panfrost fde60000.gpu: clock rate = 594000000
+[  OK  ] Mounted HassOS boot partition.
+[    7.043778] panfrost fde60000.gpu: bus_clock rate = 500000000
+[    7.044824] dwhdmi-rockchip fe0a0000.hdmi: registered DesignWare HDMI I2C bus driver
+[    7.046428] rockchip-drm display-subsystem: bound fe0a0000.hdmi (ops dw_hdmi_rockchip_ops [rockchipdrm])
+[  OK  ] Finished File System Check on /dev/disk/by-label/hassos-data.
+[    7.057515] [drm] Initialized rockchip 1.0.0 for display-subsystem on minor 0
+[    7.057879] panfrost fde60000.gpu: mali-g52 id 0x7402 major 0x1 minor 0x0 status 0x0
+[    7.058876] panfrost fde60000.gpu: features: 00000000,00000cf7, issues: 00000000,00000400
+[    7.059615] panfrost fde60000.gpu: Features: L2:0x07110206 Shader:0x00000002 Tiler:0x00000209 Mem:0x1 MMU:0x00002823 AS:0xff JS:0x7
+[    7.060665] panfrost fde60000.gpu: shader_present=0x1 l2_present=0x1
+[    7.062514] rockchip-drm display-subsystem: [drm] Cannot find any crtc or sizes
+[  OK  ] Finished File System Check on /dev/[    7.067038] audit: type=1130 audit(1771991490.690:23): pid=1 uid=0 auid=4294967295 ses=4294967295 subj=unconfined msg='unit=systemd-fsck@dev-disk-by\x2dlabel-hassos\x2ddata comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+disk/by-label/hassos-overlay.
+[    7.070358] [drm] Initialized panfrost 1.2.0 for fde60000.gpu on minor 1
+[    7.070851] rockchip-drm display-subsystem: [drm] Cannot find any crtc or sizes
+         Starting HAOS data disk detach...
+[    7.202715] cfg80211: Loading compiled-in X.509 certificates for regulatory database
+[    7.220383] Loaded X.509 cert 'sforshee: 00b28ddf47aef9cea7'
+[    7.221535] Loaded X.509 cert 'wens: 61c038651aabdcf94bd0ac7ff06c7248db18c600'
+[    7.229439] rockchip-rga fdeb0000.rga: HW Version: 0x03.02
+[    7.232195] hantro-vpu fdea0000.video-codec: Adding to iommu group 1
+[    7.234973] hantro-vpu fdea0000.video-codec: registered rockchip,rk3568-vpu-dec as /dev/video0
+         Mounting HassOS overlay partition...
+[    7.247494] hantro-vpu fdee0000.video-codec: Adding to iommu group 2
+[    7.267788] rockchip-rga fdeb0000.rga: Registered rockchip-rga as /dev/video1
+[    7.277299] hantro-vpu fdee0000.video-codec: registered rockchip,rk3568-vepu-enc as /dev/video2
+[    7.407468] EXT4-fs (mmcblk1p8): mounted filesystem 8e872fdd-7c1f-4119-a1b6-1150eb9816d9 r/w with ordered data mode. Quota mode: none.
+[  OK  ] Mounted HassOS overlay partition.
+         Mounting Persistent /etc/default directory...
+         Mounting Dropbear persistent keys...
+[    7.503808] brcmfmac: brcmf_fw_alloc_request: using brcm/brcmfmac43456-sdio for chip BCM4345/9
+[    7.505803] brcmfmac mmc2:0001:1: Direct firmware load for brcm/brcmfmac43456-sdio.xunlong,orangepi-3b-v2.1.bin failed with error -2
+[    7.532462] usbcore: registered new interface driver brcmfmac
+[    7.563068] brcmfmac mmc2:0001:1: Direct firmware load for brcm/brcmfmac43456-sdio.clm_blob failed with error -2
+         Mounting Kernel persistent modprobe.d...
+[    7.584741] Bluetooth: Core ver 2.22
+[    7.585104] Bluetooth: Starting self testing
+[    7.602530] Bluetooth: ECDH test passed in 16630 usecs
+         Mounting Kernel persistent modules-load.d...
+[    7.608177] Bluetooth: SMP test passed in 4918 usecs
+[    7.608770] Bluetooth: Finished self testing
+         Mounting Kernel persistent sysctl.d...
+         Mounting Udev persistent rules.d...
+[    7.663408] NET: Registered PF_BLUETOOTH protocol family
+[    7.664359] Bluetooth: HCI device and connection manager initialized
+[    7.665408] Bluetooth: HCI socket layer initialized
+[    7.665894] Bluetooth: L2CAP socket layer initialized
+         Mounting USB modeswitch persistent directory    7.666389] Bluetooth: SCO socket layer initialized
+0m...
+         Mounting Docker persistent user...
+[    7.697181] brcmfmac: brcmf_c_process_clm_blob: no clm_blob available (err=-2), device may have limited channels available
+[    7.698198] brcmfmac: brcmf_c_process_txcap_blob: no txcap_blob available (err=-2)
+[    7.703694] brcmfmac: brcmf_c_preinit_dcmds: Firmware: BCM4345/9 wl0: Feb 11 2020 11:54:51 version 7.45.96.61 (be7af2d@shgit) (r745790) FWID 01-a41d86bd es7.c5.n4.a3
+         Mounting Dropbear persistent user...
+         Starting HassOS data resizing...
+[    7.748393] Bluetooth: HCI UART driver ver 2.3
+[    7.748833] Bluetooth: HCI UART protocol H4 registered
+[    7.749295] Bluetooth: HCI UART protocol BCSP registered
+[    7.749885] Bluetooth: HCI UART protocol LL registered
+[    7.750387] Bluetooth: HCI UART protocol ATH3K registered
+[    7.750450] Bluetooth: HCI UART protocol Three-wire (H5) registered
+         Starting HassOS overlay setup...
+[    7.815070] Bluetooth: HCI UART protocol Intel registered
+[  OK  ] Mounted Persistent /etc/default directory.
+[  OK  ] Mounted Dropbear persistent keys.
+[  OK  ] Mounted Kernel persistent modprobe.d.
+[  OK  ] Mounted Kernel persistent modules-load.d.
+[  OK  ] Mounted Kernel persistent sysctl.d.
+[    7.941763] Bluetooth: HCI UART protocol Broadcom registered
+[    7.955715] Bluetooth: HCI UART protocol QCA registered
+[    7.956332] Bluetooth: HCI UART protocol AG6XX registered
+[  OK  ] Mounted Udev persistent rules.d.
+[    7.966058] Bluetooth: HCI UART protocol Marvell registered
+[  OK  ] Mounted USB modeswitch persistent directory.
+[  OK  ] Mounted Docker persistent user.
+[  OK  ] Mounted Dropbear persistent user.
+[  OK  ] Finished HassOS overlay setup.
+         Mounting NetworkManager persistent system connections...
+         Mounting Hostname persistent configuration...
+[    8.184865] of_dma_request_slave_channel: dma-names property of node '/serial@fe650000' missing or empty
+[    8.185749] dw-apb-uart fe650000.serial: failed to request DMA
+         Mounting Hosts persistent configuration...
+         Mounting Timesyncd persistent configuration...
+         Starting Retrigger udev rules after user rules mounted...
+         Starting Apply Kernel Variables...
+[  OK  ] Mounted NetworkManager persistent system connections.
+[  OK  ] Mounted Hostname persistent configuration.
+[  OK  ] Mounted Hosts persistent configuration.
+[  OK  ] Mounted Timesyncd persistent configuration.
+[  OK  ] Finished Apply Kernel Variables.
+[  OK  ] Reached target Sound Card.
+         Starting Load Kernel Module efi_pstore...
+         Starting Virtual Console Setup...
+[  OK  ] Started Disk Manager.
+[  OK  ] Finished Load Kernel Module efi_pstore.
+[  OK  ] Stopped File System Check on /dev/disk/by-label/hassos-data.
+[  OK  ] Finished Virtual Console Setup.
+[  OK  ] Finished HassOS ZRAM tmp.
+[  OK  ] Finished HassOS ZRAM var.
+[  OK  ] Finished Retrigger udev rules after user rules mounted.
+         Starting Load Kernel Module efi_pstore...
+         Starting File System Check on /dev/disk/by-label/hassos-data...
+[  OK  ] Finished Load Kernel Module efi_pstore.
+[  OK  ] Finished File System Check on /dev/disk/by-label/hassos-data.
+[  OK  ] Stopped Virtual Console Setup.
+         Stopping Virtual Console Setup...
+         Starting Virtual Console Setup...
+[  OK  ] Finished HassOS data resizing.
+[  OK  ] Finished Virtual Console Setup.
+[  OK  ] Finished HAOS data disk detach.
+         Mounting HassOS data partition...
+[  OK  ] Mounted HassOS data partition.
+         Starting Grow File System on /mnt/data...
+[  OK  ] Finished Grow File System on /mnt/data.
+         Starting HAOS swap...
+[  OK  ] Finished HAOS swap.
+         Activating swap HAOS swap file...
+[  OK  ] Activated swap HAOS swap file.
+[  OK  ] Reached target Swaps.
+         Mounting Temporary Directory /tmp...
+         Mounting Buildroot /var tmpfs...
+[  OK  ] Mounted Temporary Directory /tmp.
+[  OK  ] Mounted Buildroot /var tmpfs.
+         Mounting NetworkManager persistent data...
+         Mounting Bluetooth persistent state...
+         Mounting Docker persistent data...
+         Mounting Systemd persistent state...
+         Mounting Systemd persistent logging...
+[  OK  ] Mounted NetworkManager persistent data.
+[  OK  ] Mounted Bluetooth persistent state.
+[  OK  ] Mounted Docker persistent data.
+[  OK  ] Mounted Systemd persistent state.
+[  OK  ] Mounted Systemd persistent logging.
+[  OK  ] Reached target HassOS overlay targets.
+[  OK  ] Reached target Local File Systems.
+         Starting Flush Journal to Persistent Storage...
+         Starting Load/Save OS Random Seed...
+[  OK  ] Finished Load/Save OS Random Seed.
+[  OK  ] Reached target First Boot Complete.
+[  OK  ] Finished Flush Journal to Persistent Storage.
+         Starting Create System Files and Directories...
+[  OK  ] Finished Create System Files and Directories.
+         Starting Security Auditing Service...
+         Starting Network Name Resolution...
+[  OK  ] Started Security Auditing Service.
+[  OK  ] Started Network Name Resolution.
+[  OK  ] Reached target Host and Network Name Lookups.
+[  OK  ] Reached target System Initialization.
+[  OK  ] Started Daily Cleanup of Temporary Directories.
+         Starting Docker Socket for the API...
+[  OK  ] Listening on Hostname Service Socket.
+[  OK  ] Listening on Journal Gateway Service Socket.
+         Starting Home Assistant OS Agent...
+[  OK  ] Listening on Docker Socket for the API.
+[  OK  ] Reached target Socket Units.
+[  OK  ] Reached target Basic System.
+         Starting Network Manager...
+         Starting Bluetooth service...
+         Starting Docker environment and config initialization...
+         Starting Configure multigenerational LRU...
+         Starting HassOS persists data on bootstate...
+         Starting RAUC Update Service...
+         Starting RPC Bind...
+         Starting User Login Management...
+         Starting WPA supplicant...
+[  OK  ] Started RPC Bind.
+[  OK  ] Finished Docker environment and config initialization.
+[  OK  ] Finished Configure multigenerational LRU.
+[  OK  ] Finished HassOS persists data on bootstate.
+[  OK  ] Started Bluetooth service.
+[  OK  ] Reached target Bluetooth Support.
+         Starting Hostname Service...
+[  OK  ] Started User Login Management.
+[  OK  ] Started WPA supplicant.
+[  OK  ] Started Home Assistant OS Agent.
+[  OK  ] Started RAUC Update Service.
+         Starting Ensure rauc.db contains version information...
+[  OK  ] Started Hostname Service.
+         Starting Network Manager Script Dispatcher Service...
+[  OK  ] Started Network Manager.
+[  OK  ] Reached target Network.
+         Starting Network Manager Wait Online...
+         Starting containerd container runtime...
+         Starting HassOS Configuration Manager...
+         Starting Permit User Sessions...
+[  OK  ] Finished Permit User Sessions.
+[  OK  ] Started Network Manager Script Dispatcher Service.
+         Stopping RAUC Update Service...
+[  OK  ] Stopped RAUC Update Service.
+         Starting RAUC Update Service...
+[  OK  ] Started RAUC Update Service.
+[  OK  ] Finished Ensure rauc.db contains version information.
+[  OK  ] Finished HassOS Configuration Manager.
+[  OK  ] Started containerd container runtime.
+[  OK  ] Finished Network Manager Wait Online.
+[  OK  ] Reached target Network is Online.
+         Starting Notify NFS peers of a restart...
+         Starting Wait Until Kernel Time Synchronized...
+         Starting Network Time Synchronization...
+[  OK  ] Started Notify NFS peers of a restart.
+[  OK  ] Started Network Time Synchronization.
+[  OK  ] Reached target System Time Set.
+[FAILED] Failed to start Wait Until Kernel Time Synchronized.
+See 'systemctl status systemd-time-wait-sync.service' for details.
+[  OK  ] Reached target System Time Synchronized.
+[  OK  ] Started Discard unused filesystem blocks once a week.
+[  OK  ] Reached target Timer Units.
+         Starting HassOS AppArmor...
+[  OK  ] Finished HassOS AppArmor.
+         Starting Docker Application Container Engine...
+[  OK  ] Started Docker Application Container Engine.
+         Starting HassOS supervisor...
+[  OK  ] Started HassOS supervisor.
+[  OK  ] Started Home Assistant CLI.
+[  OK  ] Started Serial Getty on ttyS2.
+[  OK  ] Reached target Login Prompts.
+[  OK  ] Reached target Multi-User System.
+
+Welcome to Home Assistant
+homeassistant login: root
+Welcome to Home Assistant OS.
+
+Use `ha` to access the Home Assistant CLI.
+# ip a
+1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1000
+    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
+    inet 127.0.0.1/8 scope host lo
+       valid_lft forever preferred_lft forever
+    inet6 ::1/128 scope host noprefixroute
+       valid_lft forever preferred_lft forever
+2: end0: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1500 qdisc mq state DOWN group default qlen 1000
+    link/ether d2:48:39:7e:f3:1b brd ff:ff:ff:ff:ff:ff
+3: wlan0: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1500 qdisc fq_codel state DOWN group default qlen 1000
+    link/ether 40:d9:5a:62:d9:de brd ff:ff:ff:ff:ff:ff
+4: docker0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP group default
+    link/ether 86:d7:0a:5e:c6:01 brd ff:ff:ff:ff:ff:ff
+    inet 172.30.232.1/23 brd 172.30.233.255 scope global docker0
+       valid_lft forever preferred_lft forever
+    inet6 fe80::84d7:aff:fe5e:c601/64 scope link proto kernel_ll
+       valid_lft forever preferred_lft forever
+5: veth1af5291@if2: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue master docker0 state UP group default
+    link/ether ce:8a:60:1a:60:d5 brd ff:ff:ff:ff:ff:ff link-netnsid 0
+    inet6 fe80::cc8a:60ff:fe1a:60d5/64 scope link proto kernel_ll
+       valid_lft forever preferred_lft forever
+6: hassio: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP group default
+    link/ether 2e:e5:d6:7b:ea:2e brd ff:ff:ff:ff:ff:ff
+    inet 172.30.32.1/23 brd 172.30.33.255 scope global hassio
+       valid_lft forever preferred_lft forever
+    inet6 fd0c:ac1e:2100::1/48 scope global nodad
+       valid_lft forever preferred_lft forever
+    inet6 fe80::2ce5:d6ff:fe7b:ea2e/64 scope link proto kernel_ll
+       valid_lft forever preferred_lft forever
+9: vethf6d3740@if4: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue master hassio state UP group default
+    link/ether 16:c0:75:35:41:7b brd ff:ff:ff:ff:ff:ff link-netnsid 0
+    inet6 fe80::14c0:75ff:fe35:417b/64 scope link proto kernel_ll
+       valid_lft forever preferred_lft forever
+10: vetheb30f10@if2: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue master hassio state UP group default
+    link/ether c2:06:2a:8b:c8:4e brd ff:ff:ff:ff:ff:ff link-netnsid 1
+    inet6 fe80::c006:2aff:fe8b:c84e/64 scope link proto kernel_ll
+       valid_lft forever preferred_lft forever
+# nmcli dev wifi connect public@sainFBB password sainM*VFFB
+Device 'wlan0' successfully activated with '7d2ad8eb-6fc5-40ab-ab07-d23b8a5d072e'.
+# ip a
+1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1000
+    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
+    inet 127.0.0.1/8 scope host lo
+       valid_lft forever preferred_lft forever
+    inet6 ::1/128 scope host noprefixroute
+       valid_lft forever preferred_lft forever
+2: end0: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1500 qdisc mq state DOWN group default qlen 1000
+    link/ether d2:48:39:7e:f3:1b brd ff:ff:ff:ff:ff:ff
+3: wlan0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc fq_codel state UP group default qlen 1000
+    link/ether 40:d9:5a:62:d9:de brd ff:ff:ff:ff:ff:ff
+    inet 192.168.64.47/24 brd 192.168.64.255 scope global dynamic noprefixroute wlan0
+       valid_lft 3595sec preferred_lft 3595sec
+    inet6 fe80::3e25:bf93:4ae2:4938/64 scope link noprefixroute
+       valid_lft forever preferred_lft forever
+4: docker0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP group default
+    link/ether 86:d7:0a:5e:c6:01 brd ff:ff:ff:ff:ff:ff
+    inet 172.30.232.1/23 brd 172.30.233.255 scope global docker0
+       valid_lft forever preferred_lft forever
+    inet6 fe80::84d7:aff:fe5e:c601/64 scope link proto kernel_ll
+       valid_lft forever preferred_lft forever
+5: veth1af5291@if2: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue master docker0 state UP group default
+    link/ether ce:8a:60:1a:60:d5 brd ff:ff:ff:ff:ff:ff link-netnsid 0
+    inet6 fe80::cc8a:60ff:fe1a:60d5/64 scope link proto kernel_ll
+       valid_lft forever preferred_lft forever
+6: hassio: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP group default
+    link/ether 2e:e5:d6:7b:ea:2e brd ff:ff:ff:ff:ff:ff
+    inet 172.30.32.1/23 brd 172.30.33.255 scope global hassio
+       valid_lft forever preferred_lft forever
+    inet6 fd0c:ac1e:2100::1/48 scope global nodad
+       valid_lft forever preferred_lft forever
+    inet6 fe80::2ce5:d6ff:fe7b:ea2e/64 scope link proto kernel_ll
+       valid_lft forever preferred_lft forever
+9: vethf6d3740@if4: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue master hassio state UP group default
+    link/ether 16:c0:75:35:41:7b brd ff:ff:ff:ff:ff:ff link-netnsid 0
+    inet6 fe80::14c0:75ff:fe35:417b/64 scope link proto kernel_ll
+       valid_lft forever preferred_lft forever
+10: vetheb30f10@if2: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue master hassio state UP group default
+    link/ether c2:06:2a:8b:c8:4e brd ff:ff:ff:ff:ff:ff link-netnsid 1
+    inet6 fe80::c006:2aff:fe8b:c84e/64 scope link proto kernel_ll
+       valid_lft forever preferred_lft forever
+11: veth4edf12b@if2: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue master hassio state UP group default
+    link/ether 72:03:eb:6a:36:39 brd ff:ff:ff:ff:ff:ff link-netnsid 2
+    inet6 fe80::7003:ebff:fe6a:3639/64 scope link proto kernel_ll
+       valid_lft forever preferred_lft forever
+12: veth1bbf9a7@if2: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue master hassio state UP group default
+    link/ether ca:ec:6e:2c:23:5f brd ff:ff:ff:ff:ff:ff link-netnsid 3
+    inet6 fe80::c8ec:6eff:fe2c:235f/64 scope link proto kernel_ll
+       valid_lft forever preferred_lft forever
+13: veth4a1f0b9@if2: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue master hassio state UP group default
+    link/ether 42:97:18:c4:7b:10 brd ff:ff:ff:ff:ff:ff link-netnsid 4
+    inet6 fe80::4097:18ff:fec4:7b10/64 scope link proto kernel_ll
+       valid_lft forever preferred_lft forever
+# docker ps -a
+CONTAINER ID   IMAGE                                                       COMMAND               CREATED              STATUS              PORTS                                     NAMES
+1d17b1d5c505   ghcr.io/home-assistant/aarch64-hassio-multicast:2026.02.0   "/init"               31 seconds ago       Up 30 seconds                                                 hassio_multicast
+886ed37200a2   ghcr.io/home-assistant/aarch64-hassio-observer:2026.02.0    "/usr/bin/observer"   33 seconds ago       Up 32 seconds       0.0.0.0:4357->80/tcp, [::]:4357->80/tcp   hassio_observer
+70f03d263a0e   ghcr.io/home-assistant/aarch64-hassio-audio:2026.02.0       "/init"               41 seconds ago       Up 34 seconds                                                 hassio_audio
+2bfd0ff9041b   ghcr.io/home-assistant/aarch64-hassio-dns:2026.02.0         "/init"               50 seconds ago       Up 4 seconds                                                  hassio_dns
+63c1c81a30b3   ghcr.io/home-assistant/aarch64-hassio-cli:2026.02.0         "/init"               53 seconds ago       Up 51 seconds                                                 hassio_cli
+7b75d9a17e8f   ghcr.io/lovely-him/aarch64-hassio-supervisor:latest         "/init"               About a minute ago   Up About a minute                                             hassio_supervisor
+# journalctl -u hassos-supervisor.service --no-pager
+Feb 25 03:54:31 homeassistant systemd[1]: Starting HassOS supervisor...
+Feb 25 03:54:32 homeassistant docker[807]: Error response from daemon: No such container: hassio_supervisor
+Feb 25 03:54:32 homeassistant systemd[1]: Started HassOS supervisor.
+Feb 25 03:54:32 homeassistant hassos-supervisor[843]: error: no such object: hassio_supervisor
+Feb 25 03:54:32 homeassistant hassos-supervisor[816]: [INFO] Creating a new Supervisor container...
+Feb 25 03:55:13 homeassistant hassos-supervisor[862]: 7b75d9a17e8fdab202aa5b1428d7dc35a8d6d9316bbc8978f6dd0b60b47acd80
+Feb 25 03:55:13 homeassistant hassos-supervisor[816]: [INFO] Starting the Supervisor...
+Feb 25 03:55:14 homeassistant hassos-supervisor[1308]: hassio_supervisor
+# docker images
+                                                            i Info →   U  In Use
+IMAGE                           ID             DISK USAGE   CONTENT SIZE   EXTRA
+ghcr.io/home-assistant/aarch64-hassio-audio:2026.02.0
+                                4cf5232dbd89        131MB         30.9MB    U
+ghcr.io/home-assistant/aarch64-hassio-cli:2026.02.0
+                                3472c1f5b278       90.6MB         23.5MB    U
+ghcr.io/home-assistant/aarch64-hassio-dns:2026.02.0
+                                9b73c5ea4cd4        111MB         28.8MB    U
+ghcr.io/home-assistant/aarch64-hassio-multicast:2026.02.0
+                                087c5a12406e         79MB         20.2MB    U
+ghcr.io/home-assistant/aarch64-hassio-observer:2026.02.0
+                                203927502c03       12.8MB         3.63MB    U
+ghcr.io/lovely-him/aarch64-hassio-supervisor:2026.02.2
+                                c860f5a1b2b0        521MB          130MB    U
+ghcr.io/lovely-him/aarch64-hassio-supervisor:latest
+                                c860f5a1b2b0        521MB          130MB    U
+ghcr.io/lovely-him/orangepi3b-homeassistant:2026.2.3
+                                5eeb0fee2f9e        750MB          750MB
+# docker exec hassio_supervisor grep "ghcr.io" /usr/src/supervisor/supervisor/ho
+meassistant/module.py
+        return f"ghcr.io/lovely-him/{self.sys_machine}-homeassistant"
+# docker logs hassio_supervisor 2>&1 | grep -i "homeassistant\|core\|No version"
+2026-02-25 03:55:19.585 INFO (MainThread) [supervisor.coresys] Setting up coresys for machine: orangepi3b
+2026-02-25 03:55:21.622 WARNING (MainThread) [supervisor.core] Can't adjust Time/Date settings: Can't fetch Whoami data: Cannot connect to host services.home-assistant.io:443 ssl:default [DNS server returned general failure]
+2026-02-25 03:55:24.476 INFO (MainThread) [supervisor.plugins.dns] Starting CoreDNS plugin
+2026-02-25 03:55:45.063 INFO (MainThread) [supervisor.homeassistant.secrets] Loaded 0 Home Assistant secrets
+2026-02-25 03:55:45.301 INFO (MainThread) [supervisor.docker.interface] Found ghcr.io/lovely-him/orangepi3b-homeassistant versions: [<AwesomeVersion CalVer '2026.2.3'>]
+2026-02-25 03:55:45.523 INFO (MainThread) [supervisor.docker.interface] Attaching to ghcr.io/lovely-him/orangepi3b-homeassistant with version 2026.2.3
+2026-02-25 03:55:45.732 ERROR (MainThread) [supervisor.store] Can't add repository core due to 'GitRepo.clone' blocked from execution, no supervisor internet connection
+2026-02-25 03:55:45.732 INFO (MainThread) [supervisor.resolution.module] Create new suggestion execute_reload - store / core
+2026-02-25 03:55:45.732 INFO (MainThread) [supervisor.resolution.module] Create new issue fatal_error - store / core
+2026-02-25 03:55:50.287 INFO (MainThread) [supervisor.core] Start Home Assistant Core
+2026-02-25 03:55:50.321 INFO (MainThread) [supervisor.homeassistant.module] Update pulse/client.config: /data/tmp/homeassistant_pulse
+2026-02-25 03:56:02.856 INFO (MainThread) [supervisor.plugins.dns] Restarting CoreDNS plugin
+2026-02-25 03:59:59.598 INFO (MainThread) [supervisor.docker.homeassistant] Starting Home Assistant ghcr.io/lovely-him/orangepi3b-homeassistant with version 2026.2.3
+2026-02-25 03:59:59.599 INFO (MainThread) [supervisor.homeassistant.core] Wait until Home Assistant is ready
+2026-02-25 04:00:34.722 INFO (MainThread) [supervisor.homeassistant.api] Updated Home Assistant API token
+2026-02-25 04:00:34.745 INFO (MainThread) [supervisor.homeassistant.core] Home Assistant Core state changed to APIState(core_state='NOT_RUNNING', offline_db_migration=False)
+2026-02-25 04:00:39.790 INFO (MainThread) [supervisor.homeassistant.core] Home Assistant Core state changed to APIState(core_state='RUNNING', offline_db_migration=False)
+2026-02-25 04:00:39.790 INFO (MainThread) [supervisor.homeassistant.core] Detect a running Home Assistant instance
+2026-02-25 04:00:39.926 INFO (MainThread) [supervisor.misc.tasks] All core tasks are scheduled
+2026-02-25 04:00:39.989 INFO (MainThread) [supervisor.core] Supervisor is up and running
+2026-02-25 04:00:40.615 INFO (MainThread) [supervisor.resolution.fixups.store_execute_reload] Reload Store: core
+2026-02-25 04:00:40.649 INFO (MainThread) [supervisor.store.git] Cloning add-on /data/addons/core repository from https://github.com/home-assistant/addons
+2026-02-25 04:00:40.774 INFO (MainThread) [supervisor.resolution.checks.base] Run check for security/core
+2026-02-25 04:00:41.187 INFO (MainThread) [supervisor.resolution.fixups.store_execute_reload] Reload Store: core
+# docker ps -a
+CONTAINER ID   IMAGE                                                       COMMAND               CREATED         STATUS         PORTS                                     NAMES
+6b2862a60d66   ghcr.io/lovely-him/orangepi3b-homeassistant:2026.2.3        "/init"               7 minutes ago   Up 3 minutes                                             homeassistant
+1d17b1d5c505   ghcr.io/home-assistant/aarch64-hassio-multicast:2026.02.0   "/init"               7 minutes ago   Up 7 minutes                                             hassio_multicast
+886ed37200a2   ghcr.io/home-assistant/aarch64-hassio-observer:2026.02.0    "/usr/bin/observer"   7 minutes ago   Up 7 minutes   0.0.0.0:4357->80/tcp, [::]:4357->80/tcp   hassio_observer
+70f03d263a0e   ghcr.io/home-assistant/aarch64-hassio-audio:2026.02.0       "/init"               7 minutes ago   Up 7 minutes                                             hassio_audio
+2bfd0ff9041b   ghcr.io/home-assistant/aarch64-hassio-dns:2026.02.0         "/init"               7 minutes ago   Up 6 minutes                                             hassio_dns
+63c1c81a30b3   ghcr.io/home-assistant/aarch64-hassio-cli:2026.02.0         "/init"               7 minutes ago   Up 7 minutes                                             hassio_cli
+7b75d9a17e8f   ghcr.io/lovely-him/aarch64-hassio-supervisor:latest         "/init"               8 minutes ago   Up 7 minutes                                             hassio_supervisor
+# poweroff
+# [  OK  ] Removed slice Slice /system/modprobe.
+[  OK  ] Stopped target Bluetooth Support.
+[  OK  ] Stopped target First Boot Complete.
+[  OK  ] Stopped target Multi-User System.
+[  OK  ] Stopped target Login Prompts.
+[  OK  ] Stopped target HassOS hardware targets.
+[  OK  ] Stopped target HassOS zram targets.
+[  OK  ] Stopped target Remote Encrypted Volumes.
+[  OK  ] Stopped target Remote Verity Protected Volumes.
+[  OK  ] Stopped target RPC Port Mapper.
+[  OK  ] Stopped target Sound Card.
+[  OK  ] Stopped target Timer Units.
+[  OK  ] Stopped Discard unused filesystem blocks once a week.
+[  OK  ] Stopped Daily Cleanup of Temporary Directories.
+         Stopping Bluetooth service...
+         Stopping Home Assistant CLI...
+[  OK  ] Stopped HassOS persists data on bootstate.
+         Stopping RPC Bind...
+         Stopping Serial Getty on ttyS2...
+         Stopping User Login Management...
+         Stopping Load/Save OS Random Seed...
+         Stopping Time & Date Service...
+[  OK  ] Stopped Load udev Rules from Credentials.
+[  OK  ] Stopped RPC Bind.
+[  OK  ] Stopped User Login Management.
+[  OK  ] Stopped Home Assistant CLI.
+[  OK  ] Stopped Serial Getty on ttyS2.
+[  OK  ] Stopped Time & Date Service.
+[  OK  ] Stopped Load/Save OS Random Seed.
+[  OK  ] Removed slice Slice /system/ha-cli.
+[  OK  ] Removed slice Slice /system/serial-getty.
+         Stopping HassOS supervisor...
+         Stopping Permit User Sessions...
+[  OK  ] Stopped Permit User Sessions.
+[  OK  ] Stopped target Remote File Systems.
+[  OK  ] Stopped target Preparation for Remote File Systems.
+[  OK  ] Stopped target NFS client services.
+[  OK  ] Stopped Bluetooth service.
+[  OK  ] Unmounted /var/lib/docker/rootfs/o…35a8d6d9316bbc8978f6dd0b60b47acd80.
+[  OK  ] Unmounted /mnt/data/docker/rootfs/…35a8d6d9316bbc8978f6dd0b60b47acd80.
+[  OK  ] Stopped HassOS supervisor.
+         Stopping Docker Application Container Engine...
+         Stopping RAUC Update Service...
+[  OK  ] Stopped RAUC Update Service.
+[  OK  ] Unmounted /var/lib/docker/rootfs/o…d3411b094874e77d54f761d5117234472e.
+[  OK  ] Unmounted /mnt/data/docker/rootfs/…d3411b094874e77d54f761d5117234472e.
+[  OK  ] Unmounted /var/lib/docker/rootfs/o…dca3233bf8a10f1ffbb8a0da840daec1bb.
+[  OK  ] Unmounted /mnt/data/docker/rootfs/…dca3233bf8a10f1ffbb8a0da840daec1bb.
+[  OK  ] Unmounted /var/lib/docker/rootfs/o…4eb9aec22ecfcc4eecbfb5ede541ccd47a.
+[  OK  ] Unmounted /mnt/data/docker/rootfs/…4eb9aec22ecfcc4eecbfb5ede541ccd47a.
+[  OK  ] Unmounted /var/lib/docker/rootfs/o…9f860403e439064d405b14dd8c468ed209.
+[  OK  ] Unmounted /mnt/data/docker/rootfs/…9f860403e439064d405b14dd8c468ed209.
+[  OK  ] Unmounted /var/lib/docker/rootfs/o…38a36b0c6238a1e7b3eeef82062819e9f1.
+[  OK  ] Unmounted /mnt/data/docker/rootfs/…38a36b0c6238a1e7b3eeef82062819e9f1.
+[  OK  ] Unmounted /var/lib/docker/rootfs/o…b15d17094e0e0ba8d7dfc597ae312da190.
+[  OK  ] Unmounted /mnt/data/docker/rootfs/…b15d17094e0e0ba8d7dfc597ae312da190.
+[  OK  ] Stopped Docker Application Container Engine.
+[  OK  ] Stopped target Host and Network Name Lookups.
+         Stopping containerd container runtime...
+[  OK  ] Stopped HassOS AppArmor.
+[  OK  ] Stopped target System Time Synchronized.
+[  OK  ] Stopped target System Time Set.
+         Stopping Network Time Synchronization...
+[  OK  ] Stopped containerd container runtime.
+[  OK  ] Stopped Network Time Synchronization.
+[  OK  ] Stopped target Network is Online.
+[  OK  ] Stopped target Network.
+[  OK  ] Stopped Network Manager Wait Online.
+         Stopping Network Manager...
+         Stopping WPA supplicant...
+[  OK  ] Stopped WPA supplicant.
+[  OK  ] Stopped Network Manager.
+[  OK  ] Stopped target Basic System.
+[  OK  ] Stopped target Preparation for Network.
+[  OK  ] Stopped target Path Units.
+[  OK  ] Stopped target Slice Units.
+[  OK  ] Removed slice User and Session Slice.
+[  OK  ] Stopped target Socket Units.
+[  OK  ] Closed Docker Socket for the API.
+[  OK  ] Closed Hostname Service Socket.
+[  OK  ] Closed Journal Gateway Service Socket.
+[  OK  ] Stopped target System Initialization.
+[  OK  ] Stopped target Local Encrypted Volumes.
+[  OK  ] Stopped Dispatch Password Requests to Console Directory Watch.
+[  OK  ] Stopped Forward Password Requests to Wall Directory Watch.
+[  OK  ] Stopped target HassOS overlay targets.
+[  OK  ] Stopped target Local Integrity Protected Volumes.
+[  OK  ] Stopped target Local Verity Protected Volumes.
+         Stopping Security Auditing Service...
+         Stopping D-Bus System Message Bus...
+[  OK  ] Stopped Generate network units from Kernel command line.
+         Stopping Network Name Resolution...
+[  OK  ] Stopped D-Bus System Message Bus.
+[  OK  ] Stopped Security Auditing Service.
+[  OK  ] Stopped Network Name Resolution.
+[  OK  ] Stopped Apply Kernel Variables.
+[  OK  ] Closed Process Core Dump Socket.
+[  OK  ] Stopped Create System Files and Directories.
+[  OK  ] Stopped target Local File Systems.
+         Unmounting NetworkManager persistent system connections...
+         Unmounting Persistent /etc/default directory...
+         Unmounting Dropbear persistent keys...
+         Unmounting Hostname persistent configuration...
+         Unmounting Hosts persistent configuration...
+         Unmounting /etc/machine-id...
+         Unmounting Kernel persistent modprobe.d...
+         Unmounting Kernel persistent modules-load.d...
+         Unmounting Kernel persistent sysctl.d...
+         Unmounting Timesyncd persistent configuration...
+         Unmounting Udev persistent rules.d...
+         Unmounting USB modeswitch persistent directory...
+         Unmounting HassOS boot partition...
+         Unmounting Docker persistent user...
+         Unmounting Dropbear persistent user...
+         Unmounting Temporary Directory /tmp...
+         Unmounting NetworkManager persistent data...
+         Unmounting Bluetooth persistent state...
+         Unmounting Docker persistent data...
+         Unmounting Systemd persistent state...
+[  OK  ] Stopped Grow File System on /mnt/data.
+[  OK  ] Removed slice Slice /system/systemd-growfs.
+         Stopping Flush Journal to Persistent Storage...
+[  OK  ] Unmounted NetworkManager persistent system connections.
+[  OK  ] Unmounted Persistent /etc/default directory.
+[  OK  ] Unmounted Dropbear persistent keys.
+[  OK  ] Unmounted Hostname persistent configuration.
+[  OK  ] Unmounted Hosts persistent configuration.
+[  OK  ] Unmounted /etc/machine-id.
+[  OK  ] Unmounted Kernel persistent modprobe.d.
+[  OK  ] Unmounted Kernel persistent modules-load.d.
+[  OK  ] Unmounted Kernel persistent sysctl.d.
+[  OK  ] Unmounted Timesyncd persistent configuration.
+[  OK  ] Unmounted Udev persistent rules.d.
+[  OK  ] Unmounted USB modeswitch persistent directory.
+[  OK  ] Unmounted HassOS boot partition.
+[  OK  ] Unmounted Docker persistent user.
+[  OK  ] Unmounted Dropbear persistent user.
+[  OK  ] Unmounted Temporary Directory /tmp.
+[  OK  ] Unmounted NetworkManager persistent data.
+[  OK  ] Unmounted Bluetooth persistent state.
+[  OK  ] Unmounted Docker persistent data.
+[  OK  ] Unmounted Systemd persistent state.
+         Unmounting HassOS overlay partition...
+[  OK  ] Stopped File System Check on /dev/disk/by-label/hassos-boot.
+[  OK  ] Stopped Flush Journal to Persistent Storage.
+         Unmounting Systemd persistent logging...
+[  OK  ] Unmounted Systemd persistent logging.
+         Unmounting Buildroot /var tmpfs...
+[  OK  ] Unmounted Buildroot /var tmpfs.
+[  OK  ] Stopped target Swaps.
+         Deactivating swap HAOS swap file...
+[  OK  ] Unmounted HassOS overlay partition.
+[  OK  ] Stopped File System Check on /dev/disk/by-label/hassos-overlay.
+[  OK  ] Deactivated swap HAOS swap file.
+         Unmounting HassOS data partition...
+[  OK  ] Unmounted HassOS data partition.
+[  OK  ] Reached target Unmount All Filesystems.
+[  OK  ] Stopped File System Check on /dev/disk/by-label/hassos-data.
+[  OK  ] Removed slice Slice /system/systemd-fsck.
+[  OK  ] Stopped target Preparation for Local File Systems.
+[  OK  ] Stopped Remount Root and Kernel File Systems.
+[  OK  ] Stopped Create Static Device Nodes in /dev.
+[  OK  ] Stopped Create Static Device Nodes in /dev gracefully.
+[  OK  ] Reached target System Shutdown.
+[  OK  ] Reached target Late Shutdown Services.
+[  OK  ] Finished System Power Off.
+[  OK  ] Reached target System Power Off.
+▒DDR Version V1.10 20210810
+ln
+ddrconfig:7
+LPDDR4X, 324MHz
+BW=32 Col=10 Bk=8 CS0 Row=17 CS1 Row=17 CS=2 Die BW=8 Size=8192MB
+tdqss: cs0 dqs0: 48ps, dqs1: -72ps, dqs2: 48ps, dqs3: -72ps,
+tdqss: cs1 dqs0: 48ps, dqs1: -48ps, dqs2: 24ps, dqs3: -48ps,
+
+change to: 324MHz
+PHY drv:clk:36,ca:36,DQ:29,odt:60
+vrefinner:16%, vrefout:41%
+dram drv:40,odt:0
+clk skew:0x60
+
+change to: 528MHz
+PHY drv:clk:36,ca:36,DQ:29,odt:60
+vrefinner:16%, vrefout:41%
+dram drv:40,odt:0
+clk skew:0x58
+
+change to: 780MHz
+PHY drv:clk:36,ca:36,DQ:29,odt:60
+vrefinner:16%, vrefout:41%
+dram drv:40,odt:0
+clk skew:0x58
+
+change to: 1056MHz(final freq)
+PHY drv:clk:36,ca:36,DQ:29,odt:60
+vrefinner:16%, vrefout:22%
+dram drv:40,odt:80
+vref_ca:00000071
+clk skew:0x32
+cs 0:
+the read training result:
+DQS0:0x42, DQS1:0x42, DQS2:0x45, DQS3:0x40,
+min  :0x10  0xe  0xf  0xe  0x1  0x5  0x4  0x5 , 0x8  0x8  0x5  0x1  0xa 0x12 0x11 0x12 ,
+       0x2  0x1  0xe  0xe  0x9  0xa  0xb  0x8 , 0x8  0x7  0xa  0x2  0xe  0xe  0xe  0xb ,
+mid  :0x29 0x28 0x29 0x2a 0x1d 0x1d 0x1f 0x21 ,0x25 0x25 0x22 0x1f 0x27 0x2e 0x2f 0x2f ,
+      0x1f 0x1f 0x2b 0x2a 0x26 0x27 0x27 0x26 ,0x24 0x22 0x26 0x1c 0x29 0x2a 0x2a 0x27 ,
+max  :0x42 0x42 0x44 0x46 0x3a 0x36 0x3b 0x3d ,0x43 0x42 0x3f 0x3e 0x44 0x4b 0x4e 0x4c ,
+      0x3c 0x3d 0x49 0x47 0x44 0x44 0x43 0x44 ,0x41 0x3e 0x43 0x37 0x45 0x46 0x46 0x43 ,
+range:0x32 0x34 0x35 0x38 0x39 0x31 0x37 0x38 ,0x3b 0x3a 0x3a 0x3d 0x3a 0x39 0x3d 0x3a ,
+      0x3a 0x3c 0x3b 0x39 0x3b 0x3a 0x38 0x3c ,0x39 0x37 0x39 0x35 0x37 0x38 0x38 0x38 ,
+the write training result:
+DQS0:0x38, DQS1:0x29, DQS2:0x38, DQS3:0x29,
+min  :0x59 0x5a 0x5b 0x5b 0x4f 0x4f 0x51 0x57 0x57 ,0x49 0x4a 0x46 0x44 0x4d 0x52 0x52 0x53 0x50 ,
+      0x4b 0x4b 0x56 0x54 0x53 0x53 0x56 0x54 0x57 ,0x48 0x4a 0x4b 0x45 0x4f 0x4f 0x4f 0x4e 0x4b ,
+mid  :0x75 0x74 0x76 0x76 0x68 0x68 0x6b 0x70 0x70 ,0x65 0x60 0x5f 0x5d 0x64 0x6b 0x6c 0x6d 0x69 ,
+      0x66 0x64 0x71 0x71 0x6d 0x6c 0x6e 0x6e 0x6f ,0x65 0x5f 0x65 0x5e 0x6a 0x6a 0x68 0x69 0x62 ,
+max  :0x91 0x8f 0x92 0x91 0x81 0x81 0x85 0x89 0x8a ,0x82 0x76 0x79 0x77 0x7b 0x85 0x86 0x88 0x82 ,
+      0x82 0x7d 0x8c 0x8e 0x87 0x85 0x87 0x88 0x88 ,0x82 0x75 0x80 0x77 0x85 0x85 0x81 0x85 0x7a ,
+range:0x38 0x35 0x37 0x36 0x32 0x32 0x34 0x32 0x33 ,0x39 0x2c 0x33 0x33 0x2e 0x33 0x34 0x35 0x32 ,
+      0x37 0x32 0x36 0x3a 0x34 0x32 0x31 0x34 0x31 ,0x3a 0x2b 0x35 0x32 0x36 0x36 0x32 0x37 0x2f ,
+cs 1:
+the read training result:
+DQS0:0x44, DQS1:0x42, DQS2:0x46, DQS3:0x3f,
+min  :0x11  0xf 0x12 0x10  0x2  0x6  0x4  0x7 , 0x8  0x8  0x4  0x1  0xa 0x11 0x10 0x11 ,
+       0x2  0x1  0xf  0xf  0xa  0xb  0xc  0x9 , 0x7  0x6  0x9  0x2  0xd  0xe  0xc  0xa ,
+mid  :0x2a 0x29 0x2c 0x2c 0x1f 0x20 0x21 0x23 ,0x25 0x23 0x20 0x1e 0x27 0x2d 0x2e 0x2e ,
+      0x1e 0x1d 0x2a 0x29 0x25 0x26 0x26 0x25 ,0x23 0x21 0x25 0x1b 0x27 0x29 0x27 0x25 ,
+max  :0x44 0x43 0x47 0x49 0x3c 0x3a 0x3e 0x3f ,0x42 0x3e 0x3c 0x3c 0x44 0x4a 0x4c 0x4b ,
+      0x3a 0x39 0x46 0x44 0x40 0x42 0x41 0x42 ,0x3f 0x3c 0x42 0x34 0x42 0x44 0x43 0x41 ,
+range:0x33 0x34 0x35 0x39 0x3a 0x34 0x3a 0x38 ,0x3a 0x36 0x38 0x3b 0x3a 0x39 0x3c 0x3a ,
+      0x38 0x38 0x37 0x35 0x36 0x37 0x35 0x39 ,0x38 0x36 0x39 0x32 0x35 0x36 0x37 0x37 ,
+the write training result:
+DQS0:0x38, DQS1:0x29, DQS2:0x38, DQS3:0x29,
+min  :0x59 0x5b 0x5c 0x5b 0x4f 0x4f 0x52 0x58 0x57 ,0x4b 0x4c 0x48 0x46 0x4e 0x52 0x53 0x54 0x51 ,
+      0x48 0x49 0x54 0x52 0x51 0x51 0x53 0x52 0x56 ,0x4b 0x4c 0x4e 0x48 0x52 0x51 0x50 0x52 0x4c ,
+mid  :0x75 0x75 0x77 0x76 0x68 0x68 0x6b 0x71 0x71 ,0x67 0x63 0x60 0x5f 0x67 0x6c 0x6d 0x70 0x6b ,
+      0x64 0x62 0x6e 0x6f 0x6b 0x6a 0x6c 0x6c 0x6e ,0x67 0x66 0x67 0x61 0x6c 0x6d 0x6b 0x6c 0x64 ,
+max  :0x92 0x90 0x93 0x92 0x82 0x81 0x85 0x8a 0x8c ,0x84 0x7a 0x78 0x79 0x80 0x87 0x88 0x8c 0x86 ,
+      0x81 0x7c 0x89 0x8d 0x86 0x84 0x85 0x86 0x86 ,0x84 0x80 0x81 0x7a 0x87 0x89 0x86 0x86 0x7c ,
+range:0x39 0x35 0x37 0x37 0x33 0x32 0x33 0x32 0x35 ,0x39 0x2e 0x30 0x33 0x32 0x35 0x35 0x38 0x35 ,
+      0x39 0x33 0x35 0x3b 0x35 0x33 0x32 0x34 0x30 ,0x39 0x34 0x33 0x32 0x35 0x38 0x36 0x34 0x30 ,
+CA Training result:
+cs:0 min  :0x40 0x40 0x3b 0x3b 0x3a 0x39 0x40 ,0x40 0x3f 0x3a 0x38 0x3c 0x39 0x3e ,
+cs:0 mid  :0x80 0x7f 0x79 0x7a 0x79 0x79 0x71 ,0x80 0x7e 0x7a 0x78 0x79 0x77 0x6f ,
+cs:0 max  :0xc1 0xbf 0xb8 0xba 0xb8 0xb9 0xa2 ,0xc0 0xbd 0xbb 0xb8 0xb7 0xb6 0xa0 ,
+cs:0 range:0x81 0x7f 0x7d 0x7f 0x7e 0x80 0x62 ,0x80 0x7e 0x81 0x80 0x7b 0x7d 0x62 ,
+cs:1 min  :0x3d 0x45 0x38 0x40 0x39 0x3e 0x3e ,0x3e 0x43 0x38 0x3f 0x3a 0x3c 0x40 ,
+cs:1 mid  :0x81 0x80 0x7a 0x7b 0x79 0x79 0x74 ,0x82 0x7f 0x7c 0x7a 0x7c 0x78 0x73 ,
+cs:1 max  :0xc6 0xbc 0xbd 0xb6 0xba 0xb5 0xaa ,0xc7 0xbc 0xc0 0xb5 0xbe 0xb5 0xa6 ,
+cs:1 range:0x89 0x77 0x85 0x76 0x81 0x77 0x6c ,0x89 0x79 0x88 0x76 0x84 0x79 0x66 ,
+out
+U-Boot SPL board init
+U-Boot SPL 2017.09-orangepi (Apr 28 2024 - 10:26:42)
+Trying to boot from MMC1
+No misc partition
+Trying fit image at 0x4000 sector
+## Verified-boot: 0
+## Checking atf-1 0x00040000 ... sha256(0d5225a4ab...) + OK
+## Checking u-boot 0x00a00000 ... sha256(70bfd7d923...) + OK
+## Checking fdt-1 0x00abd0b8 ... sha256(2bc08ffc1d...) + OK
+## Checking atf-2 0x00069000 ... sha256(6ede7a3b44...) + OK
+## Checking atf-3 0x0006b000 ... sha256(fde0ef262b...) + OK
+## Checking atf-4 0xfdcc1000 ... sha256(3e94d16e6a...) + OK
+## Checking atf-5 0xfdcce000 ... sha256(c9eb312bf2...) + OK
+## Checking atf-6 0xfdcd0000 ... sha256(befba422b8...) + OK
+Jumping to U-Boot(0x00a00000) via ARM Trusted Firmware(0x00040000)
+Total: 642.207 ms
+
+INFO:    Preloader serial: 2
+NOTICE:  BL31: v2.3():v2.3-607-gbf602aff1:cl
+NOTICE:  BL31: Built : 10:16:03, Jun  5 2023
+INFO:    GICv3 without legacy support detected.
+INFO:    ARM GICv3 driver initialized in EL3
+INFO:    pmu v1 is valid 220114
+INFO:    dfs DDR fsp_param[0].freq_mhz= 1056MHz
+INFO:    dfs DDR fsp_param[1].freq_mhz= 324MHz
+INFO:    dfs DDR fsp_param[2].freq_mhz= 528MHz
+INFO:    dfs DDR fsp_param[3].freq_mhz= 780MHz
+INFO:    Using opteed sec cpu_context!
+INFO:    boot cpu mask: 0
+INFO:    BL31: Initializing runtime services
+WARNING: No OPTEE provided by BL2 boot loader, Booting device without OPTEE initialization. SMC`s destined for OPTEE will return SMC_UNK
+ERROR:   Error initializing runtime service opteed_fast
+INFO:    BL31: Preparing for EL3 exit to normal world
+INFO:    Entry point address = 0xa00000
+INFO:    SPSR = 0x3c9
+
+
+U-Boot 2025.01 (Feb 21 2026 - 17:03:32 +0000)
+
+DRAM:  8 GiB (effective 7.7 GiB)
+PMIC:  RK809 (on=0x80, off=0x08)
+Core:  317 devices, 30 uclasses, devicetree: separate
+MMC:   mmc@fe2b0000: 1, mmc@fe2c0000: 2, mmc@fe310000: 0
+Loading Environment from nowhere... OK
+In:    serial@fe660000
+Out:   serial@fe660000
+Err:   serial@fe660000
+Model: Xunlong Orange Pi 3B
+Net:   No ethernet found.
+Scanning for bootflows in all bootdevs
+Seq  Method       State   Uclass    Part  Name                      Filename
+---  -----------  ------  --------  ----  ------------------------  ----------------
+Scanning bootdev 'mmc@fe2b0000.bootdev':
+  0  script       ready   mmc          2  mmc@fe2b0000.bootdev.part /boot.scr
+** Booting bootflow 'mmc@fe2b0000.bootdev.part_2' with script
+switch to partitions #0, OK
+mmc1 is current device
+loading env...
+MMC read: dev # 1, block # 1212416, count 64 ... 64 blocks read: OK
+1 bytes read in 1 ms (1000 Bytes/s)
+84 bytes read in 1 ms (82 KiB/s)
+Loading standard device tree rk3566-orangepi-3b-v2.1.dtb
+114305 bytes read in 12 ms (9.1 MiB/s)
+Working FDT set to 12000000
+Trying to boot slot A, 2 attempts remaining. Loading kernel ...
+29776384 bytes read in 1622 ms (17.5 MiB/s)
+storing env...
+MMC write: dev # 1, block # 1212416, count 64 ... 64 blocks written: OK
+Starting kernel
+## Flattened Device Tree blob at 12000000
+   Booting using the fdt blob at 0x12000000
+Working FDT set to 12000000
+   Loading Device Tree to 00000000ece6f000, end 00000000ecef3fff ... OK
+Working FDT set to ece6f000
+
+Starting kernel ...
+
+[    0.000000] Booting Linux on physical CPU 0x0000000000 [0x412fd050]
+[    0.000000] Linux version 6.12.67-haos (builder@2d49f7234370) (aarch64-buildroot-linux-gnu-gcc.br_real (Buildroot 2024.08-rc1-4302-g606ff05398) 13.4.0, GNU ld (GNU Binutils) 2.43.1) #1 SMP PREEMPT Sat Feb 21 16:51:40 UTC 2026
+[    0.000000] KASLR enabled
+[    0.000000] Machine model: Xunlong Orange Pi 3B v2.1
+[    0.000000] earlycon: uart8250 at MMIO32 0x00000000fe660000 (options '')
+[    0.000000] printk: legacy bootconsole [uart8250] enabled
+[    0.000000] efi: UEFI not found.
+[    0.000000] OF: reserved mem: Reserved memory: No reserved-memory node in the DT
+[    0.000000] Zone ranges:
+[    0.000000]   DMA      [mem 0x0000000000200000-0x00000000ffffffff]
+[    0.000000]   DMA32    empty
+[    0.000000]   Normal   [mem 0x0000000100000000-0x00000001ffffffff]
+[    0.000000] Movable zone start for each node
+[    0.000000] Early memory node ranges
+[    0.000000]   node   0: [mem 0x0000000000200000-0x00000000efffffff]
+[    0.000000]   node   0: [mem 0x0000000100000000-0x00000001ffffffff]
+[    0.000000] Initmem setup node 0 [mem 0x0000000000200000-0x00000001ffffffff]
+[    0.000000] On node 0, zone DMA: 512 pages in unavailable ranges
+[    0.000000] cma: Reserved 384 MiB at 0x00000000d4e00000 on node -1
+[    0.000000] psci: probing for conduit method from DT.
+[    0.000000] psci: PSCIv1.1 detected in firmware.
+[    0.000000] psci: Using standard PSCI v0.2 function IDs
+[    0.000000] psci: MIGRATE_INFO_TYPE not supported.
+[    0.000000] psci: SMC Calling Convention v1.2
+[    0.000000] percpu: Embedded 24 pages/cpu s60312 r8192 d29800 u98304
+[    0.000000] Detected VIPT I-cache on CPU0
+[    0.000000] CPU features: detected: GIC system register CPU interface
+[    0.000000] CPU features: detected: Virtualization Host Extensions
+[    0.000000] CPU features: kernel page table isolation forced ON by KASLR
+[    0.000000] CPU features: detected: Kernel page table isolation (KPTI)
+[    0.000000] CPU features: detected: ARM errata 1165522, 1319367, or 1530923
+[    0.000000] alternatives: applying boot alternatives
+[    0.000000] Kernel command line: zram.enabled=1 zram.num_devices=3 systemd.machine_id=f5d7854dcd93449ebb87747e3b1b7a19 fsck.repair=yes  root=PARTUUID=8d3d53e3-6d49-4c38-8349-aff6859e82fd ro rootwait rauc.slot=A console=tty0 console=ttyS2,1500000n8 loglevel=7 earlycon=uart8250,mmio32,0xfe660000
+[    0.000000] Dentry cache hash table entries: 1048576 (order: 11, 8388608 bytes, linear)
+[    0.000000] Inode-cache hash table entries: 524288 (order: 10, 4194304 bytes, linear)
+[    0.000000] Built 1 zonelists, mobility grouping on.  Total pages: 2031104
+[    0.000000] mem auto-init: stack:all(zero), heap alloc:on, heap free:off
+[    0.000000] software IO TLB: area num 4.
+[    0.000000] software IO TLB: mapped [mem 0x00000000d0e00000-0x00000000d4e00000] (64MB)
+[    0.000000] SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=4, Nodes=1
+[    0.000000] rcu: Preemptible hierarchical RCU implementation.
+[    0.000000] rcu:     RCU restricting CPUs from NR_CPUS=8 to nr_cpu_ids=4.
+[    0.000000]  Trampoline variant of Tasks RCU enabled.
+[    0.000000]  Tracing variant of Tasks RCU enabled.
+[    0.000000] rcu: RCU calculated value of scheduler-enlistment delay is 10 jiffies.
+[    0.000000] rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=4
+[    0.000000] RCU Tasks: Setting shift to 2 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=4.
+[    0.000000] RCU Tasks Trace: Setting shift to 2 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=4.
+[    0.000000] NR_IRQS: 64, nr_irqs: 64, preallocated irqs: 0
+[    0.000000] GICv3: GIC: Using split EOI/Deactivate mode
+[    0.000000] GICv3: 320 SPIs implemented
+[    0.000000] GICv3: 0 Extended SPIs implemented
+[    0.000000] GICv3: MBI range [296:319]
+[    0.000000] GICv3: Using MBI frame 0x00000000fd410000
+[    0.000000] Root IRQ handler: gic_handle_irq
+[    0.000000] GICv3: GICv3 features: 16 PPIs
+[    0.000000] GICv3: GICD_CTRL.DS=0, SCR_EL3.FIQ=1
+[    0.000000] GICv3: CPU0: found redistributor 0 region 0:0x00000000fd460000
+[    0.000000] ITS: No ITS available, not enabling LPIs
+[    0.000000] rcu: srcu_init: Setting srcu_struct sizes based on contention.
+[    0.000000] arch_timer: cp15 timer(s) running at 24.00MHz (phys).
+[    0.000000] clocksource: arch_sys_counter: mask: 0xffffffffffffff max_cycles: 0x588fe9dc0, max_idle_ns: 440795202592 ns
+[    0.000001] sched_clock: 56 bits at 24MHz, resolution 41ns, wraps every 4398046511097ns
+[    0.003271] Console: colour dummy device 80x25
+[    0.003734] printk: legacy console [tty0] enabled
+[    0.004932] Calibrating delay loop (skipped), value calculated using timer frequency.. 48.00 BogoMIPS (lpj=240000)
+[    0.005975] pid_max: default: 32768 minimum: 301
+[    0.010702] LSM: initializing lsm=lockdown,capability,apparmor
+[    0.013320] AppArmor: AppArmor initialized
+[    0.014830] Mount-cache hash table entries: 16384 (order: 5, 131072 bytes, linear)
+[    0.015640] Mountpoint-cache hash table entries: 16384 (order: 5, 131072 bytes, linear)
+[    0.023670] rcu: Hierarchical SRCU implementation.
+[    0.024190] rcu:     Max phase no-delay instances is 1000.
+[    0.025190] Timer migration: 1 hierarchy levels; 8 children per group; 1 crossnode level
+[    0.031359] EFI services will not be available.
+[    0.032522] smp: Bringing up secondary CPUs ...
+[    0.034037] Detected VIPT I-cache on CPU1
+[    0.034149] GICv3: CPU1: found redistributor 100 region 0:0x00000000fd480000
+[    0.034217] CPU1: Booted secondary processor 0x0000000100 [0x412fd050]
+[    0.035371] Detected VIPT I-cache on CPU2
+[    0.035463] GICv3: CPU2: found redistributor 200 region 0:0x00000000fd4a0000
+[    0.035515] CPU2: Booted secondary processor 0x0000000200 [0x412fd050]
+[    0.036647] Detected VIPT I-cache on CPU3
+[    0.036741] GICv3: CPU3: found redistributor 300 region 0:0x00000000fd4c0000
+[    0.036790] CPU3: Booted secondary processor 0x0000000300 [0x412fd050]
+[    0.036962] smp: Brought up 1 node, 4 CPUs
+[    0.042711] SMP: Total of 4 processors activated.
+[    0.043193] CPU: All CPU(s) started at EL2
+[    0.043608] CPU features: detected: 32-bit EL0 Support
+[    0.044122] CPU features: detected: 32-bit EL1 Support
+[    0.044638] CPU features: detected: Data cache clean to the PoU not required for I/D coherence
+[    0.045494] CPU features: detected: Common not Private translations
+[    0.046119] CPU features: detected: CRC32 instructions
+[    0.046641] CPU features: detected: RCpc load-acquire (LDAPR)
+[    0.047215] CPU features: detected: LSE atomic instructions
+[    0.047771] CPU features: detected: Privileged Access Never
+[    0.048326] CPU features: detected: RAS Extension Support
+[    0.048925] CPU features: detected: Speculative Store Bypassing Safe (SSBS)
+[    0.049709] alternatives: applying system-wide alternatives
+[    0.055554] Memory: 7474472K/8124416K available (16960K kernel code, 2582K rwdata, 7104K rodata, 2304K init, 665K bss, 252456K reserved, 393216K cma-reserved)
+[    0.060533] devtmpfs: initialized
+[    0.085535] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 19112604462750000 ns
+[    0.086581] futex hash table entries: 1024 (order: 4, 65536 bytes, linear)
+[    0.100405] 2G module region forced by RANDOMIZE_MODULE_REGION_FULL
+[    0.101098] 0 pages in range for non-PLT usage
+[    0.101107] 516832 pages in range for PLT usage
+[    0.103135] pinctrl core: initialized pinctrl subsystem
+[    0.105155] DMI not present or invalid.
+[    0.110387] NET: Registered PF_NETLINK/PF_ROUTE protocol family
+[    0.113433] DMA: preallocated 1024 KiB GFP_KERNEL pool for atomic allocations
+[    0.114897] DMA: preallocated 1024 KiB GFP_KERNEL|GFP_DMA pool for atomic allocations
+[    0.116793] DMA: preallocated 1024 KiB GFP_KERNEL|GFP_DMA32 pool for atomic allocations
+[    0.117681] audit: initializing netlink subsys (disabled)
+[    0.118604] audit: type=2000 audit(0.110:1): state=initialized audit_enabled=0 res=1
+[    0.119945] thermal_sys: Registered thermal governor 'fair_share'
+[    0.119959] thermal_sys: Registered thermal governor 'bang_bang'
+[    0.120578] thermal_sys: Registered thermal governor 'step_wise'
+[    0.121181] thermal_sys: Registered thermal governor 'user_space'
+[    0.121781] thermal_sys: Registered thermal governor 'power_allocator'
+[    0.122482] cpuidle: using governor ladder
+[    0.123604] cpuidle: using governor menu
+[    0.124694] hw-breakpoint: found 6 breakpoint and 4 watchpoint registers.
+[    0.125598] ASID allocator initialised with 32768 entries
+[    0.127420] Serial: AMBA PL011 UART driver
+[    0.145501] /vop@fe040000: Fixed dependency cycle(s) with /hdmi@fe0a0000
+[    0.146321] /hdmi@fe0a0000: Fixed dependency cycle(s) with /vop@fe040000
+[    0.153358] /pcie@fe260000: Fixed dependency cycle(s) with /pcie@fe260000/legacy-interrupt-controller
+[    0.179020] gpio gpiochip0: Static allocation of GPIO base is deprecated, use dynamic allocation.
+[    0.180657] rockchip-gpio fdd60000.gpio: probed /pinctrl/gpio@fdd60000
+[    0.181828] gpio gpiochip1: Static allocation of GPIO base is deprecated, use dynamic allocation.
+[    0.183114] rockchip-gpio fe740000.gpio: probed /pinctrl/gpio@fe740000
+[    0.184326] gpio gpiochip2: Static allocation of GPIO base is deprecated, use dynamic allocation.
+[    0.185626] rockchip-gpio fe750000.gpio: probed /pinctrl/gpio@fe750000
+[    0.186732] gpio gpiochip3: Static allocation of GPIO base is deprecated, use dynamic allocation.
+[    0.187998] rockchip-gpio fe760000.gpio: probed /pinctrl/gpio@fe760000
+[    0.189225] gpio gpiochip4: Static allocation of GPIO base is deprecated, use dynamic allocation.
+[    0.190577] rockchip-gpio fe770000.gpio: probed /pinctrl/gpio@fe770000
+[    0.193574] /hdmi@fe0a0000: Fixed dependency cycle(s) with /hdmi-con
+[    0.194322] /hdmi-con: Fixed dependency cycle(s) with /hdmi@fe0a0000
+[    0.202031] HugeTLB: registered 1.00 GiB page size, pre-allocated 0 pages
+[    0.202741] HugeTLB: 0 KiB vmemmap can be freed for a 1.00 GiB page
+[    0.203371] HugeTLB: registered 32.0 MiB page size, pre-allocated 0 pages
+[    0.204047] HugeTLB: 0 KiB vmemmap can be freed for a 32.0 MiB page
+[    0.204673] HugeTLB: registered 2.00 MiB page size, pre-allocated 0 pages
+[    0.205351] HugeTLB: 0 KiB vmemmap can be freed for a 2.00 MiB page
+[    0.205977] HugeTLB: registered 64.0 KiB page size, pre-allocated 0 pages
+[    0.206651] HugeTLB: 0 KiB vmemmap can be freed for a 64.0 KiB page
+[    0.210580] cryptd: max_cpu_qlen set to 1000
+[    0.213940] ACPI: Interpreter disabled.
+[    0.215666] iommu: Default domain type: Translated
+[    0.216219] iommu: DMA domain TLB invalidation policy: strict mode
+[    0.219177] SCSI subsystem initialized
+[    0.220559] usbcore: registered new interface driver usbfs
+[    0.221174] usbcore: registered new interface driver hub
+[    0.221779] usbcore: registered new device driver usb
+[    0.222802] mc: Linux media interface: v0.10
+[    0.223302] videodev: Linux video capture interface: v2.00
+[    0.223942] pps_core: LinuxPPS API ver. 1 registered
+[    0.224448] pps_core: Software ver. 5.3.6 - Copyright 2005-2007 Rodolfo Giometti <giometti@linux.it>
+[    0.225395] PTP clock support registered
+[    0.226414] EDAC MC: Ver: 3.0.0
+[    0.227339] scmi_core: SCMI protocol bus registered
+[    0.228641] FPGA manager framework
+[    0.230418] NetLabel: Initializing
+[    0.230779] NetLabel:  domain hash size = 128
+[    0.231220] NetLabel:  protocols = UNLABELED CIPSOv4 CALIPSO
+[    0.231910] NetLabel:  unlabeled traffic allowed by default
+[    0.232742] vgaarb: loaded
+[    0.233944] clocksource: Switched to clocksource arch_sys_counter
+[    0.237251] VFS: Disk quotas dquot_6.6.0
+[    0.237838] VFS: Dquot-cache hash table entries: 512 (order 0, 4096 bytes)
+[    0.239938] AppArmor: AppArmor Filesystem Enabled
+[    0.240571] pnp: PnP ACPI: disabled
+[    0.257398] NET: Registered PF_INET protocol family
+[    0.258447] IP idents hash table entries: 131072 (order: 8, 1048576 bytes, linear)
+[    0.268484] tcp_listen_portaddr_hash hash table entries: 4096 (order: 4, 65536 bytes, linear)
+[    0.269595] Table-perturb hash table entries: 65536 (order: 6, 262144 bytes, linear)
+[    0.270568] TCP established hash table entries: 65536 (order: 7, 524288 bytes, linear)
+[    0.272530] TCP bind hash table entries: 65536 (order: 9, 2097152 bytes, linear)
+[    0.275538] TCP: Hash tables configured (established 65536 bind 65536)
+[    0.277005] MPTCP token hash table entries: 8192 (order: 6, 196608 bytes, linear)
+[    0.278182] UDP hash table entries: 4096 (order: 5, 131072 bytes, linear)
+[    0.279061] UDP-Lite hash table entries: 4096 (order: 5, 131072 bytes, linear)
+[    0.280342] NET: Registered PF_UNIX/PF_LOCAL protocol family
+[    0.280957] NET: Registered PF_XDP protocol family
+[    0.281460] PCI: CLS 0 bytes, default 64
+[    0.288625] kvm [1]: nv: 554 coarse grained trap handlers
+[    0.289799] kvm [1]: IPA Size Limit: 40 bits
+[    0.290310] kvm [1]: GICv3: no GICV resource entry
+[    0.290800] kvm [1]: disabling GICv2 emulation
+[    0.291281] kvm [1]: GIC system register CPU interface enabled
+[    0.291906] kvm [1]: vgic interrupt IRQ9
+[    0.292354] kvm [1]: VHE mode initialized successfully
+[    0.296246] Initialise system trusted keyrings
+[    0.296807] Key type blacklist registered
+[    0.297610] workingset: timestamp_bits=46 max_order=21 bucket_order=0
+[    0.298336] zbud: loaded
+[    0.308403] squashfs: version 4.0 (2009/01/31) Phillip Lougher
+[    0.312575] fuse: init (API version 7.41)
+[    0.319986] integrity: Platform Keyring initialized
+[    0.397973] Key type asymmetric registered
+[    0.398404] Asymmetric key parser 'x509' registered
+[    0.399161] Block layer SCSI generic (bsg) driver version 0.4 loaded (major 242)
+[    0.400243] io scheduler mq-deadline registered
+[    0.400712] io scheduler kyber registered
+[    0.401360] io scheduler bfq registered
+[    0.422796] ledtrig-cpu: registered to indicate activity on CPUs
+[    0.434300] dma-pl330 fe530000.dma-controller: Loaded driver for PL330 DMAC-241330
+[    0.435096] dma-pl330 fe530000.dma-controller:       DBUFF-128x8bytes Num_Chans-8 Num_Peri-32 Num_Events-16
+[    0.439267] dma-pl330 fe550000.dma-controller: Loaded driver for PL330 DMAC-241330
+[    0.440047] dma-pl330 fe550000.dma-controller:       DBUFF-128x8bytes Num_Chans-8 Num_Peri-32 Num_Events-16
+[    0.453663] Serial: 8250/16550 driver, 8 ports, IRQ sharing enabled
+[    0.461302] fe650000.serial: ttyS1 at MMIO 0xfe650000 (irq = 25, base_baud = 1500000) is a 16550A
+[    0.462664] serial serial0: tty port ttyS1 registered
+[    0.465050] fe660000.serial: ttyS2 at MMIO 0xfe660000 (irq = 26, base_baud = 1500000) is a 16550A
+[    0.466256] printk: legacy console [ttyS2] enabled
+[    0.466256] printk: legacy console [ttyS2] enabled
+[    0.467176] printk: legacy bootconsole [uart8250] disabled
+[    0.467176] printk: legacy bootconsole [uart8250] disabled
+[    0.476077] Serial: AMBA driver
+[    0.492011] loop: module loaded
+[    0.493025] zram: Added device: zram0
+[    0.494101] zram: Added device: zram1
+[    0.495099] zram: Added device: zram2
+[    0.505309] tun: Universal TUN/TAP device driver, 1.6
+[    0.506912] thunder_xcv, ver 1.0
+[    0.507317] thunder_bgx, ver 1.0
+[    0.507687] nicpf, ver 1.0
+[    0.508894] hns3: Hisilicon Ethernet Network Driver for Hip08 Family - version
+[    0.509557] hns3: Copyright (c) 2017 Huawei Corporation.
+[    0.510130] hclge is initializing
+[    0.512637] VFIO - User Level meta-driver version: 0.3
+[    0.525248] xhci-hcd xhci-hcd.0.auto: xHCI Host Controller
+[    0.525818] xhci-hcd xhci-hcd.0.auto: new USB bus registered, assigned bus number 1
+[    0.526673] ehci-platform fd800000.usb: EHCI Host Controller
+[    0.526696] ehci-platform fd880000.usb: EHCI Host Controller
+[    0.526703] xhci-hcd xhci-hcd.0.auto: USB3 root hub has no ports
+[    0.526704] ohci-platform fd840000.usb: Generic Platform OHCI controller
+[    0.526718] xhci-hcd xhci-hcd.0.auto: hcc params 0x0220fe64 hci version 0x110 quirks 0x0000808002000010
+[    0.526740] ohci-platform fd840000.usb: new USB bus registered, assigned bus number 2
+[    0.526824] xhci-hcd xhci-hcd.0.auto: irq 30, io mem 0xfcc00000
+[    0.526885] ohci-platform fd840000.usb: irq 34, io mem 0xfd840000
+[    0.527242] ohci-platform fd8c0000.usb: Generic Platform OHCI controller
+[    0.527402] usb usb1: New USB device found, idVendor=1d6b, idProduct=0002, bcdDevice= 6.12
+[    0.527421] usb usb1: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+[    0.527432] usb usb1: Product: xHCI Host Controller
+[    0.527440] usb usb1: Manufacturer: Linux 6.12.67-haos xhci-hcd
+[    0.527448] usb usb1: SerialNumber: xhci-hcd.0.auto
+[    0.528421] hub 1-0:1.0: USB hub found
+[    0.535367] hub 1-0:1.0: 1 port detected
+[    0.536421] ehci-platform fd800000.usb: new USB bus registered, assigned bus number 3
+[    0.536455] ehci-platform fd880000.usb: new USB bus registered, assigned bus number 4
+[    0.536480] ohci-platform fd8c0000.usb: new USB bus registered, assigned bus number 5
+[    0.536680] xhci-hcd xhci-hcd.1.auto: xHCI Host Controller
+[    0.536699] ohci-platform fd8c0000.usb: irq 35, io mem 0xfd8c0000
+[    0.536733] xhci-hcd xhci-hcd.1.auto: new USB bus registered, assigned bus number 6
+[    0.536966] xhci-hcd xhci-hcd.1.auto: hcc params 0x0220fe64 hci version 0x110 quirks 0x0000808002000010
+[    0.537043] xhci-hcd xhci-hcd.1.auto: irq 31, io mem 0xfd000000
+[    0.537258] ehci-platform fd800000.usb: irq 32, io mem 0xfd800000
+[    0.537388] xhci-hcd xhci-hcd.1.auto: xHCI Host Controller
+[    0.537410] xhci-hcd xhci-hcd.1.auto: new USB bus registered, assigned bus number 7
+[    0.537430] xhci-hcd xhci-hcd.1.auto: Host supports USB 3.0 SuperSpeed
+[    0.537756] usb usb6: New USB device found, idVendor=1d6b, idProduct=0002, bcdDevice= 6.12
+[    0.537773] usb usb6: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+[    0.537784] usb usb6: Product: xHCI Host Controller
+[    0.537793] usb usb6: Manufacturer: Linux 6.12.67-haos xhci-hcd
+[    0.537800] usb usb6: SerialNumber: xhci-hcd.1.auto
+[    0.537982] ehci-platform fd880000.usb: irq 33, io mem 0xfd880000
+[    0.538596] hub 6-0:1.0: USB hub found
+[    0.547695] hub 6-0:1.0: 1 port detected
+[    0.548673] usb usb7: We don't know the algorithms for LPM for this host, disabling LPM.
+[    0.549682] usb usb7: New USB device found, idVendor=1d6b, idProduct=0003, bcdDevice= 6.12
+[    0.550442] usb usb7: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+[    0.551099] usb usb7: Product: xHCI Host Controller
+[    0.551549] usb usb7: Manufacturer: Linux 6.12.67-haos xhci-hcd
+[    0.552086] usb usb7: SerialNumber: xhci-hcd.1.auto
+[    0.553256] hub 7-0:1.0: USB hub found
+[    0.553664] hub 7-0:1.0: 1 port detected
+[    0.555256] usbcore: registered new interface driver usb-storage
+[    0.555976] usbcore: registered new interface driver usbserial_generic
+[    0.556610] usbserial: USB Serial support registered for generic
+[    0.560217] mousedev: PS/2 mouse device common for all mice
+[    0.562749] i2c_dev: i2c /dev entries driver
+[    0.564036] ehci-platform fd800000.usb: USB 2.0 started, EHCI 1.00
+[    0.564969] usb usb3: New USB device found, idVendor=1d6b, idProduct=0002, bcdDevice= 6.12
+[    0.565742] usb usb3: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+[    0.566402] usb usb3: Product: EHCI Host Controller
+[    0.566852] usb usb3: Manufacturer: Linux 6.12.67-haos ehci_hcd
+[    0.567288] Driver for 1-wire Dallas network protocol.
+[    0.567378] usb usb3: SerialNumber: fd800000.usb
+[    0.569118] hub 3-0:1.0: USB hub found
+[    0.569545] hub 3-0:1.0: 1 port detected
+[    0.573309] device-mapper: uevent: version 1.0.3
+[    0.574366] device-mapper: ioctl: 4.48.0-ioctl (2023-03-01) initialised: dm-devel@lists.linux.dev
+[    0.577522] sdhci: Secure Digital Host Controller Interface driver
+[    0.578112] sdhci: Copyright(c) Pierre Ossman
+[    0.578763] Synopsys Designware Multimedia Card Interface Driver
+[    0.580438] sdhci-pltfm: SDHCI platform and OF driver helper
+[    0.582969] No iBFT detected.
+[    0.584030] ehci-platform fd880000.usb: USB 2.0 started, EHCI 1.00
+[    0.584764] arm-scmi arm-scmi.2.auto: Using scmi_smc_transport
+[    0.585006] usb usb4: New USB device found, idVendor=1d6b, idProduct=0002, bcdDevice= 6.12
+[    0.585295] arm-scmi arm-scmi.2.auto: SCMI max-rx-timeout: 30ms
+[    0.586018] usb usb4: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+[    0.586769] scmi_protocol scmi_dev.1: Enabled polling mode TX channel - prot_id:16
+[    0.587167] usb usb4: Product: EHCI Host Controller
+[    0.588247] arm-scmi arm-scmi.2.auto: SCMI Notifications - Core Enabled.
+[    0.588324] arm-scmi arm-scmi.2.auto: SCMI Protocol v2.0 'rockchip:' Firmware version 0x0
+[    0.588860] usb usb4: Manufacturer: Linux 6.12.67-haos ehci_hcd
+[    0.590196] usb usb4: SerialNumber: fd880000.usb
+[    0.591331] SMCCC: SOC_ID: ARCH_SOC_ID not implemented, skipping ....
+[    0.591574] hub 4-0:1.0: USB hub found
+[    0.592328] hub 4-0:1.0: 1 port detected
+[    0.592676] hid: raw HID events driver (C) Jiri Kosina
+[    0.593488] usb usb2: New USB device found, idVendor=1d6b, idProduct=0001, bcdDevice= 6.12
+[    0.593651] usbcore: registered new interface driver usbhid
+[    0.594306] usb usb2: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+[    0.594770] usbhid: USB HID core driver
+[    0.595404] usb usb2: Product: Generic Platform OHCI controller
+[    0.596327] usb usb2: Manufacturer: Linux 6.12.67-haos ohci_hcd
+[    0.596866] usb usb2: SerialNumber: fd840000.usb
+[    0.598092] hub 2-0:1.0: USB hub found
+[    0.598524] hub 2-0:1.0: 1 port detected
+[    0.599778] usb usb5: New USB device found, idVendor=1d6b, idProduct=0001, bcdDevice= 6.12
+[    0.600555] usb usb5: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+[    0.601214] usb usb5: Product: Generic Platform OHCI controller
+[    0.601752] usb usb5: Manufacturer: Linux 6.12.67-haos ohci_hcd
+[    0.602347] usb usb5: SerialNumber: fd8c0000.usb
+[    0.602813] hw perfevents: enabled with armv8_cortex_a55 PMU driver, 7 (0,8000003f) counters available
+[    0.603585] hub 5-0:1.0: USB hub found
+[    0.604111] hub 5-0:1.0: 1 port detected
+[    0.610310] IPVS: Registered protocols (TCP, UDP, SCTP, AH, ESP)
+[    0.610936] IPVS: Connection hash table configured (size=4096, memory=32Kbytes)
+[    0.611834] IPVS: ipvs loaded.
+[    0.612135] IPVS: [rr] scheduler registered.
+[    0.614161] NET: Registered PF_INET6 protocol family
+[    0.618607] Segment Routing with IPv6
+[    0.619072] In-situ OAM (IOAM) with IPv6
+[    0.619737] NET: Registered PF_PACKET protocol family
+[    0.620276] Bridge firewalling registered
+[    0.620940] Key type dns_resolver registered
+[    0.643176] registered taskstats version 1
+[    0.643873] Loading compiled-in X.509 certificates
+[    0.649101] Loaded X.509 cert 'Build time autogenerated kernel key: 2ca8abe86b8ffa28d5d2fee45ea9c6b53ba7a088'
+[    0.671360] zswap: loaded using pool lz4/zsmalloc
+[    0.672566] Key type .fscrypt registered
+[    0.672940] Key type fscrypt-provisioning registered
+[    0.674053] Key type encrypted registered
+[    0.674448] AppArmor: AppArmor sha256 policy hashing enabled
+[    0.786177] vdda0v9_image: Bringing 600000uV into 900000-900000uV
+[    0.818266] vcca1v8_image: Bringing 600000uV into 1800000-1800000uV
+[    0.833598] input: rk805 pwrkey as /devices/platform/fdd40000.i2c/i2c-0/0-0020/rk805-pwrkey.5.auto/input/input0
+[    0.847096] rk808-rtc rk808-rtc.6.auto: registered as rtc0
+[    0.850356] rk808-rtc rk808-rtc.6.auto: setting system clock to 2026-02-25T04:06:30 UTC (1771992390)
+[    0.854218] fan53555-regulator 0-0040: FAN53555 Option[8] Rev[1] Detected!
+[    0.858039] dwmmc_rockchip fe2b0000.mmc: IDMAC supports 32-bit address mode.
+[    0.858768] dwmmc_rockchip fe2b0000.mmc: Using internal DMA controller.
+[    0.858939] dwmmc_rockchip fe2c0000.mmc: IDMAC supports 32-bit address mode.
+[    0.859373] dwmmc_rockchip fe2b0000.mmc: Version ID is 270a
+[    0.859434] dwmmc_rockchip fe2b0000.mmc: DW MMC controller at irq 67,32 bit host data width,256 deep fifo
+[    0.860052] dwmmc_rockchip fe2c0000.mmc: Using internal DMA controller.
+[    0.862000] dwmmc_rockchip fe2c0000.mmc: Version ID is 270a
+[    0.862591] dwmmc_rockchip fe2c0000.mmc: DW MMC controller at irq 68,32 bit host data width,256 deep fifo
+[    0.868489] dwmmc_rockchip fe2c0000.mmc: allocated mmc-pwrseq
+[    0.869060] mmc_host mmc2: card is non-removable.
+[    0.880271] mmc_host mmc1: Bus speed (slot 0) = 375000Hz (slot req 400000Hz, actual 375000HZ div = 0)
+[    0.880318] rk_gmac-dwmac fe010000.ethernet: IRQ eth_lpi not found
+[    0.881705] rk_gmac-dwmac fe010000.ethernet: IRQ sfty not found
+[    0.883232] rk_gmac-dwmac fe010000.ethernet: clock input or output? (input).
+[    0.883887] rk_gmac-dwmac fe010000.ethernet: Can not read property: tx_delay.
+[    0.884576] rk_gmac-dwmac fe010000.ethernet: set tx_delay to 0x30
+[    0.885138] rk_gmac-dwmac fe010000.ethernet: Can not read property: rx_delay.
+[    0.885784] rk_gmac-dwmac fe010000.ethernet: set rx_delay to 0x10
+[    0.886349] rk_gmac-dwmac fe010000.ethernet: integrated PHY? (no).
+[    0.886958] rk_gmac-dwmac fe010000.ethernet: clock input from PHY
+[    0.892527] rk_gmac-dwmac fe010000.ethernet: init for RGMII_ID
+[    0.893481] rk_gmac-dwmac fe010000.ethernet: User ID: 0x30, Synopsys ID: 0x51
+[    0.894055] mmc0: SDHCI controller on fe310000.mmc [fe310000.mmc] using ADMA
+[    0.894169] rk_gmac-dwmac fe010000.ethernet:         DWMAC4/5
+[    0.895241] rk_gmac-dwmac fe010000.ethernet: DMA HW capability register supported
+[    0.895920] rk_gmac-dwmac fe010000.ethernet: RX Checksum Offload Engine supported
+[    0.896595] rk_gmac-dwmac fe010000.ethernet: TX Checksum insertion supported
+[    0.897231] rk_gmac-dwmac fe010000.ethernet: Wake-Up On Lan supported
+[    0.897890] rk_gmac-dwmac fe010000.ethernet: TSO supported
+[    0.898397] rk_gmac-dwmac fe010000.ethernet: Enable RX Mitigation via HW Watchdog Timer
+[    0.899124] rk_gmac-dwmac fe010000.ethernet: Enabled RFS Flow TC (entries=10)
+[    0.899771] rk_gmac-dwmac fe010000.ethernet: TSO feature enabled
+[    0.900317] rk_gmac-dwmac fe010000.ethernet: Using 32/32 bits DMA host/device width
+[    0.933617] mmc_host mmc1: Bus speed (slot 0) = 50000000Hz (slot req 50000000Hz, actual 50000000HZ div = 0)
+[    0.934688] mmc1: new high speed SDXC card at address 0001
+[    0.936685] mmcblk1: mmc1:0001 SD16G 58.2 GiB
+[    0.946532]  mmcblk1: p1 p2 p3 p4 p5 p6 p7 p8 p9
+[    1.004670] rockchip-dw-pcie 3c0000000.pcie: host bridge /pcie@fe260000 ranges:
+[    1.005367] rockchip-dw-pcie 3c0000000.pcie:       IO 0x00f4100000..0x00f41fffff -> 0x00f4100000
+[    1.006154] rockchip-dw-pcie 3c0000000.pcie:      MEM 0x00f4200000..0x00f5ffffff -> 0x00f4200000
+[    1.006933] rockchip-dw-pcie 3c0000000.pcie:      MEM 0x0300000000..0x033fffffff -> 0x0040000000
+[    1.007859] rockchip-dw-pcie 3c0000000.pcie: iATU: unroll T, 8 ob, 8 ib, align 64K, limit 8G
+[    1.016531] mmc0: Failed to initialize a non-removable card
+[    1.093980] mmc_host mmc2: Bus speed (slot 0) = 375000Hz (slot req 400000Hz, actual 375000HZ div = 0)
+[    1.207243] mmc_host mmc2: Bus speed (slot 0) = 150000000Hz (slot req 150000000Hz, actual 150000000HZ div = 0)
+[    1.613960] dwmmc_rockchip fe2c0000.mmc: Successfully tuned phase to 230
+[    1.618017] mmc2: new ultra high speed SDR104 SDIO card at address 0001
+[    2.113953] rockchip-dw-pcie 3c0000000.pcie: Phy link never came up
+[    2.114958] rockchip-dw-pcie 3c0000000.pcie: PCI host bridge to bus 0000:00
+[    2.115608] pci_bus 0000:00: root bus resource [bus 00-0f]
+[    2.116101] pci_bus 0000:00: root bus resource [io  0x0000-0xfffff] (bus address [0xf4100000-0xf41fffff])
+[    2.116944] pci_bus 0000:00: root bus resource [mem 0xf4200000-0xf5ffffff]
+[    2.117553] pci_bus 0000:00: root bus resource [mem 0x300000000-0x33fffffff] (bus address [0x40000000-0x7fffffff])
+[    2.118495] pci 0000:00:00.0: [1d87:3566] type 01 class 0x060400 PCIe Root Port
+[    2.119163] pci 0000:00:00.0: ROM [mem 0x00000000-0x0000ffff pref]
+[    2.119713] pci 0000:00:00.0: PCI bridge to [bus 01-ff]
+[    2.120184] pci 0000:00:00.0:   bridge window [io  0x0000-0x0fff]
+[    2.120725] pci 0000:00:00.0:   bridge window [mem 0x00000000-0x000fffff]
+[    2.121331] pci 0000:00:00.0:   bridge window [mem 0x00000000-0x000fffff 64bit pref]
+[    2.122067] pci 0000:00:00.0: supports D1 D2
+[    2.122451] pci 0000:00:00.0: PME# supported from D0 D1 D3hot
+[    2.127036] pci_bus 0000:01: busn_res: can not insert [bus 01-ff] under [bus 00-0f] (conflicts with (null) [bus 00-0f])
+[    2.128196] pci 0000:00:00.0: ROM [mem 0xf4200000-0xf420ffff pref]: assigned
+[    2.128833] pci 0000:00:00.0: PCI bridge to [bus 01-ff]
+[    2.129308] pci_bus 0000:00: resource 4 [io  0x0000-0xfffff]
+[    2.129814] pci_bus 0000:00: resource 5 [mem 0xf4200000-0xf5ffffff]
+[    2.130369] pci_bus 0000:00: resource 6 [mem 0x300000000-0x33fffffff]
+[    2.132426] pcieport 0000:00:00.0: PME: Signaling with IRQ 74
+[    2.133272] pcieport 0000:00:00.0: AER: enabled with IRQ 74
+[    2.134124] printk: legacy console [netcon0] enabled
+[    2.134576] netconsole: network logging started
+[    2.135451] clk: Disabling unused clocks
+[    2.136418] PM: genpd: Disabling unused power domains
+[    2.137106] dw-apb-uart fe660000.serial: forbid DMA for kernel console
+[    2.137759] md: Waiting for all devices to be available before autodetect
+[    2.138362] md: If you don't use raid, use raid=noautodetect
+[    2.138863] md: Autodetecting RAID arrays.
+[    2.139229] md: autorun ...
+[    2.139481] md: ... autorun DONE.
+[    2.143295] F2FS-fs (mmcblk1p4): Magic Mismatch, valid(0xf2f52010) - read(0xe0f5e1e2)
+[    2.144056] F2FS-fs (mmcblk1p4): Can't find valid F2FS filesystem in 1th superblock
+[    2.145191] F2FS-fs (mmcblk1p4): Magic Mismatch, valid(0xf2f52010) - read(0x5)
+[    2.145837] F2FS-fs (mmcblk1p4): Can't find valid F2FS filesystem in 2th superblock
+[    2.148242] erofs: (device mmcblk1p4): mounted with root inode @ nid 37.
+[    2.148948] VFS: Mounted root (erofs filesystem) readonly on device 179:4.
+[    2.149637] devtmpfs: mounted
+[    2.150838] Freeing unused kernel memory: 2304K
+[    2.151410] Run /sbin/init as init process
+[    2.772084] systemd[1]: Inserted module 'autofs4'
+[    2.854042] systemd[1]: systemd 256.17 running in system mode (+PAM +AUDIT -SELINUX +APPARMOR -IMA -SMACK +SECCOMP -GCRYPT -GNUTLS +OPENSSL -ACL +BLKID +CURL -ELFUTILS -FIDO2 -IDN2 -IDN +IPTC +KMOD +LIBCRYPTSETUP +LIBCRYPTSETUP_PLUGINS +LIBFDISK +PCRE2 -PWQUALITY -P11KIT -QRENCODE -TPM2 -BZIP2 -LZ4 -XZ +ZLIB -ZSTD -BPF_FRAMEWORK -XKBCOMMON -UTMP -SYSVINIT -LIBARCHIVE)
+[    2.856926] systemd[1]: Detected architecture arm64.
+
+Welcome to Home Assistant OS 17.1!
+
+[    2.875667] systemd[1]: Hostname set to <homeassistant>.
+[    2.876397] systemd[1]: Installed transient /etc/machine-id file.
+[    2.931065] systemd[1]: Failed to create timezone change event source: No such file or directory
+[    3.275143] systemd[1]: Queued start job for default target Multi-User System.
+[    3.390872] systemd[1]: Created slice Slice /system/ha-cli.
+[  OK  ] Created slice Slice /system/ha-cli.
+[    3.406366] systemd[1]: Created slice Slice /system/modprobe.
+[  OK  ] Created slice Slice /system/modprobe.
+[    3.426397] systemd[1]: Created slice Slice /system/serial-getty.
+[  OK  ] Created slice Slice /system/serial-getty.
+[    3.446344] systemd[1]: Created slice Slice /system/systemd-fsck.
+[  OK  ] Created slice Slice /system/systemd-fsck.
+[    3.466346] systemd[1]: Created slice Slice /system/systemd-growfs.
+[  OK  ] Created slice Slice /system/systemd-growfs.
+[    3.485759] systemd[1]: Created slice User and Session Slice.
+[  OK  ] Created slice User and Session Slice.
+[    3.504371] systemd[1]: Started Dispatch Password Requests to Console Directory Watch.
+[  OK  ] Started Dispatch Password Requests to Console Directory Watch.
+[    3.524250] systemd[1]: Started Forward Password Requests to Wall Directory Watch.
+[  OK  ] Started Forward Password Requests to Wall Directory Watch.
+[    3.544146] systemd[1]: Expecting device /dev/disk/by-label/hassos-boot...
+         Expecting device /dev/disk/by-label/hassos-boot...
+[    3.564043] systemd[1]: Expecting device /dev/disk/by-label/hassos-data...
+         Expecting device /dev/disk/by-label/hassos-data...
+[    3.584013] systemd[1]: Expecting device /dev/disk/by-label/hassos-overlay...
+         Expecting device /dev/disk/by-label/hassos-overlay...
+[    3.604020] systemd[1]: Expecting device /dev/ttyS2...
+         Expecting device /dev/ttyS2...
+[    3.624021] systemd[1]: Expecting device /dev/zram2...
+         Expecting device /dev/zram2...
+[    3.644058] systemd[1]: Reached target Local Encrypted Volumes.
+[  OK  ] Reached target Local Encrypted Volumes.
+[    3.664099] systemd[1]: Reached target HassOS hardware targets.
+[  OK  ] Reached target HassOS hardware targets.
+[    3.684079] systemd[1]: Reached target HassOS zram targets.
+[  OK  ] Reached target HassOS zram targets.
+[    3.704048] systemd[1]: Reached target Local Integrity Protected Volumes.
+[  OK  ] Reached target Local Integrity Protected Volumes.
+[    3.724104] systemd[1]: Reached target NFS client services.
+[  OK  ] Reached target NFS client services.
+[    3.744077] systemd[1]: Reached target Path Units.
+[  OK  ] Reached target Path Units.
+[    3.764075] systemd[1]: Reached target Preparation for Remote File Systems.
+[  OK  ] Reached target Preparation for Remote File Systems.
+[    3.784044] systemd[1]: Reached target Remote Encrypted Volumes.
+[  OK  ] Reached target Remote Encrypted Volumes.
+[    3.804055] systemd[1]: Reached target Remote File Systems.
+[  OK  ] Reached target Remote File Systems.
+[    3.824053] systemd[1]: Reached target Remote Verity Protected Volumes.
+[  OK  ] Reached target Remote Verity Protected Volumes.
+[    3.844070] systemd[1]: Reached target Slice Units.
+[  OK  ] Reached target Slice Units.
+[    3.864143] systemd[1]: Reached target Local Verity Protected Volumes.
+[  OK  ] Reached target Local Verity Protected Volumes.
+[    3.884505] systemd[1]: Listening on D-Bus System Message Bus Socket.
+[  OK  ] Listening on D-Bus System Message Bus Socket.
+[    3.994413] systemd[1]: Listening on RPCbind Server Activation Socket.
+[  OK  ] Listening on RPCbind Server Activation Socket.
+[    4.014194] systemd[1]: Reached target RPC Port Mapper.
+[  OK  ] Reached target RPC Port Mapper.
+[    4.038515] systemd[1]: Listening on Process Core Dump Socket.
+[  OK  ] Listening on Process Core Dump Socket.
+[    4.056914] systemd[1]: Listening on Credential Encryption/Decryption.
+[  OK  ] Listening on Credential Encryption/Decryption.
+[    4.074973] systemd[1]: Listening on Journal Audit Socket.
+[  OK  ] Listening on Journal Audit Socket.
+[    4.094581] systemd[1]: Listening on Journal Socket (/dev/log).
+[  OK  ] Listening on Journal Socket (/dev/log).
+[    4.114590] systemd[1]: Listening on Journal Sockets.
+[  OK  ] Listening on Journal Sockets.
+[    4.116410] systemd[1]: Listening on udev Control Socket.
+[  OK  ] Listening on udev Control Socket.
+[    4.134441] systemd[1]: Listening on udev Kernel Socket.
+[  OK  ] Listening on udev Kernel Socket.
+[    4.159469] systemd[1]: Mounting Huge Pages File System...
+         Mounting Huge Pages File System...
+[    4.234785] systemd[1]: Mounting POSIX Message Queue File System...
+         Mounting POSIX Message Queue File System...
+[    4.240872] systemd[1]: Mounting Kernel Debug File System...
+         Mounting Kernel Debug File System...
+[    4.254465] systemd[1]: Kernel Trace File System was skipped because of an unmet condition check (ConditionPathExists=/sys/kernel/tracing).
+[    4.260648] systemd[1]: Starting D-Bus System Message Bus...
+         Starting D-Bus System Message Bus...
+[    4.278893] systemd[1]: Starting Create List of Static Device Nodes...
+         Starting Create List of Static Device Nodes...
+[    4.285091] systemd[1]: Starting Load Kernel Module configfs...
+         Starting Load Kernel Module configfs...
+[    4.313397] systemd[1]: Starting Load Kernel Module drm...
+         Starting Load Kernel Module drm...
+[    4.338461] systemd[1]: Starting Load Kernel Module efi_pstore...
+         Starting Load Kernel Module efi_pstore...
+[    4.345447] systemd[1]: Starting Load Kernel Module fuse...
+         Starting Load Kernel Module fuse...
+[    4.373414] systemd[1]: Starting Journal Service...
+         Starting Journal Service...
+[    4.399201] systemd[1]: Starting Generate network units from Kernel command line...
+         Starting Generate network units from Kernel command line...
+[    4.418875] systemd[1]: Starting Remount Root and Kernel File Systems...
+         Starting Remount Root and Kernel File Systems...
+[    4.440201] systemd[1]: Starting Load udev Rules from Credentials...
+         Starting Load udev Rules from Credentials...
+[    4.450744] systemd[1]: Starting Coldplug All udev Devices...
+         Starting Coldplug All udev Devices...
+[    4.470157] systemd[1]: Starting Disk Manager...
+         Starting Disk Manager...
+[    4.482678] systemd-journald[144]: Collecting audit messages is enabled.
+[    4.495002] systemd[1]: Starting HassOS ZRAM tmp...
+         Starting HassOS ZRAM tmp...
+[    4.519304] systemd[1]: Starting HassOS ZRAM var...
+         Starting HassOS ZRAM var...
+[    4.551325] systemd[1]: Started D-Bus System Message Bus.
+[  OK  ] Started D-Bus System Message Bus.
+[    4.573016] audit: type=1130 audit(1771992394.210:2): pid=1 uid=0 auid=4294967295 ses=4294967295 subj=unconfined msg='unit=dbus-broker comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[    4.573810] systemd[1]: Mounted Huge Pages File System.
+[  OK  ] Mounted Huge Pages File System.
+[    4.577058] systemd[1]: Mounted POSIX Message Queue File System.
+[  OK  ] Mounted POSIX Message Queue File System.
+[    4.595725] systemd[1]: Mounted Kernel Debug File System.
+[  OK  ] Mounted Kernel Debug File System.
+[    4.604268] systemd[1]: Finished Create List of Static Device Nodes.
+[  OK  ] Finished Create List of Static Device Nodes.
+[    4.625572] audit: type=1130 audit(1771992394.270:3): pid=1 uid=0 auid=4294967295 ses=4294967295 subj=unconfined msg='unit=kmod-static-nodes comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[    4.626207] systemd[1]: modprobe@configfs.service: Deactivated successfully.
+[    4.628987] systemd[1]: Finished Load Kernel Module configfs.
+[  OK  ] Finished Load Kernel Module configfs.
+[    4.644905] audit: type=1130 audit(1771992394.290:4): pid=1 uid=0 auid=4294967295 ses=4294967295 subj=unconfined msg='unit=modprobe@configfs comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[    4.645687] systemd[1]: Started Journal Service.
+[    4.646720] audit: type=1131 audit(1771992394.290:5): pid=1 uid=0 auid=4294967295 ses=4294967295 subj=unconfined msg='unit=modprobe@configfs comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[    4.649546] zram2: detected capacity change from 0 to 32768
+[    4.649629] zram1: detected capacity change from 0 to 65536
+[  OK  ] Started Journal Service.
+[    4.664475] audit: type=1130 audit(1771992394.310:6): pid=1 uid=0 auid=4294967295 ses=4294967295 subj=unconfined msg='unit=systemd-journald comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[  OK  ] Finished Load Kernel Module drm.
+[    4.689947] audit: type=1130 audit(1771992394.330:7): pid=1 uid=0 auid=4294967295 ses=4294967295 subj=unconfined msg='unit=modprobe@drm comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[    4.691740] audit: type=1131 audit(1771992394.330:8): pid=1 uid=0 auid=4294967295 ses=4294967295 subj=unconfined msg='unit=modprobe@drm comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[  OK  ] Finished Load Kernel Module efi_pstore.
+[    4.714289] audit: type=1130 audit(1771992394.360:9): pid=1 uid=0 auid=4294967295 ses=4294967295 subj=unconfined msg='unit=modprobe@efi_pstore comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[    4.716145] audit: type=1131 audit(1771992394.360:10): pid=1 uid=0 auid=4294967295 ses=4294967295 subj=unconfined msg='unit=modprobe@efi_pstore comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[  OK  ] Finished Load Kernel Module fuse.
+[  OK  ] Finished Generate network units from Kernel command line.
+[  OK  ] Finished Remount Root and Kernel File Systems.
+[  OK  ] Finished Load udev Rules from Credentials.
+[  OK  ] Reached target Preparation for Network.
+         Mounting FUSE Control File System...
+         Mounting Kernel Configuration File System...
+         Starting Create Static Device Nodes in /dev gracefully...
+[  OK  ] Mounted FUSE Control File System.
+[  OK  ] Mounted Kernel Configuration File System.
+[  OK  ] Finished Create Static Device Nodes in /dev gracefully.
+         Starting Create Static Device Nodes in /dev...
+[  OK  ] Finished Coldplug All udev Devices.
+[    5.134615] kauditd_printk_skb: 6 callbacks suppressed
+[    5.134630] audit: type=1130 audit(1771992394.780:17): pid=1 uid=0 auid=4294967295 ses=4294967295 subj=unconfined msg='unit=systemd-udev-trigger comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[  OK  ] Finished Create Static Device Nodes in /dev.
+[    5.184699] audit: type=1130 audit(1771992394.830:18): pid=1 uid=0 auid=4294967295 ses=4294967295 subj=unconfined msg='unit=systemd-tmpfiles-setup-dev comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[  OK  ] Reached target Preparation for Local File Systems.
+[    5.207853] audit: type=1334 audit(1771992394.850:19): prog-id=6 op=LOAD
+[    5.208499] audit: type=1334 audit(1771992394.850:20): prog-id=7 op=LOAD
+         Starting Rule-based Manager for Device Events and Files...
+[  OK  ] Started Rule-based Manager for Device Events and Files.
+[    5.437918] audit: type=1130 audit(1771992395.080:21): pid=1 uid=0 auid=4294967295 ses=4294967295 subj=unconfined msg='unit=systemd-udevd comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[  OK  ] Found device /dev/zram2.
+[    5.578647] rk_gmac-dwmac fe010000.ethernet end0: renamed from eth0
+[  OK  ] Found device /dev/ttyS2.
+[  OK  ] Found device /dev/disk/by-label/hassos-boot.
+         Starting File System Check on /dev/disk/by-label/hassos-boot...
+[  OK  ] Found device /dev/disk/by-label/hassos-overlay.
+[  OK  ] Found device /dev/disk/by-label/hassos-data.
+[  OK  ] Finished File System Check on /dev/disk/by-label/hassos-boot.
+[    6.224845] audit: type=1130 audit(1771992395.870:22): pid=1 uid=0 auid=4294967295 ses=4294967295 subj=unconfined msg='unit=systemd-fsck@dev-disk-by\x2dlabel-hassos\x2dboot comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+         Mounting HassOS boot partition...
+         Starting File System Check on /dev/disk/by-label/hassos-data...
+         Starting File System Check on /dev/disk/by-label/hassos-overlay...
+[    6.473551] panfrost fde60000.gpu: clock rate = 594000000
+[    6.474171] panfrost fde60000.gpu: bus_clock rate = 500000000
+[    6.484861] panfrost fde60000.gpu: mali-g52 id 0x7402 major 0x1 minor 0x0 status 0x0
+[    6.485581] panfrost fde60000.gpu: features: 00000000,00000cf7, issues: 00000000,00000400
+[    6.486306] panfrost fde60000.gpu: Features: L2:0x07110206 Shader:0x00000002 Tiler:0x00000209 Mem:0x1 MMU:0x00002823 AS:0xff JS:0x7
+[    6.487353] panfrost fde60000.gpu: shader_present=0x1 l2_present=0x1
+[    6.510709] [drm] Initialized panfrost 1.2.0 for fde60000.gpu on minor 0
+[    6.565782] rockchip-vop2 fe040000.vop: Adding to iommu group 0
+[    6.600436] rockchip-drm display-subsystem: bound fe040000.vop (ops vop2_component_ops [rockchipdrm])
+[    6.649960] dwhdmi-rockchip fe0a0000.hdmi: Detected HDMI TX controller v2.11a with HDCP (DWC HDMI 2.0 TX PHY)
+[    6.662809] dwhdmi-rockchip fe0a0000.hdmi: registered DesignWare HDMI I2C bus driver
+[    6.667847] rockchip-rga fdeb0000.rga: HW Version: 0x03.02
+[    6.686078] hantro-vpu fdea0000.video-codec: Adding to iommu group 1
+[    6.689915] rockchip-rga fdeb0000.rga: Registered rockchip-rga as /dev/video0
+[    6.691200] rockchip-drm display-subsystem: bound fe0a0000.hdmi (ops dw_hdmi_rockchip_ops [rockchipdrm])
+[    6.694945] hantro-vpu fdea0000.video-codec: registered rockchip,rk3568-vpu-dec as /dev/video1
+[    6.698224] [drm] Initialized rockchip 1.0.0 for display-subsystem on minor 1
+[    6.699115] rockchip-drm display-subsystem: [drm] Cannot find any crtc or sizes
+[    6.700354] rockchip-drm display-subsystem: [drm] Cannot find any crtc or sizes
+[  OK  ] Mounted HassOS boot partition.
+[    6.758230] hantro-vpu fdee0000.video-codec: Adding to iommu group 2
+[    6.764242] hantro-vpu fdee0000.video-codec: registered rockchip,rk3568-vepu-enc as /dev/video2
+[  OK  ] Finished File System Check on /dev/disk/by-label/hassos-overlay.
+[    6.766112] audit: type=1130 audit(1771992396.410:23): pid=1 uid=0 auid=4294967295 ses=4294967295 subj=unconfined msg='unit=systemd-fsck@dev-disk-by\x2dlabel-hassos\x2doverlay comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[  OK  ] Finished File System Check on /dev/disk/by-label/hassos-data.
+[    6.811973] cfg80211: Loading compiled-in X.509 certificates for regulatory database
+[    6.819684] audit: type=1130 audit(1771992396.460:24): pid=1 uid=0 auid=4294967295 ses=4294967295 subj=unconfined msg='unit=systemd-fsck@dev-disk-by\x2dlabel-hassos\x2ddata comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[    6.829378] Loaded X.509 cert 'sforshee: 00b28ddf47aef9cea7'
+[    6.830462] Loaded X.509 cert 'wens: 61c038651aabdcf94bd0ac7ff06c7248db18c600'
+         Mounting HassOS overlay partition...
+[    7.019231] EXT4-fs (mmcblk1p8): mounted filesystem 8e872fdd-7c1f-4119-a1b6-1150eb9816d9 r/w with ordered data mode. Quota mode: none.
+[  OK  ] Mounted HassOS overlay partition.
+         Mounting Persistent /etc/default directory...
+         Mounting Dropbear persistent keys...
+         Mounting Kernel persistent modprobe.d...
+         Mounting Kernel persistent modules-load.d...
+[    7.224852] brcmfmac: brcmf_fw_alloc_request: using brcm/brcmfmac43456-sdio for chip BCM4345/9
+[    7.226847] brcmfmac mmc2:0001:1: Direct firmware load for brcm/brcmfmac43456-sdio.xunlong,orangepi-3b-v2.1.bin failed with error -2
+[    7.230639] usbcore: registered new interface driver brcmfmac
+         Mounting Kernel persistent sysctl.d...
+[    7.276019] brcmfmac mmc2:0001:1: Direct firmware load for brcm/brcmfmac43456-sdio.clm_blob failed with error -2
+         Mounting Udev persistent rules.d...
+         Mounting USB modeswitch persistent directory...
+         Mounting Docker persistent user...
+         Mounting Dropbear persistent user...
+         Starting HassOS data resizing...
+         Starting HassOS overlay setup...
+[  OK  ] Mounted Persistent /etc/default directory.
+[    7.506610] brcmfmac: brcmf_c_process_clm_blob: no clm_blob available (err=-2), device may have limited channels available
+[    7.507625] brcmfmac: brcmf_c_process_txcap_blob: no txcap_blob available (err=-2)
+[  OK  ] Mounted Dropbear persistent keys    7.508942] brcmfmac: brcmf_c_preinit_dcmds: Firmware: BCM4345/9 wl0: Feb 11 2020 11:54:51 version 7.45.96.61 (be7af2d@shgit) (r745790) FWID 01-a41d86bd es7.c5.n4.a3
+m.
+[  OK  ] Mounted Kernel persistent modprobe.d.
+[  OK  ] Mounted Kernel persistent modules-load.d.
+[  OK  ] Mounted Kernel persistent sysctl.d.
+[  OK  ] Mounted Udev persistent rules.d.
+[  OK  ] Mounted USB modeswitch persistent directory.
+[  OK  ] Mounted Docker persistent user.
+[  OK  ] Mounted Dropbear persistent user.
+[    7.616181] Bluetooth: Core ver 2.22
+[    7.616541] Bluetooth: Starting self testing
+[  OK  ] Finished HassOS overlay setup.
+[    7.627147] audit: type=1130 audit(1771992397.270:25): pid=1 uid=0 auid=4294967295 ses=4294967295 subj=unconfined msg='unit=hassos-overlay comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[    7.642466] Bluetooth: ECDH test passed in 24932 usecs
+[    7.659518] Bluetooth: SMP test passed in 16086 usecs
+[    7.660057] Bluetooth: Finished self testing
+[    7.674143] NET: Registered PF_BLUETOOTH protocol family
+[    7.674659] Bluetooth: HCI device and connection manager initialized
+[    7.675255] Bluetooth: HCI socket layer initialized
+[    7.675836] Bluetooth: L2CAP socket layer initialized
+[    7.676369] Bluetooth: SCO socket layer initialized
+[  OK  ] Finished HassOS data resizing.
+[    7.714110] audit: type=1130 audit(1771992397.350:26): pid=1 uid=0 auid=4294967295 ses=4294967295 subj=unconfined msg='unit=hassos-expand comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+         Mounting NetworkManager persistent system connections...
+[    7.803826] btsdio mmc2:0001:3: probe with driver btsdio failed with error -110
+         Mounting Hostname persistent configuration...
+         Mounting Hosts persistent configuration...
+         Mounting Timesyncd persistent configuration...
+         Mounting HassOS data partition...
+         Starting Retrigger udev rules after user rules mounted...
+[    7.969740] random: udisksd: uninitialized urandom read (16 bytes read)
+         Starting Apply Kernel Variables...
+[    8.026815] Bluetooth: HCI UART driver ver 2.3
+[    8.035425] EXT4-fs (mmcblk1p9): mounted filesystem 97b78652-16c8-4bce-9d15-5780f7b8e09e r/w with ordered data mode. Quota mode: none.
+[    8.065223] Bluetooth: HCI UART protocol H4 registered
+[    8.065719] Bluetooth: HCI UART protocol BCSP registered
+[    8.066327] Bluetooth: HCI UART protocol LL registered
+[    8.067065] Bluetooth: HCI UART protocol ATH3K registered
+[    8.067916] Bluetooth: HCI UART protocol Three-wire (H5) registered
+[    8.069123] Bluetooth: HCI UART protocol Intel registered
+[    8.070554] Bluetooth: HCI UART protocol Broadcom registered
+[    8.071172] Bluetooth: HCI UART protocol QCA registered
+[    8.071679] Bluetooth: HCI UART protocol AG6XX registered
+[    8.071787] Bluetooth: HCI UART protocol Marvell registered
+[  OK  ] Mounted NetworkManager persistent system connections.
+[  OK  ] Mounted Hostname persistent configuration.
+[  OK  ] Mounted Hosts persistent configuration.
+[  OK  ] Mounted Timesyncd persistent configuration.
+[  OK  ] Mounted HassOS data partition.
+[    8.184285] of_dma_request_slave_channel: dma-names property of node '/serial@fe650000' missing or empty
+[  OK  ] Started Disk Manager.
+[  OK  ] Reached target Sound Card.
+         Starting Grow File System on /mnt/data...
+         Starting Virtual Console Setup...
+[  OK  ] Finished Apply Kernel Variables.
+[  OK  ] Finished Grow File System on /mnt/data.
+[  OK  ] Finished Virtual Console Setup.
+         Starting HAOS swap...
+         Starting HassOS data resizing...
+         Starting Load Kernel Module efi_pstore...
+[  OK  ] Finished HassOS ZRAM var.
+[  OK  ] Finished HassOS ZRAM tmp.
+[  OK  ] Finished HAOS swap.
+[  OK  ] Finished Load Kernel Module efi_pstore.
+         Activating swap HAOS swap file...
+[  OK  ] Finished HassOS data resizing.
+[  OK  ] Activated swap HAOS swap file.
+[  OK  ] Reached target Swaps.
+         Mounting Temporary Directory /tmp...
+         Mounting Buildroot /var tmpfs...
+[  OK  ] Mounted Temporary Directory /tmp.
+[  OK  ] Mounted Buildroot /var tmpfs.
+         Mounting NetworkManager persistent data...
+         Mounting Bluetooth persistent state...
+         Mounting Docker persistent data...
+         Mounting Systemd persistent state...
+         Mounting Systemd persistent logging...
+[  OK  ] Mounted NetworkManager persistent data.
+[  OK  ] Mounted Bluetooth persistent state.
+[  OK  ] Mounted Docker persistent data.
+[  OK  ] Mounted Systemd persistent state.
+[  OK  ] Mounted Systemd persistent logging.
+[  OK  ] Reached target Local File Systems.
+         Starting Flush Journal to Persistent Storage...
+         Starting Load/Save OS Random Seed...
+[  OK  ] Finished Retrigger udev rules after user rules mounted.
+[  OK  ] Reached target HassOS overlay targets.
+         Starting Load Kernel Module efi_pstore...
+[  OK  ] Finished Load Kernel Module efi_pstore.
+[  OK  ] Finished Flush Journal to Persistent Storage.
+         Starting Create System Files and Directories...
+[  OK  ] Finished Create System Files and Directories.
+         Starting Security Auditing Service...
+         Starting Network Name Resolution...
+[  OK  ] Stopped Virtual Console Setup.
+         Stopping Virtual Console Setup...
+         Starting Virtual Console Setup...
+[  OK  ] Finished Virtual Console Setup.
+[  OK  ] Started Security Auditing Service.
+[  OK  ] Started Network Name Resolution.
+[  OK  ] Finished Load/Save OS Random Seed.
+[  OK  ] Reached target Host and Network Name Lookups.
+[  OK  ] Reached target System Initialization.
+[  OK  ] Started Daily Cleanup of Temporary Directories.
+         Starting Docker Socket for the API...
+[  OK  ] Listening on Hostname Service Socket.
+[  OK  ] Listening on Journal Gateway Service Socket.
+         Starting Home Assistant OS Agent...
+[  OK  ] Listening on Docker Socket for the API.
+[  OK  ] Reached target Socket Units.
+[  OK  ] Reached target Basic System.
+         Starting Network Manager...
+         Starting Bluetooth service...
+         Starting Docker environment and config initialization...
+         Starting Configure multigenerational LRU...
+         Starting HassOS persists data on bootstate...
+         Starting RAUC Update Service...
+         Starting RPC Bind...
+         Starting User Login Management...
+         Starting WPA supplicant...
+[  OK  ] Finished Docker environment and config initialization.
+[  OK  ] Started RPC Bind.
+[  OK  ] Finished Configure multigenerational LRU.
+[  OK  ] Finished HassOS persists data on bootstate.
+[  OK  ] Started Bluetooth service.
+[  OK  ] Started User Login Management.
+[  OK  ] Reached target Bluetooth Support.
+         Starting Hostname Service...
+[  OK  ] Started WPA supplicant.
+[  OK  ] Started Home Assistant OS Agent.
+[  OK  ] Started RAUC Update Service.
+         Starting Ensure rauc.db contains version information...
+[  OK  ] Finished Ensure rauc.db contains version information.
+[  OK  ] Started Hostname Service.
+         Starting Network Manager Script Dispatcher Service...
+[  OK  ] Started Network Manager.
+[  OK  ] Reached target Network.
+         Starting Network Manager Wait Online...
+         Starting containerd container runtime...
+         Starting HassOS Configuration Manager...
+         Starting Permit User Sessions...
+[  OK  ] Started Network Manager Script Dispatcher Service.
+[  OK  ] Finished Permit User Sessions.
+[  OK  ] Finished HassOS Configuration Manager.
+[  OK  ] Started containerd container runtime.
+[  OK  ] Finished Network Manager Wait Online.
+[  OK  ] Reached target Network is Online.
+         Starting Notify NFS peers of a restart...
+         Starting Wait Until Kernel Time Synchronized...
+         Starting Network Time Synchronization...
+[  OK  ] Started Notify NFS peers of a restart.
+[  OK  ] Started Network Time Synchronization.
+[  OK  ] Reached target System Time Set.
+[  OK  ] Finished Wait Until Kernel Time Synchronized.
+[  OK  ] Reached target System Time Synchronized.
+[  OK  ] Started Discard unused filesystem blocks once a week.
+[  OK  ] Started Remove Bluetooth cache entries.
+[  OK  ] Reached target Timer Units.
+         Starting HassOS AppArmor...
+[  OK  ] Finished HassOS AppArmor.
+         Starting Docker Application Container Engine...
+[  OK  ] Started libcontainer container 886…d3411b094874e77d54f761d5117234472e.
+[  OK  ] Started Docker Application Container Engine.
+         Starting HassOS supervisor...
+[  OK  ] Started HassOS supervisor.
+[  OK  ] Started Home Assistant CLI.
+[  OK  ] Started Serial Getty on ttyS2.
+[  OK  ] Reached target Login Prompts.
+[  OK  ] Reached target Multi-User System.
+
+Welcome to Home Assistant
+homeassistant login: root
+Welcome to Home Assistant OS.
+
+Use `ha` to access the Home Assistant CLI.
+# [  120.975434] ieee80211 phy0: brcmf_cfg80211_connect: BRCMF_C_SET_SSID failed (-52)
+[  121.883129] ieee80211 phy0: brcmf_cfg80211_connect: BRCMF_C_SET_SSID failed (-52)
+
+#
+# docker ps -a
+CONTAINER ID   IMAGE                                                       COMMAND               CREATED          STATUS                       PORTS                                     NAMES
+7669f25671e7   ghcr.io/home-assistant/aarch64-hassio-audio:2026.02.0       "/init"               1 second ago     Created                                                                hassio_audio
+2011d8ff4912   ghcr.io/home-assistant/aarch64-hassio-dns:2026.02.0         "/init"               5 seconds ago    Up 2 seconds                                                           hassio_dns
+413dd040e0a4   ghcr.io/home-assistant/aarch64-hassio-cli:2026.02.0         "/init"               7 seconds ago    Up 5 seconds                                                           hassio_cli
+6b2862a60d66   ghcr.io/lovely-him/orangepi3b-homeassistant:2026.2.3        "/init"               12 minutes ago   Exited (137) 2 minutes ago                                             homeassistant
+1d17b1d5c505   ghcr.io/home-assistant/aarch64-hassio-multicast:2026.02.0   "/init"               12 minutes ago   Exited (0) 2 minutes ago                                               hassio_multicast
+886ed37200a2   ghcr.io/home-assistant/aarch64-hassio-observer:2026.02.0    "/usr/bin/observer"   12 minutes ago   Up 26 seconds                0.0.0.0:4357->80/tcp, [::]:4357->80/tcp   hassio_observer
+7b75d9a17e8f   ghcr.io/lovely-him/aarch64-hassio-supervisor:latest         "/init"               14 minutes ago   Up 23 seconds                                                          hassio_supervisor
+# docker logs -f homeassistant
+s6-rc: info: service s6rc-oneshot-runner: starting
+s6-rc: info: service s6rc-oneshot-runner successfully started
+s6-rc: info: service fix-attrs: starting
+s6-rc: info: service fix-attrs successfully started
+s6-rc: info: service legacy-cont-init: starting
+s6-rc: info: service legacy-cont-init successfully started
+s6-rc: info: service legacy-services: starting
+services-up: info: copying legacy longrun home-assistant (no readiness notification)
+s6-rc: info: service legacy-services successfully started
+2026-02-25 04:05:24.607 WARNING (MainThread) [homeassistant.helpers.translation] Failed to load integration for translation: Invalid domain hassio.sensor
+2026-02-25 04:05:24.610 WARNING (MainThread) [homeassistant.helpers.translation] Failed to load integration for translation: Invalid domain cloud.tts
+2026-02-25 04:05:24.611 WARNING (MainThread) [homeassistant.helpers.translation] Failed to load integration for translation: Invalid domain backup.sensor
+2026-02-25 04:05:24.611 WARNING (MainThread) [homeassistant.helpers.translation] Failed to load integration for translation: Invalid domain hassio.update
+2026-02-25 04:05:24.611 WARNING (MainThread) [homeassistant.helpers.translation] Failed to load integration for translation: Invalid domain hassio.switch
+2026-02-25 04:05:24.611 WARNING (MainThread) [homeassistant.helpers.translation] Failed to load integration for translation: Invalid domain sun.binary_sensor
+2026-02-25 04:05:24.611 WARNING (MainThread) [homeassistant.helpers.translation] Failed to load integration for translation: Invalid domain sun.sensor
+2026-02-25 04:05:24.612 WARNING (MainThread) [homeassistant.helpers.translation] Failed to load integration for translation: Invalid domain energy.sensor
+2026-02-25 04:05:24.612 WARNING (MainThread) [homeassistant.helpers.translation] Failed to load integration for translation: Invalid domain backup.event
+2026-02-25 04:05:24.612 WARNING (MainThread) [homeassistant.helpers.translation] Failed to load integration for translation: Invalid domain homeassistant.scene
+2026-02-25 04:05:24.612 WARNING (MainThread) [homeassistant.helpers.translation] Failed to load integration for translation: Invalid domain hassio.binary_sensor
+2026-02-25 04:05:24.612 WARNING (MainThread) [homeassistant.helpers.translation] Failed to load integration for translation: Invalid domain mobile_app.notify
+2026-02-25 04:05:37.726 ERROR (MainThread) [homeassistant.components.hassio.handler] Client error on /info request Cannot connect to host 172.30.32.2:80 ssl:default [Connect call failed ('172.30.32.2', 80)]
+2026-02-25 04:05:37.728 ERROR (MainThread) [homeassistant.components.hassio.handler] Client error on /core/info request Cannot connect to host 172.30.32.2:80 ssl:default [Connect call failed ('172.30.32.2', 80)]
+2026-02-25 04:05:37.731 ERROR (MainThread) [homeassistant.components.hassio.handler] Client error on /supervisor/info request Cannot connect to host 172.30.32.2:80 ssl:default [Connect call failed ('172.30.32.2', 80)]
+2026-02-25 04:05:37.733 ERROR (MainThread) [homeassistant.components.hassio.handler] Client error on /os/info request Cannot connect to host 172.30.32.2:80 ssl:default [Connect call failed ('172.30.32.2', 80)]
+2026-02-25 04:05:37.734 ERROR (MainThread) [homeassistant.components.hassio.coordinator] Error fetching hassio data: Error on Supervisor API:
+s6-rc: info: service legacy-services: stopping
+Unable to find configuration. Creating default one in /config
+[04:05:49] INFO: Home Assistant Core finish process exit code 0
+[04:05:49] INFO: Home Assistant Core service shutdown
+s6-rc: info: service legacy-services successfully stopped
+s6-rc: info: service legacy-cont-init: stopping
+s6-rc: info: service legacy-cont-init successfully stopped
+s6-rc: info: service fix-attrs: stopping
+s6-rc: info: service fix-attrs successfully stopped
+s6-rc: info: service s6rc-oneshot-runner: stopping
+s6-rc: info: service s6rc-oneshot-runner successfully stopped
+# ip a
+1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1000
+    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
+    inet 127.0.0.1/8 scope host lo
+       valid_lft forever preferred_lft forever
+    inet6 ::1/128 scope host noprefixroute
+       valid_lft forever preferred_lft forever
+2: end0: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1500 qdisc mq state DOWN group default qlen 1000
+    link/ether d2:48:39:7e:f3:1b brd ff:ff:ff:ff:ff:ff
+3: wlan0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc fq_codel state UP group default qlen 1000
+    link/ether 40:d9:5a:62:d9:de brd ff:ff:ff:ff:ff:ff
+    inet 192.168.64.47/24 brd 192.168.64.255 scope global dynamic noprefixroute wlan0
+       valid_lft 3486sec preferred_lft 3486sec
+    inet6 fe80::3e25:bf93:4ae2:4938/64 scope link noprefixroute
+       valid_lft forever preferred_lft forever
+4: hassio: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP group default
+    link/ether b2:ae:af:40:94:bb brd ff:ff:ff:ff:ff:ff
+    inet 172.30.32.1/23 brd 172.30.33.255 scope global hassio
+       valid_lft forever preferred_lft forever
+    inet6 fd0c:ac1e:2100::1/48 scope global nodad
+       valid_lft forever preferred_lft forever
+    inet6 fe80::b0ae:afff:fe40:94bb/64 scope link proto kernel_ll
+       valid_lft forever preferred_lft forever
+5: docker0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP group default
+    link/ether 2e:cb:d2:bb:78:3a brd ff:ff:ff:ff:ff:ff
+    inet 172.30.232.1/23 brd 172.30.233.255 scope global docker0
+       valid_lft forever preferred_lft forever
+    inet6 fe80::2ccb:d2ff:febb:783a/64 scope link proto kernel_ll
+       valid_lft forever preferred_lft forever
+6: veth3261ce3@if2: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue master hassio state UP group default
+    link/ether fe:a3:2c:a0:7b:4f brd ff:ff:ff:ff:ff:ff link-netnsid 0
+    inet6 fe80::fca3:2cff:fea0:7b4f/64 scope link proto kernel_ll
+       valid_lft forever preferred_lft forever
+7: veth3398525@if2: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue master docker0 state UP group default
+    link/ether c6:50:e9:20:52:9d brd ff:ff:ff:ff:ff:ff link-netnsid 1
+    inet6 fe80::c450:e9ff:fe20:529d/64 scope link proto kernel_ll
+       valid_lft forever preferred_lft forever
+8: veth9f993f2@if3: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue master hassio state UP group default
+    link/ether 7a:25:37:60:55:45 brd ff:ff:ff:ff:ff:ff link-netnsid 1
+    inet6 fe80::7825:37ff:fe60:5545/64 scope link proto kernel_ll
+       valid_lft forever preferred_lft forever
+9: veth041012e@if2: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue master hassio state UP group default
+    link/ether ae:4a:69:03:c7:8a brd ff:ff:ff:ff:ff:ff link-netnsid 2
+    inet6 fe80::ac4a:69ff:fe03:c78a/64 scope link proto kernel_ll
+       valid_lft forever preferred_lft forever
+10: vethe0f3c88@if2: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue master hassio state UP group default
+    link/ether d2:57:24:72:70:7c brd ff:ff:ff:ff:ff:ff link-netnsid 3
+    inet6 fe80::d057:24ff:fe72:707c/64 scope link proto kernel_ll
+       valid_lft forever preferred_lft forever
+11: veth3c511a9@if2: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue master hassio state UP group default
+    link/ether 3e:da:97:10:af:90 brd ff:ff:ff:ff:ff:ff link-netnsid 4
+    inet6 fe80::3cda:97ff:fe10:af90/64 scope link proto kernel_ll
+       valid_lft forever preferred_lft forever
+#

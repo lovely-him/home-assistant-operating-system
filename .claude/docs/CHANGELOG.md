@@ -9,6 +9,17 @@
 
 ---
 
+## 2026-02-26
+
+### 新功能 (Features)
+- feat(docker): 添加 Docker Hub 镜像加速配置, 在 daemon.json 中新增 6 个国内 registry-mirrors
+
+### 文档更新 (Documentation)
+- docs: 新增 HAOS 定制笔记 (Docker 镜像加速配置, SUPERVISOR_MACHINE 与容器镜像源)
+- docs: 新增 HACN 项目概述文档 (7 篇, 涵盖项目对比/网络优化/OTA/Supervisor/启动优化/板级支持/可复用性)
+
+---
+
 ## 2026-02-25
 
 ### 新功能 (Features)

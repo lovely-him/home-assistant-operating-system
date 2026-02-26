@@ -4,5 +4,13 @@
         "tag": "{{.Name}}"
     },
     "data-root": "/mnt/data/docker",
-    "bip": "172.30.232.1/23"
+    "bip": "172.30.232.1/23",
+    "registry-mirrors": [
+        "https://docker.1panel.live",
+        "https://docker.1ms.run",
+        "https://docker.m.daocloud.io",
+        "https://hub.rat.dev",
+        "https://proxy.vvvv.ee",
+        "https://registry.cyou"
+    ]
 }

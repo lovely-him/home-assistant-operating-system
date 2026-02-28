@@ -1,0 +1,1194 @@
+DDR V1.04 8b31f80e33 huan.he 23/04/08-16:34:59
+otp_val = 0x28354b52, otp_tmp = 0x21fe0002(spec_num = 0x1, pakg_num = 0x1)
+otp_tmp = 0x100(OTP BYTE[40] = 0)
+LP4/4x derate disable, other dram:1x trefi
+ddrconfig:3
+DDR3, 324MHz
+BW=32 Col=11 Bk=8 CS0 Row=15 CS=1 Die BW=16 Size=2048MB
+tdqss: cs0 dqs0: 554ps, dqs1: 434ps, dqs2: 651ps, dqs3: 699ps,
+
+change to: 324MHz
+clk skew:0x68
+
+change to: 528MHz
+clk skew:0x68
+
+change to: 666MHz
+clk skew:0x68
+
+change to: 786MHz(final freq)
+clk skew:0x68
+PHY drv:clk:50,ca:28,DQ:40,odt:145
+vrefinner:50%, vrefout:50%
+dram drv:34,odt:60
+cs 0:
+the read training result:
+DQS0:0x56, DQS1:0x58, DQS2:0x52, DQS3:0x50,
+min  : 0x5  0xc  0xb  0xb  0xb  0x1  0x1  0x6 , 0xe  0xd  0xa  0x8  0x1  0x0  0x1  0x1 ,
+       0x7  0x9  0x7  0x4  0x9  0x4  0x2  0x3 , 0x1  0xa  0xd  0x2  0xf  0x5  0xd  0x7 ,
+mid  :0x2a 0x34 0x31 0x31 0x32 0x26 0x25 0x2b ,0x36 0x36 0x31 0x2e 0x29 0x27 0x27 0x26 ,
+      0x28 0x2d 0x2a 0x2a 0x2d 0x26 0x28 0x29 ,0x24 0x30 0x33 0x26 0x35 0x2a 0x31 0x2c ,
+max  :0x50 0x5c 0x57 0x58 0x5a 0x4b 0x4a 0x50 ,0x5f 0x5f 0x58 0x54 0x51 0x4e 0x4d 0x4b ,
+      0x49 0x52 0x4e 0x50 0x52 0x48 0x4f 0x4f ,0x47 0x56 0x59 0x4b 0x5b 0x50 0x56 0x51 ,
+range:0x4b 0x50 0x4c 0x4d 0x4f 0x4a 0x49 0x4a ,0x51 0x52 0x4e 0x4c 0x50 0x4e 0x4c 0x4a ,
+      0x42 0x49 0x47 0x4c 0x49 0x44 0x4d 0x4c ,0x46 0x4c 0x4c 0x49 0x4c 0x4b 0x49 0x4a ,
+the write training result:
+DQS0:0x9f, DQS1:0x93, DQS2:0xa9, DQS3:0xae,
+min  :0x82 0x8a 0x89 0x88 0x88 0x7d 0x7d 0x82 0x7d ,0x7b 0x7d 0x79 0x78 0x72 0x71 0x70 0x72 0x74 ,
+      0x8b 0x94 0x92 0x8e 0x93 0x89 0x8c 0x8f 0x8c ,0x8f 0x98 0x99 0x90 0x9c 0x92 0x9a 0x95 0x92 ,
+mid  :0x9c 0xa5 0xa1 0xa1 0xa2 0x97 0x96 0x9b 0x99 ,0x97 0x99 0x94 0x93 0x8d 0x8c 0x8b 0x8b 0x90 ,
+      0xa3 0xad 0xaa 0xa9 0xac 0xa2 0xa7 0xaa 0xa7 ,0xa9 0xb3 0xb5 0xab 0xb7 0xae 0xb4 0xb1 0xae ,
+max  :0xb6 0xc1 0xba 0xbb 0xbc 0xb2 0xaf 0xb4 0xb6 ,0xb3 0xb6 0xaf 0xaf 0xa9 0xa7 0xa6 0xa5 0xad ,
+      0xbb 0xc7 0xc3 0xc4 0xc5 0xbb 0xc2 0xc5 0xc3 ,0xc4 0xcf 0xd1 0xc7 0xd3 0xca 0xcf 0xcd 0xca ,
+range:0x34 0x37 0x31 0x33 0x34 0x35 0x32 0x32 0x39 ,0x38 0x39 0x36 0x37 0x37 0x36 0x36 0x33 0x39 ,
+      0x30 0x33 0x31 0x36 0x32 0x32 0x36 0x36 0x37 ,0x35 0x37 0x38 0x37 0x37 0x38 0x35 0x38 0x38 ,
+out
+U-Boot SPL board init
+U-Boot SPL 2017.09-g72388c2622-230403 #wgh (Apr 08 2023 - 23:14:41)
+unknown raw ID 0 0 0
+unrecognized JEDEC id bytes: 00, 00, 00
+Trying to boot from MMC2
+Card did not respond to voltage select!
+mmc_init: -95, time 12
+spl: mmc init failed with error: -95
+Trying to boot from MMC1
+SPL: A/B-slot: _a, successful: 0, tries-remain: 7
+Trying fit image at 0x4000 sector
+## Verified-boot: 0
+## Checking atf-1 0x00080000 ... sha256(cc61149bc7...) + OK
+## Checking uboot 0x00200000 ... sha256(029290430d...) + OK
+## Checking fdt 0x003184e0 ... sha256(929a29dd65...) + OK
+## Checking atf-2 0xfe48d000 ... sha256(63ede63c1e...) + OK
+## Checking atf-3 0xfe490000 ... sha256(922a3e8dc5...) + OK
+## Checking optee 0x08400000 ... sha256(82da4e7f8b...) + OK
+Jumping to U-Boot(0x00200000) via ARM Trusted Firmware(0x00080000)
+Total: 112.769 ms
+
+INFO:    Preloader serial: 0
+NOTICE:  BL31: v2.3():v2.3-623-g7bfd76051:cl
+NOTICE:  BL31: Built : 05:11:46, Jul 21 2023
+INFO:    rk_otp_init finish!
+INFO:    ARM GICv2 driver initialized
+INFO:    nonboot_cpus_off: clst_st=0xc0e, core_st=0xe1e0 boot_cpu=0
+INFO:    dfs DDR fsp_param[0].freq_mhz= 786MHz
+INFO:    dfs DDR fsp_param[1].freq_mhz= 324MHz
+INFO:    dfs DDR fsp_param[2].freq_mhz= 528MHz
+INFO:    dfs DDR fsp_param[3].freq_mhz= 666MHz
+INFO:    idle_st=0x0, pd_st=0x0
+INFO:    Using opteed sec cpu_context!
+INFO:    boot cpu mask: 1
+INFO:    rk_otp_init finish!
+INFO:    RK3528 SoC (0x101)
+INFO:    BL31: Initializing runtime services
+INFO:    BL31: Initializing BL32
+I/TC:
+I/TC: OP-TEE version: 3.13.0-743-gb5340fd65 #hisping.lin (gcc version 10.2.1 20201103 (GNU Toolchain for the A-profile Architecture 10.2-2020.11 (arm-10.16))) #8 Tue Aug 29 09:09:36 CST 2023 aarch64
+I/TC: Primary CPU initializing
+I/TC: hdcp key index 1 was mask
+I/TC: Primary CPU switching to normal world boot
+INFO:    BL31: Preparing for EL3 exit to normal world
+INFO:    Entry point address = 0x200000
+INFO:    SPSR = 0x3c9
+
+
+U-Boot 2017.09 (Jun 04 2025 - 09:26:59 +0800)
+
+Model: Rockchip RK3528 Evaluation Board
+MPIDR: 0x80000000
+PreSerial: 0, raw, 0xff9f0000
+DRAM:  2 GiB
+Sysmem: init
+Relocation Offset: 7da47000
+Relocation fdt: 7b9fa1d0 - 7b9fecf0
+CR: M/C/I
+Using default environment
+
+optee api revision: 2.0
+mmc@ffbf0000: 0, mmc@ffc30000: 1
+Bootdev(atags): mmc 0
+MMC0: HS400 Enhanced Strobe, 200Mhz
+PartType: EFI
+DM: v2
+Android 12.0, Build 2023.8, v2
+boot mode: None
+RESC: 'boot', blk@0x0001d6fc
+Device is: UNLOCKED
+DTB: rk-kernel.dtb
+HASH(c): OK
+ANDROID: fdt overlay OK
+vdd_logic init 900000 uV
+vdd_cpu init 953000 uV
+Warn: can't find phy driver
+Warn: can't find phy driver
+Model: Rockchip RK3528 X88PRO DDR4 V10 Board
+MPIDR: 0x80000000
+download key pressed... entering recovery mode!
+boot mode: recovery (key)
+Rockchip UBOOT DRM driver version: v1.0.1
+VOP have 2 active VP
+vp0 have layer nr:3[0 2 3 ], primary plane: 2
+vp1 have layer nr:2[8 9 ], primary plane: 9
+disp info 0, type:11, id:0
+use default hdmi phy table
+xfer: num: 2, addr: 0x50
+xfer: num: 2, addr: 0x50
+Monitor has basic audio support
+base_parameter.mode:0x0
+hdmi@ff8d0000:  detailed mode clock 148500 kHz, flags[5]
+    H: 1920 2008 2052 2200
+    V: 1080 1084 1089 1125
+bus_format: 2025
+VOP update mode to: 1920x1080p60, type: HDMI0 for VP0
+post acm enable
+post csc enable
+VP0 set crtc_clock to 148500KHz
+VOP VP0 enable Esmart0[1280x720->1920x1080@0x0] fmt[1] addr[0x7e1a4000]
+CEA mode used vic=16
+final pixclk = 148500000 tmdsclk = 148500000
+start Inno HDMI PHY Power On
+tmdsclock = 148500000; chipversion = 8
+Inno HDMI PHY Power On
+sink has audio support
+hdmi_set_clk_regenerator: fs=48000Hz ftdms=148.500MHz N=6144 cts=148500
+disp info 1, type:13, id:0
+hdmi plugin ,skip tve
+boot mode: recovery (key)
+CLK: (uboot. arm: enter 600000 KHz, init 1200000 KHz, kernel 0N/A)
+  apll 600000 KHz
+  gpll 1188000 KHz
+  cpll 996000 KHz
+  dpll 393000 KHz
+  ppll 1000000 KHz
+  clk_50m 49800 KHz
+  clk_100m 99600 KHz
+  clk_150m 148500 KHz
+  clk_200m 198000 KHz
+  clk_250m 249000 KHz
+  clk_300m 297000 KHz
+  clk_339m 339428 KHz
+  clk_400m 396000 KHz
+  clk_500m 498000 KHz
+  clk_600m 594000 KHz
+  clk_ppll_50m 50000 KHz
+  clk_ppll_100m 100000 KHz
+  clk_ppll_125m 125000 KHz
+boot mode: recovery (key)
+Net:   eth0: ethernet@ffbd0000
+Hit key to stop autoboot('CTRL+C'):  0
+boot mode: recovery (key)
+ANDROID: reboot reason: "recovery"
+Vboot=0, AVB images, AVB verify
+read_is_device_unlocked() ops returned that device is UNLOCKED
+avb_footer.c:41: ERROR: Footer magic is incorrect.
+avb_vbmeta_image.c:65: ERROR: Magic is incorrect.
+avb_slot_verify.c:774: ERROR: recovery: Error verifying vbmeta image: invalid vbmeta header
+Verify recovery with vbmeta.
+avb_slot_verify.c:763: ERROR: vbmeta: Error verifying vbmeta image: OK_NOT_SIGNED
+preloaded: distribute image from 'recovery
+ANDROID: Hash OK
+Could not find "system" partition
+Booting IMAGE kernel at 0x00280000 with fdt at 0x08300000...
+
+
+Fdt Ramdisk skip relocation
+## Booting Android Image at 0x0027f800 ...
+Kernel: 0x00280000 - 0x022ff808 (33279 KiB)
+ramdisk:    0x0a200000 - 0x0ad149a4 (11347 KiB)
+## Flattened Device Tree blob at 0x08300000
+   Booting using the fdt blob at 0x08300000
+   XIP Kernel Image from 0x00280000 to 0x00280000 ... OK
+   kernel loaded at 0x00280000, end = 0x022ff808
+   Using Device Tree in place at 0000000008300000, end 000000000831c56f
+WARNING: could not set reg FDT_ERR_BADOFFSET.
+## reserved-memory:
+  drm-logo@00000000: addr=7df00000 size=a8e000
+  ramoops@110000: addr=110000 size=e0000
+Adding bank: 0x00200000 - 0x08400000 (size: 0x08200000)
+Adding bank: 0x08c00000 - 0x80000000 (size: 0x77400000)
+== DO RELOCATE == Kernel from 0x00280000 to 0x00200000
+Total: 1520.633/1719.107 ms
+
+Starting kernel ...
+
+[    1.722439][    T0] Booting Linux on physical CPU 0x0000000000 [0x410fd034]
+[    1.722460][    T0] Linux version 5.10.157+ (pan668@blueberry03) (Android (8490178, based on r450784d) clang version 14.0.6 (https://android.googlesource.com/toolchain/llvm-project 4c603efb0cca074e9238af8b4106c30add4418f6), LLD 14.0.6) #153 SMP PREEMPT Wed Sep 3 19:59:42 CST 2025
+[    1.727496][    T0] Machine model: Rockchip RK3528 X88PRO DDR4 V10 Board
+[    1.766603][    T0] earlycon: uart8250 at MMIO32 0x00000000ff9f0000 (options '')
+[    1.770783][    T0] printk: bootconsole [uart8250] enabled
+[    1.774077][    T0] OF: fdt: Reserved memory: failed to reserve memory for node 'drm-cubic-lut@00000000': base 0x0000000000000000, size 0 MiB
+[    1.775351][    T0] Reserved memory: created CMA memory pool at 0x000000007f800000, size 8 MiB
+[    1.776139][    T0] OF: reserved mem: initialized node cma, compatible id shared-dma-pool
+[    1.809322][    T0] Zone ranges:
+[    1.809636][    T0]   DMA32    [mem 0x0000000000200000-0x000000007fffffff]
+[    1.810271][    T0]   Normal   empty
+[    1.810601][    T0] Movable zone start for each node
+[    1.811055][    T0] Early memory node ranges
+[    1.811448][    T0]   node   0: [mem 0x0000000000200000-0x00000000083fffff]
+[    1.812085][    T0]   node   0: [mem 0x0000000008c00000-0x000000007fffffff]
+[    1.812724][    T0] Initmem setup node 0 [mem 0x0000000000200000-0x000000007fffffff]
+[    1.825553][    T0] psci: probing for conduit method from DT.
+[    1.826084][    T0] psci: PSCIv1.1 detected in firmware.
+[    1.826570][    T0] psci: Using standard PSCI v0.2 function IDs
+[    1.827113][    T0] psci: Trusted OS migration not required
+[    1.827622][    T0] psci: SMC Calling Convention v1.2
+[    1.828387][    T0] percpu: Embedded 32 pages/cpu s91800 r8192 d31080 u131072
+[    1.829135][    T0] Detected VIPT I-cache on CPU0
+[    1.829593][    T0] CPU features: detected: ARM erratum 845719
+[    1.830444][    T0] Built 1 zonelists, mobility grouping on.  Total pages: 513544
+[    1.831139][    T0] Kernel command line: storagemedia=emmc androidboot.storagemedia=emmc androidboot.mode=normal  androidboot.dtb_idx=0 androidboot.dtbo_idx=0  androidboot.verifiedbootstate=orange androidboot.serialno=80THE4DEUJ console=ttyFIQ0 firmware_class.path=/vendor/etc/firmware init=/init rootwait ro loop.max_part=7 androidboot.console=ttyFIQ0 androidboot.wificountrycode=CN androidboot.hardware=rk30board androidboot.boot_devices=ffbf0000.mmc androidboot.selinux=permissive androidboot.console=ttyFIQ0 androidboot.wificountrycode=CN androidboot.hardware=rk30board androidboot.boot_devices=ffbf0000.mmc androidboot.selinux=permissive earlycon=uart8250,mmio32,0xff9f0000 driver_async_probe=dwmmc_rockchip,rockchip-drm drm_kms_helper.fbdev_emulation=0
+[    1.838004][    T0] Dentry cache hash table entries: 262144 (order: 9, 2097152 bytes, linear)
+[    1.838980][    T0] Inode-cache hash table entries: 131072 (order: 8, 1048576 bytes, linear)
+[    1.839852][    T0] mem auto-init: stack:all(zero), heap alloc:off, heap free:off
+[    1.872359][    T0] Memory: 1979724K/2086912K available (19454K kernel code, 4222K rwdata, 8224K rodata, 1344K init, 1948K bss, 98996K reserved, 8192K cma-reserved)
+[    1.873793][    T0] SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=4, Nodes=1
+[    1.874678][    T0] rcu: Preemptible hierarchical RCU implementation.
+[    1.875271][    T0] rcu:     RCU event tracing is enabled.
+[    1.875750][    T0] rcu:     RCU restricting CPUs from NR_CPUS=8 to nr_cpu_ids=4.
+[    1.876409][    T0]  Trampoline variant of Tasks RCU enabled.
+[    1.876933][    T0]  Tracing variant of Tasks RCU enabled.
+[    1.877437][    T0] rcu: RCU calculated value of scheduler-enlistment delay is 30 jiffies.
+[    1.878192][    T0] rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=4
+[    1.883176][    T0] NR_IRQS: 64, nr_irqs: 64, preallocated irqs: 0
+[    1.885010][    T0] GIC: Using split EOI/Deactivate mode
+[    1.885936][    T0] kfence: initialized - using 524288 bytes for 63 objects at 0x(____ptrval____)-0x(____ptrval____)
+[    1.910123][    T0] arch_timer: cp15 timer(s) running at 24.00MHz (phys).
+[    1.910758][    T0] clocksource: arch_sys_counter: mask: 0xffffffffffffff max_cycles: 0x588fe9dc0, max_idle_ns: 440795202592 ns
+[    1.911809][    T0] sched_clock: 56 bits at 24MHz, resolution 41ns, wraps every 4398046511097ns
+[    1.913427][    T0] Calibrating delay loop (skipped), value calculated using timer frequency.. 48.00 BogoMIPS (lpj=80000)
+[    1.914441][    T0] pid_max: default: 32768 minimum: 301
+[    1.914999][    T0] LSM: Security Framework initializing
+[    1.915510][    T0] SELinux:  Initializing.
+[    1.915951][    T0] Mount-cache hash table entries: 4096 (order: 3, 32768 bytes, linear)
+[    1.916697][    T0] Mountpoint-cache hash table entries: 4096 (order: 3, 32768 bytes, linear)
+[    1.919144][    T1] rcu: Hierarchical SRCU implementation.
+[    1.920987][    T1] smp: Bringing up secondary CPUs ...
+I/TC: Secondary CPU 1 initializing
+I/TC: Secondary CPU 1 switching to normal world boot
+I/TC: Secondary CPU 2 initializing
+I/TC: Secondary CPU 2 switching to normal world boot
+I/TC: Secondary CPU 3 initializing
+I/TC: Secondary CPU 3 switching to normal world boot
+[    1.922675][    T0] Detected VIPT I-cache on CPU1
+[    1.922729][    T0] CPU1: Booted secondary processor 0x0000000001 [0x410fd034]
+[    1.924015][    T0] Detected VIPT I-cache on CPU2
+[    1.924062][    T0] CPU2: Booted secondary processor 0x0000000002 [0x410fd034]
+[    1.925419][    T0] Detected VIPT I-cache on CPU3
+[    1.925466][    T0] CPU3: Booted secondary processor 0x0000000003 [0x410fd034]
+[    1.925563][    T1] smp: Brought up 1 node, 4 CPUs
+[    1.929274][    T1] SMP: Total of 4 processors activated.
+[    1.929771][    T1] CPU features: detected: 32-bit EL0 Support
+[    1.930306][    T1] CPU features: detected: CRC32 instructions
+[    1.930881][    T1] CPU features: emulated: Privileged Access Never (PAN) using TTBR0_EL1 switching
+[    1.941475][    T1] CPU: All CPU(s) started at EL2
+[    1.941953][   T14] alternatives: patching kernel code
+[    1.943484][    T1] devtmpfs: initialized
+[    1.955913][    T7] Trying to unpack rootfs image as initramfs...
+[    1.956488][    T1] Registered cp15_barrier emulation handler
+[    1.956501][    T1] Registered setend emulation handler
+[    1.956507][    T1] KASLR disabled due to lack of seed
+[    1.956695][    T1] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 6370867519511994 ns
+[    1.958991][    T1] futex hash table entries: 1024 (order: 4, 65536 bytes, linear)
+[    1.960077][    T1] pinctrl core: initialized pinctrl subsystem
+[    1.961689][    T1] NET: Registered protocol family 16
+[    1.968137][    T1] DMA: preallocated 256 KiB GFP_KERNEL pool for atomic allocations
+[    1.976838][    T1] DMA: preallocated 256 KiB GFP_KERNEL|GFP_DMA32 pool for atomic allocations
+[    1.977710][    T1] audit: initializing netlink subsys (disabled)
+[    1.978567][   T37] audit: type=2000 audit(0.063:1): state=initialized audit_enabled=0 res=1
+[    1.980302][    T1] Registered FIQ tty driver
+[    1.981015][    T1] thermal_sys: Registered thermal governor 'fair_share'
+[    1.981021][    T1] thermal_sys: Registered thermal governor 'step_wise'
+[    1.981645][    T1] thermal_sys: Registered thermal governor 'user_space'
+[    1.982257][    T1] thermal_sys: Registered thermal governor 'power_allocator'
+[    1.983203][    T1] cpuidle: using governor menu
+[    1.984721][    T1] hw-breakpoint: found 6 breakpoint and 4 watchpoint registers.
+[    1.985565][    T1] ASID allocator initialised with 65536 entries
+[    1.987991][    T1] ramoops: boot-log-0      0x8000@0x0000000000110000
+[    1.988585][    T1] ramoops: dmesg-0 0x14000@0x0000000000118000
+[    1.989124][    T1] ramoops: dmesg-1 0x14000@0x000000000012c000
+[    1.989679][    T1] ramoops: console 0x80000@0x0000000000140000
+[    1.990232][    T1] ramoops: pmsg    0x30000@0x00000000001c0000
+[    1.991161][    T1] printk: console [ramoops-1] enabled
+[    1.991918][    T1] pstore: Registered ramoops as persistent store backend
+[    1.992561][    T1] ramoops: using 0xe0000@0x110000, ecc: 0
+[    2.017422][    T1] rockchip-gpio ff610000.gpio: probed /pinctrl/gpio@ff610000
+[    2.018783][    T1] rockchip-gpio ffaf0000.gpio: probed /pinctrl/gpio@ffaf0000
+[    2.020060][    T1] rockchip-gpio ffb00000.gpio: probed /pinctrl/gpio@ffb00000
+[    2.021350][    T1] rockchip-gpio ffb10000.gpio: probed /pinctrl/gpio@ffb10000
+[    2.022703][    T1] rockchip-gpio ffb20000.gpio: probed /pinctrl/gpio@ffb20000
+[    2.023499][    T1] rockchip-pinctrl pinctrl: probed pinctrl
+[    2.042302][    T1] fiq_debugger fiq_debugger.0: IRQ fiq not found
+[    2.042894][    T1] fiq_debugger fiq_debugger.0: IRQ wakeup not found
+[    2.043530][    T1] fiq_debugger_probe: could not install nmi irq handler
+[ [    2.044237][    T1] printk: console [ttyFIQ0] enabled
+   2.044237][    T1] printk: console [ttyFIQ0] enabled
+[    2.045159][    T1] printk: bootconsole [uart8250] disabled
+[    2.045159][    T1] printk: bootconsole [uart8250] disabled
+[    2.045928][    T1] Registered fiq debugger ttyFIQ0
+[    2.046677][    T1] vcc5v0_sys: supplied by dc_12v
+[    2.047227][    T1] vcc5v0_host: supplied by vcc5v0_sys
+[    2.047604][    T1] vdd_fixed: supplied by vcc5v0_sys
+[    2.047959][    T1] vdd_0v9_s3: supplied by vcc5v0_sys
+[    2.048284][    T1] vdd_1v8_s3: supplied by vcc5v0_sys
+[    2.048581][    T1] vcc_3v3_s3: supplied by vcc5v0_sys
+[    2.048865][    T1] vcc_ddr_s3: supplied by vcc5v0_sys
+[    2.049202][    T1] vcc_sd: supplied by vcc_3v3_s3
+[    2.050156][    T1] iommu: Default domain type: Translated
+[    2.052361][    T1] SCSI subsystem initialized
+[    2.052584][    T1] usbcore: registered new interface driver usbfs
+[    2.052634][    T1] usbcore: registered new interface driver hub
+[    2.052681][    T1] usbcore: registered new device driver usb
+[    2.053055][    T1] mc: Linux media interface: v0.10
+[    2.053090][    T1] videodev: Linux video capture interface: v2.00
+[    2.053174][    T1] pps_core: LinuxPPS API ver. 1 registered
+[    2.053183][    T1] pps_core: Software ver. 5.3.6 - Copyright 2005-2007 Rodolfo Giometti <giometti@linux.it>
+[    2.053199][    T1] PTP clock support registered
+[    2.053947][    T1] arm-scmi firmware:scmi: SCMI Notifications - Core Enabled.
+[    2.054010][    T1] arm-scmi firmware:scmi: SCMI Protocol v2.0 'rockchip:' Firmware version 0x0
+[    2.056134][    T1] Advanced Linux Sound Architecture Driver Initialized.
+[    2.056556][    T1] Bluetooth: Core ver 2.22
+[    2.056616][    T1] NET: Registered protocol family 31
+[    2.056625][    T1] Bluetooth: HCI device and connection manager initialized
+[    2.056638][    T1] Bluetooth: HCI socket layer initialized
+[    2.056647][    T1] Bluetooth: L2CAP socket layer initialized
+[    2.056663][    T1] Bluetooth: SCO socket layer initialized
+[    2.057180][    T1] rockchip-cpuinfo cpuinfo: SoC            : 35281001
+[    2.057203][    T1] rockchip-cpuinfo cpuinfo: Serial         : 99053f9aa4c2afe8
+[    2.058165][    T1] clocksource: Switched to clocksource arch_sys_counter
+[    2.136376][    T1] VFS: Disk quotas dquot_6.6.0
+[    2.136474][    T1] VFS: Dquot-cache hash table entries: 512 (order 0, 4096 bytes)
+[    2.137949][    T1] NET: Registered protocol family 2
+[    2.138186][    T1] IP idents hash table entries: 32768 (order: 6, 262144 bytes, linear)
+[    2.139355][    T1] tcp_listen_portaddr_hash hash table entries: 1024 (order: 2, 16384 bytes, linear)
+[    2.139472][    T1] TCP established hash table entries: 16384 (order: 5, 131072 bytes, linear)
+[    2.139585][    T1] TCP bind hash table entries: 16384 (order: 6, 262144 bytes, linear)
+[    2.139794][    T1] TCP: Hash tables configured (established 16384 bind 16384)
+[    2.139947][    T1] UDP hash table entries: 1024 (order: 3, 32768 bytes, linear)
+[    2.139999][    T1] UDP-Lite hash table entries: 1024 (order: 3, 32768 bytes, linear)
+[    2.140169][    T1] NET: Registered protocol family 1
+[    2.140921][    T1] PCI: CLS 0 bytes, default 64
+[    2.142644][    T1] rockchip-thermal ffad0000.tsadc: tsadc is probed successfully!
+[    2.144019][    T1] hw perfevents: enabled with armv8_cortex_a53 PMU driver, 7 counters available
+[    2.145888][    T1] Initialise system trusted keyrings
+[    2.146179][    T1] workingset: timestamp_bits=46 max_order=19 bucket_order=0
+[    2.149929][    T1] utf8_selftest: All 154 tests passed
+[    2.150712][    T1] Key type cifs.idmap registered
+[    2.150765][    T1] ntfs: driver 2.1.32 [Flags: R/O].
+[    2.150898][    T1] fuse: init (API version 7.32)
+[    2.180899][    T1] Key type asymmetric registered
+[    2.180952][    T1] Asymmetric key parser 'x509' registered
+[    2.181036][    T1] Block layer SCSI generic (bsg) driver version 0.4 loaded (major 242)
+[    2.181047][    T1] io scheduler mq-deadline registered
+[    2.181055][    T1] io scheduler kyber registered
+[    2.181169][    T1] io scheduler bfq registered
+[    2.183361][    T1] inno-hdmi-phy ffe00000.hdmiphy: phy had been powered up
+[    2.184653][    T1] rockchip-usb2phy ffdf0000.usb2-phy: IRQ index 0 not found
+[    2.192427][    T1] iep: Module initialized.
+[    2.192578][    T1] mpp_service mpp-srv: 28169e699a author: foxluo 2023-09-15 rk3528 android13 rkr6基础库
+[    2.192596][    T1] mpp_service mpp-srv: probe start
+[    2.194433][    T1] mpp_vdpu1 ff7c1000.avsd_plus: Adding to iommu group 2
+[    2.194612][    T1] mpp_vdpu1 ff7c1000.avsd_plus: probe device
+[    2.194945][    T1] mpp_vdpu1 ff7c1000.avsd_plus: reset_group->rw_sem_on=0
+[    2.194971][    T1] mpp_vdpu1 ff7c1000.avsd_plus: reset_group->rw_sem_on=0
+[    2.195293][    T1] mpp_vdpu1 ff7c1000.avsd_plus: probing finish
+[    2.196081][    T1] mpp_vdpu2 ff7c0400.vdpu: Adding to iommu group 2
+[    2.196158][    T1] mpp_vdpu2 ff7c0400.vdpu: probe device
+[    2.196376][    T1] mpp_vdpu2 ff7c0400.vdpu: reset_group->rw_sem_on=0
+[    2.196389][    T1] mpp_vdpu2 ff7c0400.vdpu: reset_group->rw_sem_on=0
+[    2.196638][    T1] mpp_vdpu2 ff7c0400.vdpu: probing finish
+[    2.197442][    T1] mpp-iep2 ff860000.iep: Adding to iommu group 5
+[    2.197678][    T1] mpp-iep2 ff860000.iep: probe device
+[    2.197949][    T1] mpp-iep2 ff860000.iep: reset_group->rw_sem_on=0
+[    2.197972][    T1] mpp-iep2 ff860000.iep: reset_group->rw_sem_on=0
+[    2.197986][    T1] mpp-iep2 ff860000.iep: reset_group->rw_sem_on=0
+[    2.198039][    T1] mpp-iep2 ff860000.iep: allocate roi buffer failed
+[    2.198346][    T1] mpp-iep2 ff860000.iep: probing finish
+[    2.198841][    T1] mpp_jpgdec ff870000.jpegd: Adding to iommu group 6
+[    2.199098][    T1] mpp_jpgdec ff870000.jpegd: probe device
+[    2.199684][    T1] mpp_jpgdec ff870000.jpegd: probing finish
+[    2.200242][    T1] mpp_rkvdec2 ff740100.rkvdec: Adding to iommu group 0
+[    2.200553][    T1] mpp_rkvdec2 ff740100.rkvdec: rkvdec, probing start
+[    2.200813][    T1] rkvdec2_init:996: failed on clk_get clk_core
+[    2.200829][    T1] rkvdec2_init:999: failed on clk_get clk_cabac
+[    2.200863][    T1] mpp_rkvdec2 ff740100.rkvdec: shared_niu_a is not found!
+[    2.200871][    T1] rkvdec2_init:1022: No niu aclk reset resource define
+[    2.200880][    T1] mpp_rkvdec2 ff740100.rkvdec: shared_niu_h is not found!
+[    2.200887][    T1] rkvdec2_init:1025: No niu hclk reset resource define
+[    2.200896][    T1] mpp_rkvdec2 ff740100.rkvdec: shared_video_core is not found!
+[    2.200903][    T1] rkvdec2_init:1028: No core reset resource define
+[    2.200912][    T1] mpp_rkvdec2 ff740100.rkvdec: shared_video_cabac is not found!
+[    2.200919][    T1] rkvdec2_init:1031: No cabac reset resource define
+[    2.201033][    T1] mpp_rkvdec2 ff740100.rkvdec: sram_start 0x00000000fe480000
+[    2.201043][    T1] mpp_rkvdec2 ff740100.rkvdec: rcb_iova 0x0000000010000000
+[    2.201051][    T1] mpp_rkvdec2 ff740100.rkvdec: sram_size 49152
+[    2.201060][    T1] mpp_rkvdec2 ff740100.rkvdec: rcb_size 65536
+[    2.201069][    T1] mpp_rkvdec2 ff740100.rkvdec: min_width 512
+[    2.201128][    T1] mpp_rkvdec2 ff740100.rkvdec: link mode probe finish
+[    2.201198][    T1] mpp_rkvdec2 ff740100.rkvdec: probing finish
+[    2.201906][    T1] mpp_rkvenc2 ff780000.rkvenc: Adding to iommu group 1
+[    2.202190][    T1] mpp_rkvenc2 ff780000.rkvenc: probing start
+[    2.202562][    T1] mpp_rkvenc2 ff780000.rkvenc: dev_pm_opp_set_regulators: no regulator (venc) found: -19
+[    2.202616][    T1] rkvenc_init:1859: failed to add venc devfreq
+[    2.202933][    T1] mpp_rkvenc2 ff780000.rkvenc: probing finish
+[    2.203974][    T1] mpp_vdpp ff861000.vdpp: Adding to iommu group 5
+[    2.204043][    T1] mpp_vdpp ff861000.vdpp: probe device
+[    2.204275][    T1] mpp_vdpp ff861000.vdpp: reset_group->rw_sem_on=0
+[    2.204288][    T1] mpp_vdpp ff861000.vdpp: reset_group->rw_sem_on=0
+[    2.204298][    T1] mpp_vdpp ff861000.vdpp: reset_group->rw_sem_on=0
+[    2.204596][    T1] mpp_vdpp ff861000.vdpp: probing finish
+[    2.204890][    T1] mpp_service mpp-srv: probe success
+[    2.212041][    T1] dma-pl330 ffd60000.dma-controller: Loaded driver for PL330 DMAC-241330
+[    2.212067][    T1] dma-pl330 ffd60000.dma-controller:       DBUFF-128x8bytes Num_Chans-8 Num_Peri-32 Num_Events-16
+[    2.212996][    T1] rockchip-system-monitor rockchip-system-monitor: system monitor probe
+[    2.214111][    T1] vdd_logic: supplied by vcc5v0_sys
+[    2.214671][    T1] vdd_cpu: supplied by vcc5v0_sys
+[    2.215401][    T1] arm-scmi firmware:scmi: Failed. SCMI protocol 22 not active.
+[    2.215809][    T1] Serial: 8250/16550 driver, 10 ports, IRQ sharing disabled
+[    2.216659][    T1] ffa00000.serial: ttyS2 at MMIO 0xffa00000 (irq = 42, base_baud = 1500000) is a 16550A
+[    2.218225][   T73] random: crng init done
+[    2.218348][    T1] led_HT1628_init
+[    2.218348][    T1] =============================================
+[    2.218697][    T1] register device lcd_HT1628 success.
+[    2.218940][    T1] HT1628_probe: get property: gpio,spi_cs = 133
+[    2.218969][    T1] HT1628_probe: get property: gpio,spi_clk = 132
+[    2.218988][    T1] HT1628_probe: get property: gpio,spi_data = 134
+[    2.218996][    T1] ==========LED_HT1628 probe ok========
+[    2.224989][    T1] HT1628_init success
+[    2.226300][    T1] rockchip-vop2 ff840000.vop: Adding to iommu group 3
+[    2.233702][   T72] rockchip-vop2 ff840000.vop: [drm:vop2_bind] vp0 assign plane mask: 0x0, primary plane phy id: -1
+[    2.233762][   T72] rockchip-vop2 ff840000.vop: [drm:vop2_bind] vp1 assign plane mask: 0x0, primary plane phy id: -1
+[    2.234147][   T72] rockchip-vop2 ff840000.vop: [drm:vop2_create_crtc] Esmart2-win0 as cursor plane for vp0
+[    2.234425][   T72] [drm:rockchip_drm_get_dclk_by_width] *ERROR* Can't not find 720 width solution and use 148500 khz as max dclk
+[    2.234780][   T72] [drm] unsupported AFBC format[3231564e]
+[    2.235062][   T72] rockchip-drm display-subsystem: bound ff840000.vop (ops vop2_component_ops)
+[    2.236579][   T72] dwhdmi-rockchip ff8d0000.hdmi: Detected HDMI TX controller v2.11a with HDCP (inno_dw_hdmi_phy2)
+[    2.237289][   T72] dwhdmi-rockchip ff8d0000.hdmi: registered DesignWare HDMI I2C bus driver
+[    2.238012][   T72] rockchip-drm display-subsystem: bound ff8d0000.hdmi (ops dw_hdmi_rockchip_ops)
+[    2.238342][   T72] rockchip-drm display-subsystem: bound ff880000.tve (ops rockchip_tve_component_ops)
+[    2.239473][   T72] rockchip-drm display-subsystem: connector[HDMI-A-1] can't found any modes
+[    2.239516][   T72] rockchip-drm display-subsystem: route-tve: failed to get logo,offset
+[    2.240641][    T1] input: hdmi_cec_key as /devices/platform/ff8d0000.hdmi/dw-hdmi-cec.1.auto/input/input0
+[    2.247051][   T72] rockchip-vop2 ff840000.vop: [drm:vop2_crtc_atomic_disable] Crtc atomic disable vp0
+[    2.247162][   T16] cacheinfo: Unable to detect cache hierarchy for CPU 0
+[    2.255695][    T1] brd: module loaded
+[    2.263808][   T72] rockchip-drm display-subsystem: can't not find any logo display
+[    2.263863][   T72] rockchip-drm display-subsystem: failed to show kernel logo
+[    2.264875][   T72] [drm] Initialized rockchip 3.0.0 20140818 for display-subsystem on minor 0
+[    2.268578][    T1] loop: module loaded
+[    2.269089][    T1] zram: Added device: zram0
+[    2.269482][    T1] hgs_vendor hgs_vendor_probe
+[    2.269606][    T1] hgs_vendor register device and driver ok______________
+[    2.270728][    T1] SCSI Media Changer driver v0.25
+[    2.273568][    T1] tun: Universal TUN/TAP device driver, 1.6
+[    2.274268][    T1] rk_gmac-dwmac ffbd0000.ethernet: IRQ eth_lpi not found
+[    2.274474][    T1] rk_gmac-dwmac ffbd0000.ethernet: PTP uses main clock
+[    2.274529][    T1] rk_gmac-dwm[    T1] PPTP driver version 0.8.5
+[    2.277516][    T1] usbcore: registered new interface driver catc
+[    2.277552][    T1] usbcore: registered new interface driver kaweth
+[    2.277560][    T1] pegasus: v0.9.3 (2013/04/25), Pegasus/Pegasus II USB Ethernet driver
+[    2.277589][    T1] usbcore: registered new interface driver pegasus
+[    2.277617][    T1] usbcore: registered new interface driver rtl8150
+[    2.277658][    T1] usbcore: registered new interface driver r8152
+[    2.277666][    T1] hso: drivers/net/usb/hso.c: Option Wireless
+[    2.277708][    T1] usbcore: registered new interface driver hso
+[    2.277739][    T1] usbcore: registered new interface driver asix
+[    2.277767][    T1] usbcore: registered new interface driver ax88179_178a
+[    2.277798][    T1] usbcore: registered new interface driver cdc_ether
+[    2.277828][    T1] usbcore: registered new interface driver cdc_eem
+[    2.277856][    T1] usbcore: registered new interface driver dm9601
+[    2.277891][    T1] usbcore: registered new interface driver smsc75xx
+[    2.277929][    T1] usbcore: registered new interface driver smsc95xx
+[    2.277958][    T1] usbcore: registered new interface driver gl620a
+[    2.277986][    T1] usbcore: registered new interface driver net1080
+[    2.278014][    T1] usbcore: registered new interface driver plusb
+[    2.278043][    T1] usbcore: registered new interface driver rndis_host
+[    2.278074][    T1] usbcore: registered new interface driver cdc_subset
+[    2.278104][    T1] usbcore: registered new interface driver zaurus
+[    2.278135][    T1] usbcore: registered new interface driver MOSCHIP usb-ethernet driver
+[    2.278234][    T1] usbcore: registered new interface driver int51x1
+[    2.278266][    T1] usbcore: registered new interface driver kalmia
+[    2.278298][    T1] usbcore: registered new interface driver ipheth
+[    2.278331][    T1] usbcore: registered new interface driver sierra_net
+[    2.278360][    T1] usbcore: registered new interface driver cx82310_eth
+[    2.278396][    T1] usbcore: registered new interface driver cdc_ncm
+[    2.278424][    T1] usbcore: registered new interface driver qmi_wwan
+[    2.278457][    T1] usbcore: registered new interface driver cdc_mbim
+[    2.285257][    T1] ehci_hcd: USB 2.0 'Enhanced' Host Controller (EHCI) Driver
+[    2.285281][    T1] ehci-pci: EHCI PCI platform driver
+[    2.285371][    T1] ehci-platform: EHCI generic platform driver
+[    2.289196][    T1] ehci-platform ff100000.usb: EHCI Host Controller
+[    2.289471][    T1] ehci-platform ff100000.usb: new USB bus registered, assigned bus number 1
+[    2.289604][    T1] ehci-platform ff100000.usb: irq 19, io mem 0xff100000
+[    2.301535][    T1] ehci-platform ff100000.usb: USB 2.0 started, EHCI 1.00
+[    2.301727][    T1] usb usb1: New USB device found, idVendor=1d6b, idProduct=0002, bcdDevice= 5.10
+[    2.301740][    T1] usb usb1: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+[    2.301749][    T1] usb usb1: Product: EHCI Host Controller
+[    2.301757][    T1] usb usb1: Manufacturer: Linux 5.10.157+ ehci_hcd
+[    2.301765][    T1] usb usb1: SerialNumber: ff100000.usb
+[    2.302307][    T1] hub 1-0:1.0: USB hub found
+[    2.302356][    T1] hub 1-0:1.0: 1 port detected
+[    2.302990][    T1] ohci_hcd: USB 1.1 'Open' Host Controller (OHCI) Driver
+[    2.303036][    T1] ohci-platform: OHCI generic platform driver
+[    2.303392][    T1] ohci-platform ff140000.usb: Generic Platform OHCI controller
+[    2.303614][    T1] ohci-platform ff140000.usb: new USB bus registered, assigned bus number 2
+[    2.303738][    T1] ohci-platform ff140000.usb: irq 20, io mem 0xff140000
+[    2.362442][    T1] usb usb2: New USB device found, idVendor=1d6b, idProduct=0001, bcdDevice= 5.10
+[    2.362486][    T1] usb usb2: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+[    2.362498][    T1] usb usb2: Product: Generic Platform OHCI controller
+[    2.362508][    T1] usb usb2: Manufacturer: Linux 5.10.157+ ohci_hcd
+[    2.362517][    T1] usb usb2: SerialNumber: ff140000.usb
+[    2.362867][    T7] Freeing initrd memory: 11344K
+[    2.363115][    T1] hub 2-0:1.0: USB hub found
+[    2.363148][    T1] hub 2-0:1.0: 1 port detected
+[    2.364133][    T1] usbcore: registered new interface driver cdc_acm
+[    2.364151][    T1] cdc_acm: USB Abstract Control Model driver for USB modems and ISDN adapters
+[    2.364195][    T1] usbcore: registered new interface driver usblp
+[    2.364227][    T1] usbcore: registered new interface driver cdc_wdm
+[    2.364477][    T1] usbcore: registered new interface driver uas
+[    2.364537][    T1] usbcore: registered new interface driver usb-storage
+[    2.364567][    T1] usbcore: registered new interface driver ums-alauda
+[    2.364597][    T1] usbcore: registered new interface driver ums-cypress
+[    2.364626][    T1] usbcore: registered new interface driver ums-datafab
+[    2.364653][    T1] usbcore: registered new interface driver ums_eneub6250
+[    2.364683][    T1] usbcore: registered new interface driver ums-freecom
+[    2.364712][    T1] usbcore: registered new interface driver ums-isd200
+[    2.364742][    T1] usbcore: registered new interface driver ums-jumpshot
+[    2.364770][    T1] usbcore: registered new interface driver ums-karma
+[    2.364799][    T1] usbcore: registered new interface driver ums-onetouch
+[    2.364859][    T1] usbcore: registered new interface driver ums-sddr09
+[    2.364890][    T1] usbcore: registered new interface driver ums-sddr55
+[    2.364917][    T1] usbcore: registered new interface driver ums-usbat
+[    2.364997][    T1] usbcore: registered new interface driver usbserial_generic
+[    2.365017][    T1] usbserial: USB Serial support registered for generic
+[    2.365047][    T1] usbcore: registered new interface driver option
+[    2.365066][    T1] usbserial: USB Serial support registered for GSM modem (1-port)
+[    2.365138][    T1] usbcore: registered new interface driver trancevibrator
+[    2.366008][    T1] usbcore: registered new interface driver xpad
+[    2.366069][    T1] usbcore: registered new interface driver usb_acecad
+[    2.366103][    T1] usbcore: registered new interface driver aiptek
+[    2.366139][    T1] usbcore: registered new interface driver gtco
+[    2.366170][    T1] usbcore: registered new interface driver hanwang
+[    2.366201][    T1] usbcore: registered new interface driver kbtab
+[    2.366613][    T1] .. rk pwm remotectl v2.0 init
+[    2.366876][    T1] input: ffa90030.pwm as /devices/platform/ffa90030.pwm/input/input1
+[    2.367168][    T1] remotectl-pwm ffa90030.pwm: pwm version is 0x3150000
+[    2.367214][    T1] remotectl-pwm ffa90030.pwm: Controller support pwrkey capture
+[    2.368494][    T1] i2c /dev entries driver
+[    2.471509][    T1] rk3x-i2c ffa58000.i2c: timeout, ipd: 0x00, state: 3
+[    2.471545][    T1] rtc-hym8563 1-0051: could not init device, -110
+[    2.471579][    T1] rtc-hym8563: probe of 1-0051 failed with error -110
+[    2.474477][    T1] usbcore: registered new interface driver uvcvideo
+[    2.474511][    T1] USB Video Class driver (1.1.1)
+[    2.475306][    T1] test_power_init: could not find dev node
+[    2.476020][    T1] device-mapper: uevent: version 1.0.3
+[    2.476302][    T1] device-mapper: ioctl: 4.44.0-ioctl (2021-02-01) initialised: dm-devel@redhat.com
+[    2.476517][    T1] Bluetooth: HCI UART driver ver 2.3
+[    2.476532][    T1] Bluetooth: HCI UART protocol H4 registered
+[    2.476869][    T1] cpu cpu0: bin=0
+[    2.476974][    T1] cpu cpu0: leakage=9
+[    2.478516][    T1] cpu cpu0: pvtm=1367
+[    2.478992][    T1] cpu cpu0: pvtm-volt-sel=2
+[    2.480216][    T1] cpu cpu0: avs=0
+[    2.480567][    T1] cpu cpu0: EM: created perf domain
+[    2.480624][    T1] cpu cpu0: l=-2147483648 h=2147483647 hyst=0 l_limit=0 h_limit=0 h_table=0
+[    2.482808][    T1] sdhci: Secure Digital Host Controller Interface driver
+[    2.482845][    T1] sdhci: Copyright(c) Pierre Ossman
+[    2.482852][    T1] Synopsys Designware Multimedia Card Interface Driver
+[    2.483421][    T1] sdhci-pltfm: SDHCI platform and OF driver helper
+[    2.483737][    T7] dwmmc_rockchip ffc10000.mmc: No normal pinctrl state
+[    2.483739][   T72] dwmmc_rockchip ffc30000.mmc: No normal pinctrl state
+[    2.483748][   T72] dwmmc_rockchip ffc30000.mmc: No idle pinctrl state
+[    2.483758][    T7] dwmmc_rockchip ffc10000.mmc: No idle pinctrl state
+[    2.483873][    T7] dwmmc_rockchip ffc10000.mmc: IDMAC supports 32-bit address mode.
+[    2.483888][   T72] dwmmc_rockchip ffc30000.mmc: IDMAC supports 32-bit address mode.
+[    2.483917][   T72] dwmmc_rockchip ffc30000.mmc: Using internal DMA controller.
+[    2.483919][    T7] dwmmc_rockchip ffc10000.mmc: Using internal DMA controller.
+[    2.483928][    T7] dwmmc_rockchip ffc10000.mmc: Version ID is 270a
+[    2.483939][   T72] dwmmc_rockchip ffc30000.mmc: Version ID is 270a
+[    2.483976][    T7] dwmmc_rockchip ffc10000.mmc: DW MMC controller at irq 54,32 bit host data width,256 deep fifo
+[    2.483988][   T72] dwmmc_rockchip ffc30000.mmc: DW MMC controller at irq 55,32 bit host data width,256 deep fifo
+[    2.484302][    T7] dwmmc_rockchip ffc10000.mmc: allocated mmc-pwrseq
+[    2.484323][    T7] mmc_host mmc0: card is non-removable.
+[    2.485731][    T1] arm-scmi firmware:scmi: Failed. SCMI protocol 17 not active.
+[    2.485834][    T1] SMCCC: SOC_ID: ARCH_SOC_ID not implemented, skipping ....
+[    2.486401][    T1] rk-crypto ffc40000.crypto: invalid resource
+[    2.487412][    T1] rk-crypto ffc40000.crypto: register to cryptodev ok!
+[    2.487445][    T1] rk-crypto ffc40000.crypto: CRYPTO V3.0.0.0 multi Accelerator successfully registered
+[    2.488046][    T1] cryptodev: driver 1.12 loaded.
+[    2.488110][    T1] hid: raw HID events driver (C) Jiri Kosina
+[    2.490382][    T1] usbcore: registered new interface driver usbhid
+[    2.490404][    T1] usbhid: USB HID core driver
+[    2.490692][    T1] ashmem: initialized
+[    2.493760][    T1] optee: probing for conduit method.
+[    2.493795][    T1] optee: revision 3.13 (b5340fd6)
+[    2.494001][    T1] optee: dynamic shared memory is enabled
+[    2.494148][    T1] optee: initialized driver
+[    2.494714][    T1] usbcore: registered new interface driver snd-usb-audio
+[    2.495019][   T72] mmc_host mmc1: Bus speed (slot 0) = 400000Hz (slot req 400000Hz, actual 400000HZ div = 0)
+[    2.495078][    T7] mmc_host mmc0: Bus speed (slot 0) = 400000Hz (slot req 400000Hz, actual 400000HZ div = 0)
+[    2.496332][    T1] rk3528-acodec ffe10000.acodec: Use pa_ctl_gpio and pa_ctl_delay_ms: 0
+[    2.502233][    T1] input: rockchip,hdmi rockchip,hdmi as /devices/platform/hdmi-sound/sound/card0/input2
+[    2.502910][    T1] netem: version 1.3
+[    2.502929][    T1] u32 classifier
+[    2.502934][    T1]     input device check on
+[    2.502939][    T1]     Actions configured
+[    2.503679][    T1] xt_time: kernel timezone is -0000
+[    2.503785][    T1] gre: GRE over IPv4 demultiplexor driver
+[    2.503792][    T1] IPv4 over IPsec tunneling driver
+[    2.504349][    T1] Initializing XFRM netlink socket
+[    2.504390][    T1] IPsec XFRM device driver
+[    2.504641][    T1] NET: Registered protocol family 10
+[    2.505627][    T1] Segment Routing with IPv6
+[    2.505714][    T1] mip6: Mobile IPv6
+[    2.506287][    T1] sit: IPv6, IPv4 and MPLS over IPv4 tunneling driver
+[    2.506961][    T1] NET: Registered protocol family 17
+[    2.506999][    T1] NET: Registered protocol family 15
+[    2.507060][    T1] Bridge firewalling registered
+[    2.507314][    T1] Bluetooth: RFCOMM TTY layer initialized
+[    2.507335][    T1] Bluetooth: RFCOMM socket layer initialized
+[    2.507368][    T1] Bluetooth: RFCOMM ver 1.11
+[    2.507379][    T1] Bluetooth: BNEP (Ethernet Emulation) ver 1.3
+[    2.507385][    T1] Bluetooth: BNEP filters: protocol multicast
+[    2.507395][    T1] Bluetooth: BNEP socket layer initialized
+[    2.507400][    T1] Bluetooth: HIDP (Human Interface Emulation) ver 1.2
+[    2.507408][    T1] Bluetooth: HIDP socket layer initialized
+[    2.507431][    T1] l2tp_core: L2TP core driver, V2.0
+[    2.507440][    T1] l2tp_ppp: PPPoL2TP kernel driver, V2.0
+[    2.507446][    T1] [BT_RFKILL]: Enter rfkill_rk_init
+[    2.507452][    T1] [WLAN_RFKILL]: Enter rfkill_wlan_init
+[    2.507932][    T1] [WLAN_RFKILL]: Enter rfkill_wlan_probe
+[    2.507985][    T1] [WLAN_RFKILL]: wlan_platdata_parse_dt: wifi_chip_type =
+[    2.507992][    T1] [WLAN_RFKILL]: wlan_platdata_parse_dt: enable wifi power control.
+[    2.507998][    T1] [WLAN_RFKILL]: wlan_platdata_parse_dt: wifi power controled by gpio.
+[    2.508026][    T1] [WLAN_RFKILL]: wlan_platdata_parse_dt: WIFI,reset_gpio = 38, flags = 0.
+[    2.508038][    T1] [WLAN_RFKILL]: wlan_platdata_parse_dt: WIFI,host_wake_irq = 39, flags = 0.
+[    2.508049][    T1] [WLAN_RFKILL]: wlan_platdata_parse_dt: The ref_wifi_clk not found !
+[    2.508055][    T1] [WLAN_RFKILL]: rfkill_wlan_probe: init gpio
+[    2.508062][    T1] [WLAN_RFKILL]: rfkill_set_wifi_bt_power: 1
+[    2.508068][    T1] extern_mmc_pwrseq_simple_set_gpios_value 87 fjh value 0
+[    2.508072][    T1] [WLAN_RFKILL]: rockchip_wifi_power: 1
+[    2.508081][    T1] [BT_RFKILL]: rfkill_get_bt_power_state: rfkill-bt driver has not Successful initialized
+[    2.514386][    T9] mmc2: SDHCI controller on ffbf0000.mmc [ffbf0000.mmc] using ADMA
+[    2.528218][   T34] mmc_host mmc0: Bus speed (slot 0) = 300000Hz (slot req 300000Hz, actual 300000HZ div = 0)
+[    2.551406][   T60] mmc2: Host Software Queue enabled
+[    2.551449][   T60] mmc2: new HS200 MMC card at address 0001
+[    2.552325][   T60] mmcblk2: mmc2:0001 hA8aP> 14.7 GiB
+[    2.552549][   T60] mmcblk2boot0: mmc2:0001 hA8aP> partition 1 4.00 MiB
+[    2.552754][   T60] mmcblk2boot1: mmc2:0001 hA8aP> partition 2 4.00 MiB
+[    2.552996][   T60] mmcblk2rpmb: mmc2:0001 hA8aP> partition 3 16.0 MiB, chardev (234:0)
+[    2.555786][   T60]  mmcblk2: p1 p2 p3 p4 p5 p6 p7 p8 p9 p10 p11 p12 p13 p14
+[    2.565514][   T34] mmc_host mmc0: Bus speed (slot 0) = 200000Hz (slot req 200000Hz, actual 200000HZ div = 0)
+[    2.606288][   T34] mmc_host mmc0: Bus speed (slot 0) = 187500Hz (slot req 100000Hz, actual 93750HZ div = 1)
+[    2.691585][   T34] mmc_host mmc0: Bus speed (slot 0) = 148500000Hz (slot req 150000000Hz, actual 148500000HZ div = 0)
+[    2.706460][   T34] dwmmc_rockchip ffc10000.mmc: Successfully tuned phase to 135
+[    2.708671][   T34] mmc0: new ultra high speed SDR104 SDIO card at address 0001
+[    2.718272][    T1] [WLAN_RFKILL]: wifi turn on power [GPIO-1-0]
+[    2.718322][    T1] [WLAN_RFKILL]: rfkill_set_wifi_bt_power: first_init 20240924
+[    2.718349][    T1] [WLAN_RFKILL]: Exit rfkill_wlan_probe
+[    2.719119][    T1] [BT_RFKILL]: bluetooth_platdata_parse_dt: get property: uart_rts_gpios = 42.
+[    2.719160][    T1] [BT_RFKILL]: bluetooth_platdata_parse_dt: get property: BT,reset_gpio = 49.
+[    2.719184][    T1] [BT_RFKILL]: bluetooth_platdata_parse_dt: get property: BT,wake_host_irq = 50.
+[    2.719196][    T1] [BT_RFKILL]: bluetooth_platdata_parse_dt: clk_get failed!!!.
+[    2.719244][    T1] [BT_RFKILL]: Request irq for bt wakeup host
+[    2.719344][    T1] [BT_RFKILL]: ** disable irq
+[    2.719470][    T1] [BT_RFKILL]: bt_default device registered.
+[    2.721013][    T1] registered taskstats version 1
+[    2.721045][    T1] Loading compiled-in X.509 certificates
+[    2.721219][    T1] Key type .fscrypt registered
+[    2.721234][    T1] Key type fscrypt-provisioning registered
+[    2.721562][    T1] pstore: Using crash dump compression: deflate
+[    2.722607][    T1] rga2 ff850000.rga: Adding to iommu group 4
+[    2.722784][    T1] rga: rga2, irq = 35, match scheduler
+[    2.722926][  T104] vendor storage:20190527 ret = 0
+[    2.723196][    T1] rga: rga2 hardware loaded successfully, hw_version:3.7.93215.
+[    2.723232][    T1] rga: rga2 probe successfully
+[    2.723469][    T1] rga_iommu: IOMMU binding successfully, default mapping core[0x4]
+[    2.723716][    T1] rga: Module initialized. v1.2.27
+[    2.759590][    T9] input: adc-keys as /devices/platform/adc-keys/input/input3
+[    2.815960][    T1] cfg80211: Loading compiled-in X.509 certificates for regulatory database
+[    2.817423][    T1] cfg80211: Loaded X.509 cert 'sforshee: 00b28ddf47aef9cea7'
+[    2.817615][   T34] platform regulatory.0: Direct firmware load for regulatory.db failed with error -2
+[    2.817637][   T34] cfg80211: failed to load regulatory.db
+[    2.819005][    T1] rockchip-suspend not set sleep-mode-config for mem-lite
+[    2.819033][    T1] rockchip-suspend not set wakeup-config for mem-lite
+[    2.819048][    T1] rockchip-suspend not set sleep-mode-config for mem-ultra
+[    2.819059][    T1] rockchip-suspend not set wakeup-config for mem-ultra
+[    2.820225][    T1] I : [File] : drivers/gpu/arm/mali400/mali/linux/mali_kernel_linux.c; [Line] : 410; [Func] : mali_module_init(); svn_rev_string_from_arm of this mali_ko is '', rk_ko_ver is '5', built at '14:11:39', on 'Aug 12 2025'.
+[    2.820628][    T1] mali-utgard ff700000.gpu: mali_platform_device->num_resources = 8
+[    2.820649][    T1] mali-utgard ff700000.gpu: resource[0].start = 0x0x00000000ff700000
+[    2.820662][    T1] mali-utgard ff700000.gpu: resource[1].start = 0x0x0000000000000015
+[    2.820674][    T1] mali-utgard ff700000.gpu: resource[2].start = 0x0x0000000000000016
+[    2.820686][    T1] mali-utgard ff700000.gpu: resource[3].start = 0x0x0000000000000017
+[    2.820698][    T1] mali-utgard ff700000.gpu: resource[4].start = 0x0x0000000000000018
+[    2.820710][    T1] mali-utgard ff700000.gpu: resource[5].start = 0x0x0000000000000019
+[    2.820722][    T1] mali-utgard ff700000.gpu: resource[6].start = 0x0x000000000000001a
+[    2.820735][    T1] mali-utgard ff700000.gpu: resource[7].start = 0x0x000000000000001b
+[    2.820748][    T1] D : [File] : drivers/gpu/arm/mali400/mali/platform/rk/rk.c; [Line] : 679; [Func] : mali_platform_device_init(); to add platform_specific_data to platform_device_of_mali.
+[    2.821133][    T1] mali-utgard ff700000.gpu: bin=0
+[    2.821186][    T1] mali-utgard ff700000.gpu: leakage=2
+[    2.822504][    T1] mali-utgard ff700000.gpu: pvtm=782
+[    2.822582][    T1] mali-utgard ff700000.gpu: pvtm-volt-sel=2
+[    2.823142][    T1] core: _opp_supported_by_regulators: OPP minuV: 925000 maxuV: 1000000, not supported by regulator
+[    2.823164][    T1] mali-utgard ff700000.gpu: _opp_add: OPP not supported by regulators (800000000)
+[    2.823339][    T1] mali-utgard ff700000.gpu: avs=0
+[    2.823588][    T1] mali-utgard ff700000.gpu: l=-2147483648 h=2147483647 hyst=0 l_limit=0 h_limit=0 h_table=0
+[    2.825315][    T1] Mali:
+[    2.825322][    T1] Mali device driver loaded
+[    2.825350][    T1] ALSA device list:
+[    2.825357][    T1]   #0: rockchip,hdmi
+[    2.825365][    T1]   #1: rk3528-acodec
+[    2.825372][    T1]   #2: ROCKCHIP,SPDIF
+[    2.825942][    T1] Freeing unused kernel memory: 1344K
+[    2.848247][    T1] Run /init as init process
+[    2.874618][    T1] init: init first stage started!
+[    2.874926][    T1] init: Unable to open /lib/modules, skipping module loading.
+[    2.875085][    T1] init: First stage mount skipped (recovery mode)
+[    2.875581][    T1] init: [libfs_mgr]ReadFstabFromDt(): failed to read fstab from dt
+[    2.877384][    T1] init: Using Android DT directory /proc/device-tree/firmware/android/
+[    2.877576][    T1] init: Skipped setting INIT_AVB_VERSION (not vbmeta compatible)
+[    2.901740][    T1] init: Skipping mount of system_ext, system is not dynamic.
+[    2.902022][    T1] init: Opening SELinux policy
+[    2.902646][    T1] init: Falling back to standard signature check. TODO implementent support for fsverity SEPolicy.
+[    2.902733][    T1] init: Error: Apex SEPolicy failed signature check
+[    2.902779][    T1] init: Loading APEX Sepolicy from /system/etc/selinux/apex/SEPolicy.zip
+[    2.902858][    T1] init: Failed to open package /system/etc/selinux/apex/SEPolicy.zip: No such file or directory
+[    2.905189][    T1] init: Loading SELinux policy
+[    2.927781][    T1] SELinux:  Permission bpf in class capability2 not defined in policy.
+[    2.927838][    T1] SELinux:  Permission checkpoint_restore in class capability2 not defined in policy.
+[    2.927864][    T1] SELinux:  Permission bpf in class cap2_userns not defined in policy.
+[    2.927871][    T1] SELinux:  Permission checkpoint_restore in class cap2_userns not defined in policy.
+[    2.928004][    T1] SELinux: the above unknown classes and permissions will be denied
+[    2.933670][    T1] SELinux:  policy capability network_peer_controls=1
+[    2.933723][    T1] SELinux:  policy capability open_perms=1
+[    2.933729][    T1] SELinux:  policy capability extended_socket_class=1
+[    2.933735][    T1] SELinux:  policy capability always_check_network=0
+[    2.933740][    T1] SELinux:  policy capability cgroup_seclabel=0
+[    2.933745][    T1] SELinux:  policy capability nnp_nosuid_transition=1
+[    2.933751][    T1] SELinux:  policy capability genfs_seclabel_symlinks=0
+[    2.933756][    T1] SELinux:  policy capability ioctl_skip_cloexec=0
+[    3.081617][   T37] audit: type=1403 audit(1.163:2): auid=4294967295 ses=4294967295 lsm=selinux res=1
+[    3.086076][    T1] selinux: SELinux: Loaded file_contexts
+[    3.086139][    T1] selinux:
+[    3.115943][    T1] init: init second stage started!
+[    3.127959][    T1] init: Could not read properties from '/dev/selinux/apex_property_contexts': No such file or directory
+[    3.164781][    T1] init: Using Android DT directory /proc/device-tree/firmware/android/
+[    3.166304][    T1] init: Init cannot set 'ro.boot.console' to 'ttyFIQ0': Read-only property was already set
+[    3.166426][    T1] init: Init cannot set 'ro.boot.wificountrycode' to 'CN': Read-only property was already set
+[    3.166487][    T1] init: Init cannot set 'ro.boot.hardware' to 'rk30board': Read-only property was already set
+[    3.166538][    T1] init: Init cannot set 'ro.boot.boot_devices' to 'ffbf0000.mmc': Read-only property was already set
+[    3.166586][    T1] init: Init cannot set 'ro.boot.selinux' to 'permissive': Read-only property was already set
+[    3.172931][    T1] init: Overriding previous property 'ro.com.google.clientidbase':'android-rockchip' with new value 'android-rockchip-tv'
+[    3.174181][    T1] init: Couldn't load property file '/system/build.prop': open() failed: No such file or directory: No such file or directory
+[    3.239119][   T37] audit: type=1400 audit(1.320:3): avc:  denied  { sys_nice } for  pid=110 comm="ueventd" capability=23  scontext=u:r:ueventd:s0 tcontext=u:r:ueventd:s0 tclass=capability permissive=1
+[    3.239566][  T110] ueventd: ueventd started!
+[    3.243141][  T110] selinux: SELinux: Loaded file_contexts
+[    3.243201][  T110] selinux:
+[    3.243648][  T110] ueventd: Parsing file /system/etc/ueventd.rc...
+[    3.243816][  T110] ueventd: Added '/vendor/etc/ueventd.rc' to import list
+[    3.243870][  T110] ueventd: Added '/odm/etc/ueventd.rc' to import list
+[    3.244365][  T110] ueventd: Parsing file /vendor/etc/ueventd.rc...
+[    3.244448][  T110] ueventd: Unable to read config file '/vendor/etc/ueventd.rc': open() failed: No such file or directory
+[    3.244505][  T110] ueventd: Parsing file /odm/etc/ueventd.rc...
+[    3.244565][  T110] ueventd: Unable to read config file '/odm/etc/ueventd.rc': open() failed: No such file or directory
+[    3.950538][    T1] file system registered
+[    3.960746][  T116] SELinux: SELinux: Loaded service_contexts from:
+[    3.960811][  T116] SELinux:
+[    3.960926][  T116] SELinux:     /plat_service_contexts
+[    3.960938][  T116] SELinux:
+[    3.960983][  T116] SELinux:     /system_ext_service_contexts
+[    3.960992][  T116] SELinux:
+[    3.961033][  T116] SELinux:     /product_service_contexts
+[    3.961043][  T116] SELinux:
+[    3.961084][  T116] SELinux:     /vendor_service_contexts
+[    3.961093][  T116] SELinux:
+# [    3.997425][  T120] healthd: No battery devices found
+[    3.997758][  T120] android.hardware.health-service.example_recovery: Starting health HAL.
+[    3.997827][  T120] android.hardware.health-service.example_recovery: default instance initializing with healthd_config...
+[    4.000488][  T120] android.hardware.health-service.example_recovery: default: Hal init done
+[    4.001125][  T120] healthd: battery none chg=
+recovery filesystem table
+=========================
+  0 /mnt/internal_sd  vfat /dev/block/platform/ff0f0000.dwmmc/by-name/user 0
+  1 /mnt/external_sd  vfat /dev/block/mmcblk0p1 0
+  2 /system  ext4 /dev/block/by-name/system 0
+  3 /vendor  ext4 /dev/block/by-name/vendor 0
+  4 /odm  ext4 /dev/block/by-name/odm 0
+  5 /product  ext4 /dev/block/by-name/product 0
+  6 /system_ext  ext4 /dev/block/by-name/system_ext 0
+  7 /vendor_dlkm  ext4 /dev/block/by-name/vendor_dlkm 0
+  8 /odm_dlkm  ext4 /dev/block/by-name/odm_dlkm 0
+  9 /system_dlkm  ext4 /dev/block/by-name/system_dlkm 0
+  10 /init_boot  ext4 /dev/block/by-name/init_boot 0
+  11 /cache  ext4 /dev/block/by-name/cache 0
+  12 /metadata  ext4 /dev/block/by-name/metadata 0
+  13 /data  ext4 /dev/block/by-name/userdata 0
+  14 /cust  ext4 /dev/block/by-name/cust 0
+[    4.016446][  T119] recovery: [libfs_mgr]superblock s_max_mnt_count:65535,/dev/block/by-name/cache
+  15 /custom  ext4 /dev/block/by-name/custom 0
+[    4.016662][  T119] recovery: [libfs_mgr]Filesystem on /dev/block/by-name/cache was not cleanly shutdown; state flags: 0x1, incompat feature flags: 0x46
+  16 /radical_update  ext4 /dev/block/by-name/radical_update 0
+[    4.017145][  T119] EXT4-fs (mmcblk2p10): Ignoring removed nomblk_io_submit option
+  17 /misc  emmc /dev/block/by-name/misc 0
+  18 /uboot  emmc /dev/block/by-name/uboot 0
+  19 /charge  emmc /dev/block/by-name/charge 0
+  20 /resource  emmc /dev/block/by-name/resource 0
+  21 /parameter  emmc /dev/block/by-name/parameter 0
+[    4.021846][  T119] EXT4-fs (mmcblk2p10): recovery complete
+  22 /boot  emmc /dev/block/by-name/boot 0
+[    4.022378][  T119] EXT4-fs (mmcblk2p10): mounted filesystem with ordered data mode. Opts: errors=remount-ro,nomblk_io_submit
+  23 /recovery  emmc /dev/block/by-name/recovery 0
+[    4.022651][  T119] recovery: [libfs_mgr]check_fs(): mount(/dev/block/by-name/cache,/cache,ext4)=0: Success
+  24 /backup  emmc /dev/block/by-name/backup 0
+[    4.024446][  T119] recovery: [libfs_mgr]umount_retry(): unmount(/cache) succeeded
+  25 /frp  emmc /dev/block/by-name/frp 0
+[    4.024752][  T119] recovery: [libfs_mgr]Not running /system/bin/e2fsck on /dev/block/mmcblk2p10 (executable not in system image)
+  26 /trust  emmc /dev/block/by-name/trust 0
+  27 /baseparamer  emmc /dev/block/by-name/baseparamer 0
+[    4.027940][  T119] EXT4-fs (mmcblk2p10): mounted filesystem with ordered data mode. Opts:
+  28 /vbmeta  emmc /dev/block/by-name/vbmeta 0
+[    4.028247][  T119] recovery: [libfs_mgr]__mount(source=/dev/block/by-name/cache,target=/cache,type=ext4)=0: Success
+  29 /dtbo  emmc /dev/block/by-name/dtbo 0
+  30 /vendor_boot  emmc /dev/block/by-name/vendor_boot 0
+  31 /tmp  ramdisk ramdisk 0
+
+exit=================
+result_point[0] is ----/dev/block/mmcblk2
+result_point[2] is ----/dev/block/mmcblk0
+111
+emmc_point is /dev/block/mmcblk2
+sd_point is (null)
+sd_point_2 is (null)
+read cmdline
+ensure_path_mounted path=/cache/recovery/command
+I:[libfs_mgr]superblock s_max_mnt_count:65535,/dev/block/by-name/cache
+I:[libfs_mgr]Filesystem on /dev/block/by-name/cache was not cleanly shutdown; state flags: 0x1, incompat feature flags: 0x46
+I:[libfs_mgr]check_fs(): mount(/dev/block/by-name/cache,/cache,ext4)=0: Success
+I:[libfs_mgr]umount_retry(): unmount(/cache) succeeded
+I:[libfs_mgr]Not running /system/bin/e2fsck on /dev/block/mmcblk2p10 (executable not in system image)
+I:[libfs_mgr]__mount(source=/dev/block/by-name/cache,target=/cache,type=ext4)=0: Success
+ensure_path_mounted path=/cache/recovery/last_locale
+Loading make_device from librecovery_ui_ext.so
+[    4.037878][  T119] recovery: Failed to read max brightness: No such file or directory
+W:Failed to read max brightness: No such file or directory
+[    4.038019][  T119] recovery: Screensaver disabled
+I:Screensaver disabled
+Display Mode 0 resolution: 1920 x 1080 @ 60 FPS
+Choosing display mode #0
+Allocating buffer with resolution 1920 x 1080 pitch: 7680 bpp: 32, size: 8294400
+Framebuffer of size 8294400 allocated @ 0x7436a17000
+Allocating buffer with resolution 1920 x 1080 pitch: 7680 bpp: 32, size: 8294400
+Framebuffer of size 8294400 allocated @ 0x743622e000
+[    4.530060][  T119] rockchip-vop2 ff840000.vop: [drm:vop2_crtc_atomic_enable] Update mode to 1920x1080p60, type: 11(if:800, flag:0x0) for vp0 dclk: 148500000
+          erasing_text: en (47 x 19 @ 700)
+       no_command_text: en (83 x 19 @ 700)
+            error_text: en (33 x 19 @ 700)
+[    4.696139][  T119] recovery: Failed to load bitmap cancel_wipe_data_text for locale en-US (error -1). Falling back to use default locale.
+W:Failed to load bitmap cancel_wipe_data_text for locale en-US (error -1). Falling back to use default locale.
+[    4.696511][  T119] recovery: Failed to load bitmap cancel_wipe_data_text for locale en-US (error -1)
+E:Failed to load bitmap cancel_wipe_data_text for locale en-US (error -1)
+W:Failed to load bitmap factory_data_reset_text for locale en-US (error -1). Falling back to use default locale.
+E:Failed to load bitmap factory_data_reset_text for locale en-US (error -1)
+W:Failed to load bitmap try_again_text for locale en-US (error -1). Falling back to use default locale.
+E:Failed to load bitmap try_again_text for locale en-US (error -1)
+W:Failed to load bitmap wipe_data_confirmation_text for locale en-US (error -1). Falling back to use default locale.
+E:Failed to load bitmap wipe_data_confirmation_text for locale en-US (error -1)
+W:Failed to load bitmap wipe_data_menu_header_text for locale en-US (error -1). Falling back to use default locale.
+E:Failed to load bitmap wipe_data_menu_header_text for locale en-US (error -1)
+I:Starting recovery (pid 119) on Thu Jan  1 00:00:02 1970
+
+I:locale is [en-US]
+SELinux: Loaded file_contexts
+[    4.916790][  T133] read descriptors
+[    4.916837][  T133] read strings
+stage is []
+reason is []
+       installing_text: en (156 x 19 @ 700)
+ensure_path_mounted path=/metadata
+I:[libfs_mgr]superblock s_max_mnt_count:65535,/dev/block/by-name/metadata
+I:[libfs_mgr]Filesystem on /dev/block/by-name/metadata was not cleanly shutdown; state flags: 0x1, incompat feature flags: 0x46
+[    4.950160][  T119] EXT4-fs (mmcblk2p11): Ignoring removed nomblk_io_submit option
+[    4.955311][  T119] EXT4-fs (mmcblk2p11): recovery complete
+[    4.955903][  T119] EXT4-fs (mmcblk2p11): mounted filesystem with ordered data mode. Opts: errors=remount-ro,nomblk_io_submit
+I:[libfs_mgr]check_fs(): mount(/dev/block/by-name/metadata,/metadata,ext4)=0: Success
+I:[libfs_mgr]umount_retry(): unmount(/metadata) succeeded
+I:[libfs_mgr]Not running /system/bin/e2fsck on /dev/block/mmcblk2p11 (executable not in system image)
+I:[libfs_mgr]superblock s_max_mnt_count:65535,/dev/block/by-name/metadata
+I:[libfs_mgr]Enabling ext4 verity on /dev/block/by-name/metadata
+[    4.976404][  T119] tune2fs: tune2fs 1.46.2 (28-Feb-2021)
+[    4.982981][  T119] EXT4-fs (mmcblk2p11): mounted filesystem with ordered data mode. Opts:
+I:[libfs_mgr]__mount(source=/dev/block/by-name/metadata,target=/metadata,type=ext4)=0: Success
+[    4.984156][   T37] audit: type=1400 audit(3.063:4): avc:  denied  { open } for  pid=119 comm="recovery" path="/dev/__properties__/u:object_r:aac_drc_prop:s0" dev="tmpfs" ino=15 scontext=u:r:recovery:s0 tcontext=u:object_r:aac_drc_prop:s0 tclass=file permissive=1
+Command: "/system/bin/recovery"
+[    4.984188][   T37] audit: type=1400 audit(3.063:5): avc:  denied  { getattr } for  pid=119 comm="recovery" path="/dev/__properties__/u:object_r:aac_drc_prop:s0" dev="tmpfs" ino=15 scontext=u:r:recovery:s0 tcontext=u:object_r:aac_drc_prop:s0 tclass=file permissive=1
+
+[    4.984197][   T37] audit: type=1400 audit(3.063:6): avc:  denied  { map } for  pid=119 comm="recovery" path="/dev/__properties__/u:object_r:aac_drc_prop:s0" dev="tmpfs" ino=15 scontext=u:r:recovery:s0 tcontext=u:object_r:aac_drc_prop:s0 tclass=file permissive=1
+bluetooth.core.gap.le.privacy.enabled=false
+[    4.984496][   T37] audit: type=1400 audit(3.063:7): avc:  denied  { open } for  pid=119 comm="recovery" path="/dev/__properties__/u:object_r:adaptive_haptics_prop:s0" dev="tmpfs" ino=18 scontext=u:r:recovery:s0 tcontext=u:object_r:adaptive_haptics_prop:s0 tclass=file permissive=1
+bluetooth.profile.bas.client.enabled=true
+[    4.984527][   T37] audit: type=1400 audit(3.063:8): avc:  denied  { getattr } for  pid=119 comm="recovery" path="/dev/__properties__/u:object_r:adaptive_haptics_prop:s0" dev="tmpfs" ino=18 scontext=u:r:recovery:s0 tcontext=u:object_r:adaptive_haptics_prop:s0 tclass=file permissive=1
+bluetooth.profile.hfp.ag.enabled=false
+[    4.984536][   T37] audit: type=1400 audit(3.063:9): avc:  denied  { map } for  pid=119 comm="recovery" path="/dev/__properties__/u:object_r:adaptive_haptics_prop:s0" dev="tmpfs" ino=18 scontext=u:r:recovery:s0 tcontext=u:object_r:adaptive_haptics_prop:s0 tclass=file permissive=1
+bluetooth.profile.hid.host.enabled=true
+[    4.984673][   T37] audit: type=1400 audit(3.063:10): avc:  denied  { open } for  pid=119 comm="recovery" path="/dev/__properties__/u:object_r:adbd_config_prop:s0" dev="tmpfs" ino=19 scontext=u:r:recovery:s0 tcontext=u:object_r:adbd_config_prop:s0 tclass=file permissive=1
+bluetooth.profile.hid.device.enabled=true
+bluetooth.profile.map.server.enabled=false
+bluetooth.profile.opp.enabled=true
+bluetooth.profile.pan.nap.enabled=true
+bluetooth.profile.pan.panu.enabled=true
+bluetooth.profile.sap.server.enabled=true
+bluetooth.profile.a2dp.source.enabled=true
+bluetooth.profile.asha.central.enabled=true
+bluetooth.profile.gatt.enabled=true
+bluetooth.profile.pbap.server.enabled=false
+bluetooth.profile.avrcp.target.enabled=true
+persist.bluetooth.rtkcoex=true
+persist.bluetooth.btsnooppath=/sdcard/btsnoop_hci.cfa
+persist.bluetooth.btsnoopsize=0xffff
+bluetooth.enable_timeout_ms=11000
+ro.boot.mode=normal
+ro.boot.flash.locked=0
+ro.boot.console=ttyFIQ0
+ro.boot.dtb_idx=0
+ro.boot.selinux=permissive
+ro.boot.dtbo_idx=0
+ro.boot.hardware=rk30board
+ro.boot.boot_devices=ffbf0000.mmc
+ro.boot.storagemedia=emmc
+ro.boot.verifiedbootstate=orange
+ro.baseband=unknown
+ro.bootmode=normal
+ro.hardware=rk30board
+ro.revision=0
+ro.bootloader=unknown
+ro.boottime.adbd=2979102159
+ro.boottime.init=955213414
+ro.boottime.init.fsck.cache=8
+ro.boottime.init.fsck.metadata=8
+ro.boottime.init.mount.cache=2
+ro.boottime.init.mount.metadata=3
+ro.boottime.init.selinux=216149813
+ro.boottime.init.first_stage=26098211
+ro.boottime.init.cold_boot_wait=704
+ro.boottime.vendor.health-default=2060484233
+ro.boottime.console=2046452440
+ro.boottime.ueventd=1295279740
+ro.boottime.recovery=2054819774
+ro.boottime.servicemanager=2016805104
+ro.boottime.rockchip_udc_detector=2022562021
+ro.odm.build.date=Thu Sep  4 09:43:28 CST 2025
+ro.odm.build.date.utc=1756950208
+ro.odm.build.version.incremental=eng.pan668.20250904.094331
+ro.odm.build.fingerprint=google/redfin/redfin:12/SP1A.210812.015/7679548:user/release-keys__2021-10-05
+ro.product.odm.name=rk3528_box
+ro.product.odm.brand=RockChip
+ro.product.odm.model=X88Pro13.LGX6521S.8800.F1010
+ro.product.odm.device=rk3528_box
+ro.product.odm.manufacturer=RockChip
+ro.build.id=TQ3C.230805.001.B2
+ro.build.date=Thu Sep  4 09:43:28 CST 2025
+ro.build.date.utc=1756950208
+ro.build.host=blueberry03
+ro.build.tags=release-keys
+ro.build.type=userdebug
+ro.build.user=pan668
+ro.build.flavor=rk3528_box-userdebug
+ro.build.display.id=google/redfin/redfin:12/SP1A.210812.015/7679548:user/release-keys__2021-10-05
+ro.build.product=rk3528_box
+ro.build.version.sdk=33
+ro.build.version.base_os=
+ro.build.version.release=13
+ro.build.version.codename=REL
+ro.build.version.incremental=eng.pan668.20250904.094331
+ro.build.version.preview_sdk=0
+ro.build.version.all_codenames=REL
+ro.build.version.security_patch=2023-08-05
+ro.build.version.release_or_codename=13
+ro.build.version.preview_sdk_fingerprint=REL
+ro.build.version.min_supported_target_sdk=23
+ro.build.description=google/redfin/redfin:12/SP1A.210812.015/7679548:user/release-keys__2021-10-05
+ro.build.characteristics=tv
+ro.system.build.id=TQ3C.230805.001.B2
+ro.system.build.date=Thu Sep  4 09:43:28 CST 2025
+ro.system.build.date.utc=1756950208
+ro.system.build.tags=release-keys
+ro.system.build.type=userdebug
+ro.system.build.version.sdk=33
+ro.system.build.version.release=13
+ro.system.build.version.incremental=eng.pan668.20250904.094331
+ro.system.build.version.release_or_codename=13
+ro.system.build.fingerprint=google/redfin/redfin:12/SP1A.210812.015/7679548:user/release-keys__2021-10-05
+ro.treble.enabled=true
+ro.product.cpu.abi=arm64-v8a
+ro.product.cpu.abilist=arm64-v8a,armeabi-v7a,armeabi
+ro.product.cpu.abilist32=armeabi-v7a,armeabi
+ro.product.cpu.abilist64=arm64-v8a
+ro.product.name=rk3528_box
+ro.product.brand=RockChip
+ro.product.build.id=TQ3C.230805.001.B2
+ro.product.build.date=Thu Sep  4 09:43:28 CST 2025
+ro.product.build.date.utc=1756950208
+ro.product.build.tags=release-keys
+ro.product.build.type=userdebug
+ro.product.build.version.sdk=33
+ro.product.build.version.release=13
+ro.product.build.version.incremental=eng.pan668.20250904.094331
+ro.product.build.version.release_or_codename=13
+ro.product.build.fingerprint=google/redfin/redfin:12/SP1A.210812.015/7679548:user/release-keys__2021-10-05
+ro.product.model=X88Pro13.LGX6521S.8800.F1010
+ro.product.device=rk3528_box
+ro.product.system.name=rk3528_box
+ro.product.system.brand=RockChip
+ro.product.system.model=X88Pro13.LGX6521S.8800.F1010
+ro.product.system.device=rk3528_box
+ro.product.system.manufacturer=RockChip
+ro.product.product.name=rk3528_box
+ro.product.product.brand=RockChip
+ro.product.product.model=X88Pro13.LGX6521S.8800.F1010
+ro.product.product.device=rk3528_box
+ro.product.product.manufacturer=RockChip
+ro.product.system_ext.name=rk3528_box
+ro.product.system_ext.brand=RockChip
+ro.product.system_ext.model=X88Pro13.LGX6521S.8800.F1010
+ro.product.system_ext.device=rk3528_box
+ro.product.system_ext.manufacturer=RockChip
+ro.product.manufacturer=RockChip
+ro.system_ext.build.id=TQ3C.230805.001.B2
+ro.system_ext.build.date=Thu Sep  4 09:43:28 CST 2025
+ro.system_ext.build.date.utc=1756950208
+ro.system_ext.build.tags=release-keys
+ro.system_ext.build.type=userdebug
+ro.system_ext.build.version.sdk=33
+ro.system_ext.build.version.release=13
+ro.system_ext.build.version.incremental=eng.pan668.20250904.094331
+ro.system_ext.build.version.release_or_codename=13
+ro.system_ext.build.fingerprint=google/redfin/redfin:12/SP1A.210812.015/7679548:user/release-keys__2021-10-05
+ro.actionable_compatible_property.enabled=true
+ro.vendor.build.id=TQ3C.230805.001.B2
+ro.vendor.build.date=Thu Sep  4 09:43:28 CST 2025
+ro.vendor.build.date.utc=1756950208
+ro.vendor.build.tags=release-keys
+ro.vendor.build.type=userdebug
+ro.vendor.build.version.sdk=33
+ro.vendor.build.version.release=13
+ro.vendor.build.version.incremental=eng.pan668.20250904.094331
+ro.vendor.build.version.release_or_codename=13
+ro.vendor.build.fingerprintue
+ro.system_ext.build.disp.version=rk3528_box-userdebug 13 TQ3C.230805.001.B2 eng.pan668.20250904.094331 release-keys
+ro.postinstall.fstab.prefix=/system
+persist.dbg.keep_debugfs_mounted=1
+persist.hgs.pip_enable=1
+persist.more.apps=true
+testing.mediascanner.skiplist=/mnt/shell/emulated/Android/
+rt_vtunnel_enable=1
+rt_retriever_max_size=4096
+drm.service.enabled=true
+persist.bluetooth.btsnoopenable=false
+ro.apex.updatable=true
+ro.boot.dynamic_partitions=true
+ro.hwui.use_vulkan=
+ro.board.platform=rk3528
+ro.hardware.egl=mali
+ro.base_build=noah
+pm.dexopt.ab-ota=speed-profile
+pm.dexopt.shared=speed
+pm.dexopt.cmdline=verify
+pm.dexopt.install=speed-profile
+pm.dexopt.inactive=verify
+pm.dexopt.bg-dexopt=speed-profile
+pm.dexopt.first-boot=verify
+pm.dexopt.install-bulk=speed-profile
+pm.dexopt.install-fast=skip
+pm.dexopt.install-bulk-secondary=verify
+pm.dexopt.install-bulk-downgraded=verify
+pm.dexopt.install-bulk-secondary-downgraded=extract
+persist.sys.locale=en-US
+persist.sys.timezone=
+sys.usb.ffs.ready=1
+ro.build.fingerprint=google/redfin/redfin:12/SP1A.210812.015/7679548:user/release-keys__2021-10-05
+ro.opengles.version=131072
+ro.cpuvulkan.version=4202496
+ro.gsid.image_running=0
+gsid.image_installed=0
+ro.hdmi.device_type=4
+ro.incremental.enable=yes
+sys.init.perf_lsm_hooks=1
+init.svc.ueventd=running
+init.svc.recovery=running
+init.svc.fastbootd=stopped
+init.svc.servicemanager=running
+init.svc.rockchip_udc_detector=stopped
+init.svc.adbd=running
+init.svc.console=running
+init.svc_debug_pid.adbd=129
+init.svc_debug_pid.vendor.health-default=120
+init.svc_debug_pid.console=118
+init.svc_debug_pid.ueventd=110
+init.svc_debug_pid.recovery=119
+init.svc_debug_pid.fastbootd=
+init.svc_debug_pid.servicemanager=116
+init.svc_debug_pid.rockchip_udc_detector=
+keyguard.no_require_sim=true
+log.tag.stats_log=I
+ro.logd.size.stats=64K
+ro.logd.kernel=1
+persist.sys.media.avsync=true
+ro.oem_unlock_supported=1
+persist.debug.dalvik.vm.core_platform_api_policy=just-warn
+pm.dexopt.post-boot=extract
+pm.dexopt.boot-after-ota=verify
+ro.property_service.version=2
+ro.minui.pixel_format=RGBX_8888
+ro.minui.default_rotation=ROTATION_NONE
+ro.minui.overscan_percent=2
+ro.boot.serialno=80THE4DEUJ
+ro.serialno=80THE4DEUJ
+ro.setupwizard.rotation_locked=true
+setupwizard.theme=glif_v3_light
+security.perf_harden=1
+ro.soc.manufacturer=Rockchip
+external_storage.projid.enabled=1
+external_storage.casefold.enabled=1
+external_storage.sdcardfs.enabled=0
+persist.sys.sf.color_saturation=1.0
+ro.surface_flinger.has_HDR_display=false
+dev.mnt.blk.cache=mmcblk2p10
+dev.mnt.blk.metadata=mmcblk2p11
+dev.mnt.dev.cache=mmcblk2p10
+dev.mnt.dev.metadata=mmcblk2p11
+dev.mnt.rootdisk.cache=mmcblk2
+dev.mnt.rootdisk.metadata=mmcblk2
+net.bt.name=Android
+sys.video.afbc=1
+sys.status.hidebar_enable=false
+persist.sys.usb.config=adb
+persist.sys.fuse.passthrough.enable=true
+persist.sys.audio.enforce_safevolume=false
+persist.sys.build.display=X88Pro 13
+persist.sys.enable.adb=0
+persist.sys.softap.force5g=true
+persist.sys.bootvideo.enable=true
+persist.sys.bootvideo.showtime=-1
+persist.sys.device_names=
+persist.sys.disable_rescue=true
+persist.sys.screen_orientation=1
+ro.com.android.dataroaming=true
+tombstoned.max_tombstone_count=50
+persist.traced.enable=1
+sys.usb.state=adb
+sys.usb.config=adb
+sys.usb.configfs=1
+sys.usb.controller=fe500000.dwc3
+ro.secure=1
+ro.debuggable=1
+ro.vendor.udisk.visible=true
+ro.odm.build.id=TQ3C.230805.001.B2
+ro.odm.build.disp.version=rk3528_box-userdebug 13 TQ3C.230805.001.B2 eng.pan668.20250904.094331 release-keys
+ro.odm.build.tags=release-keys
+ro.odm.build.type=userdebug
+ro.odm.build.version.sdk=33
+ro.odm.build.version.release=13
+ro.odm.build.version.release_or_codename=13
+ro.odm.product.cpu.abilist=arm64-v8a,armeabi-v7a,armeabi
+ro.odm.product.cpu.abilist32=armeabi-v7a,armeabi
+ro.odm.product.cpu.abilist64=arm64-v8a
+ro.vendor.build.disp.version=rk352
+                                  [   33.971592][   T34] vccio_sd: disabling

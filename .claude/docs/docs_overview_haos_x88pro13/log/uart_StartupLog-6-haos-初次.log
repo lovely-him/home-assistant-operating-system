@@ -1,0 +1,1396 @@
+DDR V1.04 8b31f80e33 huan.he 23/04/08-16:34:59
+otp_val = 0x28354b52, otp_tmp = 0x21fe0002(spec_num = 0x1, pakg_num = 0x1)
+otp_tmp = 0x100(OTP BYTE[40] = 0)
+LP4/4x derate disable, other dram:1x trefi
+ddrconfig:3
+DDR3, 324MHz
+BW=32 Col=11 Bk=8 CS0 Row=15 CS=1 Die BW=16 Size=2048MB
+tdqss: cs0 dqs0: 554ps, dqs1: 434ps, dqs2: 651ps, dqs3: 699ps,
+
+change to: 324MHz
+clk skew:0x68
+
+change to: 528MHz
+clk skew:0x68
+
+change to: 666MHz
+clk skew:0x68
+
+change to: 786MHz(final freq)
+clk skew:0x68
+PHY drv:clk:50,ca:28,DQ:40,odt:145
+vrefinner:50%, vrefout:50%
+dram drv:34,odt:60
+cs 0:
+the read training result:
+DQS0:0x56, DQS1:0x58, DQS2:0x52, DQS3:0x50,
+min  : 0x7  0xb  0xb  0xb  0xb  0x0  0x1  0x7 , 0xe  0xd  0xc  0x8  0x3  0x1  0x1  0x2 ,
+       0x8  0x9  0x7  0x6  0x8  0x5  0x2  0x3 , 0x1  0x8  0xc  0x2  0xf  0x7  0xb  0x8 ,
+mid  :0x2b 0x33 0x31 0x31 0x31 0x25 0x25 0x2b ,0x36 0x35 0x31 0x2e 0x2a 0x28 0x27 0x26 ,
+      0x28 0x2d 0x2b 0x2a 0x2d 0x26 0x28 0x29 ,0x24 0x2f 0x32 0x26 0x34 0x2b 0x31 0x2c ,
+max  :0x50 0x5b 0x57 0x57 0x58 0x4b 0x4a 0x4f ,0x5f 0x5e 0x57 0x54 0x52 0x4f 0x4d 0x4b ,
+      0x49 0x51 0x4f 0x4f 0x52 0x48 0x4e 0x50 ,0x47 0x57 0x59 0x4a 0x5a 0x50 0x58 0x50 ,
+range:0x49 0x50 0x4c 0x4c 0x4d 0x4b 0x49 0x48 ,0x51 0x51 0x4b 0x4c 0x4f 0x4e 0x4c 0x49 ,
+      0x41 0x48 0x48 0x49 0x4a 0x43 0x4c 0x4d ,0x46 0x4f 0x4d 0x48 0x4b 0x49 0x4d 0x48 ,
+the write training result:
+DQS0:0x9f, DQS1:0x93, DQS2:0xa9, DQS3:0xae,
+min  :0x82 0x8a 0x89 0x88 0x88 0x7d 0x7d 0x82 0x7d ,0x7b 0x7d 0x79 0x78 0x72 0x71 0x70 0x72 0x74 ,
+      0x8b 0x94 0x92 0x8e 0x93 0x89 0x8c 0x8f 0x8c ,0x8e 0x98 0x98 0x90 0x9c 0x92 0x9a 0x96 0x92 ,
+mid  :0x9c 0xa5 0xa2 0xa2 0xa2 0x97 0x96 0x9b 0x99 ,0x97 0x99 0x94 0x93 0x8d 0x8c 0x8b 0x8b 0x90 ,
+      0xa3 0xad 0xaa 0xa9 0xac 0xa2 0xa7 0xaa 0xa7 ,0xa9 0xb3 0xb4 0xab 0xb7 0xae 0xb4 0xb1 0xad ,
+max  :0xb6 0xc1 0xbb 0xbc 0xbd 0xb2 0xaf 0xb4 0xb6 ,0xb3 0xb6 0xb0 0xaf 0xa9 0xa7 0xa6 0xa5 0xad ,
+      0xbb 0xc7 0xc3 0xc4 0xc5 0xbb 0xc2 0xc5 0xc3 ,0xc4 0xce 0xd1 0xc7 0xd3 0xca 0xcf 0xcd 0xc9 ,
+range:0x34 0x37 0x32 0x34 0x35 0x35 0x32 0x32 0x39 ,0x38 0x39 0x37 0x37 0x37 0x36 0x36 0x33 0x39 ,
+      0x30 0x33 0x31 0x36 0x32 0x32 0x36 0x36 0x37 ,0x36 0x36 0x39 0x37 0x37 0x38 0x35 0x37 0x37 ,
+out
+U-Boot SPL board init
+U-Boot SPL 2017.09-g72388c2622-230403 #wgh (Apr 08 2023 - 23:14:41)
+unknown raw ID 0 0 0
+unrecognized JEDEC id bytes: 00, 00, 00
+Trying to boot from MMC2
+No misc partition
+Trying fit image at 0x4000 sector
+## Verified-boot: 0
+## Checking atf-1 0x00080000 ... sha256(8188d27a43...) + OK
+## Checking u-boot 0x00200000 ... sha256(b2250dbcbd...) + OK
+## Checking fdt-1 0x0027d2b0 ... sha256(26395cff97...) + OK
+## Checking atf-2 0xfe48d000 ... sha256(d387809e05...) + OK
+## Checking atf-3 0xfe490000 ... sha256(a23cc2a6ff...) + OK
+Jumping to U-Boot(0x00200000) via ARM Trusted Firmware(0x00080000)
+Total: 183.46 ms
+
+INFO:    Preloader serial: 0
+NOTICE:  BL31: v2.3():v2.3-912-gfe961b77f:derrick.huang, fwver: v1.20
+NOTICE:  BL31: Built : 16:59:19, Mar 31 2025
+INFO:    rk_otp_init finish!
+INFO:    code: 0x28
+INFO:    ARM GICv2 driver initialized
+INFO:    nonboot_cpus_off: clst_st=0xc0e, core_st=0xe1e0 boot_cpu=0
+INFO:    dfs DDR fsp_param[0].freq_mhz= 786MHz
+INFO:    dfs DDR fsp_param[1].freq_mhz= 324MHz
+INFO:    dfs DDR fsp_param[2].freq_mhz= 528MHz
+INFO:    dfs DDR fsp_param[3].freq_mhz= 666MHz
+INFO:    idle_st=0x0, pd_st=0x0
+INFO:    Using opteed sec cpu_context!
+INFO:    boot cpu mask: 1
+INFO:    RK3528 SoC (0x101)
+INFO:    BL31: Initializing runtime services
+WARNING: No OPTEE provided by BL2 boot loader, Booting device without OPTEE initialization. SMC`s destined for OPTEE will return SMC_UNK
+ERROR:   Error initializing runtime service opteed_fast
+INFO:    BL31: Preparing for EL3 exit to normal world
+INFO:    Entry point address = 0x200000
+INFO:    SPSR = 0x3c9
+
+
+U-Boot 2025.07 (Feb 28 2026 - 04:48:35 +0000)
+
+DRAM:  2 GiB
+Core:  128 devices, 20 uclasses, devicetree: separate
+MMC:   mmc@ffbf0000: 0, mmc@ffc30000: 1
+Loading Environment from nowhere... OK
+In:    serial@ff9f0000
+Out:   serial@ff9f0000
+Err:   serial@ff9f0000
+Scanning for bootflows in all bootdevs
+Seq  Method       State   Uclass    Part  Name                      Filename
+---  -----------  ------  --------  ----  ------------------------  ----------------
+Scanning bootdev 'mmc@ffc30000.bootdev':
+  0  script       ready   mmc          2  mmc@ffc30000.bootdev.part /boot.scr
+** Booting bootflow 'mmc@ffc30000.bootdev.part_2' with script
+switch to partitions #0, OK
+mmc1 is current device
+loading env...
+MMC read: dev # 1, block # 1212416, count 64 ... 64 blocks read: OK
+## Error: bad CRC, import failed
+1 bytes read in 1 ms (1000 Bytes/s)
+119 bytes read in 1 ms (116.2 KiB/s)
+Loading standard device tree rk3528-x88pro13.dtb
+63778 bytes read in 8 ms (7.6 MiB/s)
+Working FDT set to 12000000
+Trying to boot slot A, 2 attempts remaining. Loading kernel ...
+31021568 bytes read in 2112 ms (14 MiB/s)
+storing env...
+MMC write: dev # 1, block # 1212416, count 64 ... 64 blocks written: OK
+Starting kernel
+## Flattened Device Tree blob at 12000000
+   Booting using the fdt blob at 0x12000000
+Working FDT set to 12000000
+   Loading Device Tree to 000000007ced9000, end 000000007cf50fff ... OK
+Working FDT set to 7ced9000
+
+Starting kernel ...
+
+[    0.000000] Booting Linux on physical CPU 0x0000000000 [0x410fd034]
+[    0.000000] Linux version 6.18.13-haos (builder@ade3a3308835) (aarch64-buildroot-linux-gnu-gcc.br_real (Buildroot 2024.08-rc1-4302-g606ff05398) 13.4.0, GNU ld (GNU Binutils) 2.43.1) #3 SMP PREEMPT Sat Feb 28 08:50:18 UTC 2026
+[    0.000000] KASLR enabled
+[    0.000000] Machine model: X88Pro13 RK3528 TV Box
+[    0.000000] earlycon: uart8250 at MMIO32 0x00000000ff9f0000 (options '')
+[    0.000000] printk: legacy bootconsole [uart8250] enabled
+[    0.000000] efi: UEFI not found.
+[    0.000000] OF: reserved mem: 0x000000000010f000..0x000000000010f0ff (0 KiB) nomap non-reusable shmem@10f000
+[    0.000000] Zone ranges:
+[    0.000000]   DMA      [mem 0x0000000000200000-0x000000007fffffff]
+[    0.000000]   DMA32    empty
+[    0.000000]   Normal   empty
+[    0.000000] Movable zone start for each node
+[    0.000000] Early memory node ranges
+[    0.000000]   node   0: [mem 0x0000000000200000-0x000000007fffffff]
+[    0.000000] Initmem setup node 0 [mem 0x0000000000200000-0x000000007fffffff]
+[    0.000000] On node 0, zone DMA: 512 pages in unavailable ranges
+[    0.000000] cma: Reserved 384 MiB at 0x0000000064e00000
+[    0.000000] psci: probing for conduit method from DT.
+[    0.000000] psci: PSCIv1.1 detected in firmware.
+[    0.000000] psci: Using standard PSCI v0.2 function IDs
+[    0.000000] psci: MIGRATE_INFO_TYPE not supported.
+[    0.000000] psci: SMC Calling Convention v1.2
+[    0.000000] percpu: Embedded 24 pages/cpu s61336 r8192 d28776 u98304
+[    0.000000] Detected VIPT I-cache on CPU0
+[    0.000000] CPU features: kernel page table isolation forced ON by KASLR
+[    0.000000] CPU features: detected: Kernel page table isolation (KPTI)
+[    0.000000] CPU features: detected: ARM erratum 845719
+[    0.000000] alternatives: applying boot alternatives
+[    0.000000] Kernel command line: zram.enabled=1 zram.num_devices=3 systemd.machine_id= fsck.repair=yes systemd.condition-first-boot=true root=PARTUUID=8d3d53e3-6d49-4c38-8349-aff6859e82fd ro rootwait rauc.slot=A console=tty0 console=ttyS0,1500000n8 loglevel=7 earlycon=uart8250,mmio32,0xff9f0000 clk_ignore_unused pd_ignore_unused
+[    0.000000] printk: log buffer data + meta data: 262144 + 917504 = 1179648 bytes
+[    0.000000] Dentry cache hash table entries: 262144 (order: 9, 2097152 bytes, linear)
+[    0.000000] Inode-cache hash table entries: 131072 (order: 8, 1048576 bytes, linear)
+[    0.000000] software IO TLB: SWIOTLB bounce buffer size adjusted to 1MB
+[    0.000000] software IO TLB: area num 4.
+[    0.000000] software IO TLB: mapped [mem 0x000000007d600000-0x000000007d800000] (2MB)
+[    0.000000] Built 1 zonelists, mobility grouping on.  Total pages: 523776
+[    0.000000] mem auto-init: stack:all(zero), heap alloc:on, heap free:off
+[    0.000000] SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=4, Nodes=1
+[    0.000000] rcu: Preemptible hierarchical RCU implementation.
+[    0.000000] rcu:     RCU restricting CPUs from NR_CPUS=8 to nr_cpu_ids=4.
+[    0.000000]  Trampoline variant of Tasks RCU enabled.
+[    0.000000]  Tracing variant of Tasks RCU enabled.
+[    0.000000] rcu: RCU calculated value of scheduler-enlistment delay is 10 jiffies.
+[    0.000000] rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=4
+[    0.000000] RCU Tasks: Setting shift to 2 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=4.
+[    0.000000] RCU Tasks Trace: Setting shift to 2 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=4.
+[    0.000000] NR_IRQS: 64, nr_irqs: 64, preallocated irqs: 0
+[    0.000000] Root IRQ handler: gic_handle_irq
+[    0.000000] GIC: Using split EOI/Deactivate mode
+[    0.000000] rcu: srcu_init: Setting srcu_struct sizes based on contention.
+[    0.000000] arch_timer: cp15 timer running at 24.00MHz (phys).
+[    0.000000] clocksource: arch_sys_counter: mask: 0xffffffffffffff max_cycles: 0x588fe9dc0, max_idle_ns: 440795202592 ns
+[    0.000001] sched_clock: 56 bits at 24MHz, resolution 41ns, wraps every 4398046511097ns
+[    0.002922] Console: colour dummy device 80x25
+[    0.003382] printk: legacy console [tty0] enabled
+[    0.005173] Calibrating delay loop (skipped), value calculated using timer frequency.. 48.00 BogoMIPS (lpj=240000)
+[    0.006219] pid_max: default: 32768 minimum: 301
+[    0.012812] LSM: initializing lsm=lockdown,capability,apparmor
+[    0.017304] AppArmor: AppArmor initialized
+[    0.020178] Mount-cache hash table entries: 4096 (order: 3, 32768 bytes, linear)
+[    0.020951] Mountpoint-cache hash table entries: 4096 (order: 3, 32768 bytes, linear)
+[    0.040007] cacheinfo: Unable to detect cache hierarchy for CPU 0
+[    0.043724] rcu: Hierarchical SRCU implementation.
+[    0.044247] rcu:     Max phase no-delay instances is 1000.
+[    0.045512] Timer migration: 1 hierarchy levels; 8 children per group; 1 crossnode level
+[    0.053730] EFI services will not be available.
+[    0.055057] smp: Bringing up secondary CPUs ...
+[    0.056899] Detected VIPT I-cache on CPU1
+[    0.057077] CPU1: Booted secondary processor 0x0000000001 [0x410fd034]
+[    0.058894] Detected VIPT I-cache on CPU2
+[    0.059071] CPU2: Booted secondary processor 0x0000000002 [0x410fd034]
+[    0.060756] Detected VIPT I-cache on CPU3
+[    0.060932] CPU3: Booted secondary processor 0x0000000003 [0x410fd034]
+[    0.061184] smp: Brought up 1 node, 4 CPUs
+[    0.064756] SMP: Total of 4 processors activated.
+[    0.065237] CPU: All CPU(s) started at EL2
+[    0.065711] CPU features: detected: 32-bit EL0 Support
+[    0.066234] CPU features: detected: 32-bit EL1 Support
+[    0.066763] CPU features: detected: CRC32 instructions
+[    0.067300] CPU features: detected: PMUv3
+[    0.067810] alternatives: applying system-wide alternatives
+[    0.071304] Memory: 1624336K/2095104K available (17664K kernel code, 2646K rwdata, 7388K rodata, 2432K init, 594K bss, 73824K reserved, 393216K cma-reserved)
+[    0.075372] devtmpfs: initialized
+[    0.107355] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 19112604462750000 ns
+[    0.108418] posixtimers hash table entries: 2048 (order: 3, 32768 bytes, linear)
+[    0.109259] futex hash table entries: 1024 (65536 bytes on 1 NUMA nodes, total 64 KiB, linear).
+[    0.121671] 2G module region forced by RANDOMIZE_MODULE_REGION_FULL
+[    0.122371] 0 pages in range for non-PLT usage
+[    0.122385] 516544 pages in range for PLT usage
+[    0.126133] pinctrl core: initialized pinctrl subsystem
+[    0.128923] DMI not present or invalid.
+[    0.137158] NET: Registered PF_NETLINK/PF_ROUTE protocol family
+[    0.142726] DMA: preallocated 256 KiB GFP_KERNEL pool for atomic allocations
+[    0.145653] DMA: preallocated 256 KiB GFP_KERNEL|GFP_DMA pool for atomic allocations
+[    0.149574] DMA: preallocated 256 KiB GFP_KERNEL|GFP_DMA32 pool for atomic allocations
+[    0.150492] audit: initializing netlink subsys (disabled)
+[    0.151621] audit: type=2000 audit(0.150:1): state=initialized audit_enabled=0 res=1
+[    0.156089] thermal_sys: Registered thermal governor 'fair_share'
+[    0.156116] thermal_sys: Registered thermal governor 'bang_bang'
+[    0.156744] thermal_sys: Registered thermal governor 'step_wise'
+[    0.157350] thermal_sys: Registered thermal governor 'user_space'
+[    0.157957] thermal_sys: Registered thermal governor 'power_allocator'
+[    0.158745] cpuidle: using governor ladder
+[    0.159875] cpuidle: using governor menu
+[    0.161723] hw-breakpoint: found 6 breakpoint and 4 watchpoint registers.
+[    0.162668] ASID allocator initialised with 32768 entries
+[    0.165644] Serial: AMBA PL011 UART driver
+[    0.197818] /soc/interrupt-controller@fed01000: Fixed dependency cycle(s) with /soc/interrupt-controller@fed01000
+[    0.216776] rockchip-pm-domain ff600000.power-management:power-controller: power-domain: failed to get clk at index 0: -517
+[    0.217924] rockchip-pm-domain ff600000.power-management:power-controller: failed to handle node power-domain: -517
+[    0.240071] HugeTLB: registered 1.00 GiB page size, pre-allocated 0 pages
+[    0.240783] HugeTLB: 0 KiB vmemmap can be freed for a 1.00 GiB page
+[    0.241420] HugeTLB: registered 32.0 MiB page size, pre-allocated 0 pages
+[    0.242174] HugeTLB: 0 KiB vmemmap can be freed for a 32.0 MiB page
+[    0.242812] HugeTLB: registered 2.00 MiB page size, pre-allocated 0 pages
+[    0.243493] HugeTLB: 0 KiB vmemmap can be freed for a 2.00 MiB page
+[    0.244132] HugeTLB: registered 64.0 KiB page size, pre-allocated 0 pages
+[    0.244813] HugeTLB: 0 KiB vmemmap can be freed for a 64.0 KiB page
+[    0.254368] ACPI: Interpreter disabled.
+[    0.256645] iommu: Default domain type: Translated
+[    0.257158] iommu: DMA domain TLB invalidation policy: strict mode
+[    0.260318] SCSI subsystem initialized
+[    0.261951] usbcore: registered new interface driver usbfs
+[    0.262607] usbcore: registered new interface driver hub
+[    0.263266] usbcore: registered new device driver usb
+[    0.264403] mc: Linux media interface: v0.10
+[    0.264985] videodev: Linux video capture interface: v2.00
+[    0.265661] pps_core: LinuxPPS API ver. 1 registered
+[    0.266170] pps_core: Software ver. 5.3.6 - Copyright 2005-2007 Rodolfo Giometti <giometti@linux.it>
+[    0.267139] PTP clock support registered
+[    0.268302] EDAC MC: Ver: 3.0.0
+[    0.269559] scmi_core: SCMI protocol bus registered
+[    0.271164] FPGA manager framework
+[    0.274181] NetLabel: Initializing
+[    0.274561] NetLabel:  domain hash size = 128
+[    0.275010] NetLabel:  protocols = UNLABELED CIPSOv4 CALIPSO
+[    0.275750] NetLabel:  unlabeled traffic allowed by default
+[    0.276774] vgaarb: loaded
+[    0.278760] clocksource: Switched to clocksource arch_sys_counter
+[    0.284968] VFS: Disk quotas dquot_6.6.0
+[    0.285691] VFS: Dquot-cache hash table entries: 512 (order 0, 4096 bytes)
+[    0.288798] AppArmor: AppArmor Filesystem Enabled
+[    0.289471] pnp: PnP ACPI: disabled
+[    0.313947] NET: Registered PF_INET protocol family
+[    0.314840] IP idents hash table entries: 32768 (order: 6, 262144 bytes, linear)
+[    0.323418] tcp_listen_portaddr_hash hash table entries: 1024 (order: 2, 16384 bytes, linear)
+[    0.324547] Table-perturb hash table entries: 65536 (order: 6, 262144 bytes, linear)
+[    0.325427] TCP established hash table entries: 16384 (order: 5, 131072 bytes, linear)
+[    0.326697] TCP bind hash table entries: 16384 (order: 7, 524288 bytes, linear)
+[    0.328398] TCP: Hash tables configured (established 16384 bind 16384)
+[    0.330243] MPTCP token hash table entries: 2048 (order: 4, 49152 bytes, linear)
+[    0.331400] UDP hash table entries: 1024 (order: 4, 65536 bytes, linear)
+[    0.332277] UDP-Lite hash table entries: 1024 (order: 4, 65536 bytes, linear)
+[    0.333844] NET: Registered PF_UNIX/PF_LOCAL protocol family
+[    0.334487] NET: Registered PF_XDP protocol family
+[    0.335009] PCI: CLS 0 bytes, default 64
+[    0.348527] kvm [1]: nv: 568 coarse grained trap handlers
+[    0.350571] kvm [1]: IPA Size Limit: 40 bits
+[    0.355828] kvm [1]: vgic interrupt IRQ9
+[    0.356299] kvm [1]: Hyp nVHE mode initialized successfully
+[    0.361016] Initialise system trusted keyrings
+[    0.361654] Key type blacklist registered
+[    0.362609] workingset: timestamp_bits=46 max_order=19 bucket_order=0
+[    0.382699] squashfs: version 4.0 (2009/01/31) Phillip Lougher
+[    0.390071] fuse: init (API version 7.45)
+[    0.403258] integrity: Platform Keyring initialized
+[    0.404475] cryptd: max_cpu_qlen set to 1000
+[    0.568802] Key type asymmetric registered
+[    0.569243] Asymmetric key parser 'x509' registered
+[    0.570195] Block layer SCSI generic (bsg) driver version 0.4 loaded (major 241)
+[    0.571344] io scheduler mq-deadline registered
+[    0.571824] io scheduler kyber registered
+[    0.572753] io scheduler bfq registered
+[    0.591169] ledtrig-cpu: registered to indicate activity on CPUs
+[    0.616424] dma-pl330 ffd60000.dma-controller: Loaded driver for PL330 DMAC-241330
+[    0.617229] dma-pl330 ffd60000.dma-controller:       DBUFF-128x8bytes Num_Chans-8 Num_Peri-32 Num_Events-16
+[    0.636184] Serial: 8250/16550 driver, 8 ports, IRQ sharing enabled
+[    0.646299] printk: legacy console [ttyS0] disabled
+[    0.647741] ff9f0000.serial: ttyS0 at MMIO 0xff9f0000 (irq = 23, base_baud = 1500000) is a 16550A
+[    0.648917] printk: legacy console [ttyS0] enabled
+[    0.648917] printk: legacy console [ttyS0] enabled
+[    0.649850] printk: legacy bootconsole [uart8250] disabled
+[    0.649850] printk: legacy bootconsole [uart8250] disabled
+[    0.671983] Serial: AMBA driver
+[    0.695513] loop: module loaded
+[    0.697162] zram: Added device: zram0
+[    0.698846] zram: Added device: zram1
+[    0.700439] zram: Added device: zram2
+[    0.715556] tun: Universal TUN/TAP device driver, 1.6
+[    0.718183] thunder_xcv, ver 1.0
+[    0.718679] thunder_bgx, ver 1.0
+[    0.719217] nicpf, ver 1.0
+[    0.724713] VFIO - User Level meta-driver version: 0.3
+[    0.731810] usbcore: registered new interface driver usb-storage
+[    0.732647] usbcore: registered new interface driver usbserial_generic
+[    0.733317] usbserial: USB Serial support registered for generic
+[    0.738255] mousedev: PS/2 mouse device common for all mice
+[    0.741580] i2c_dev: i2c /dev entries driver
+[    0.743548] Driver for 1-wire Dallas network protocol.
+[    0.747840] device-mapper: uevent: version 1.0.3
+[    0.749116] device-mapper: ioctl: 4.50.0-ioctl (2025-04-28) initialised: dm-devel@lists.linux.dev
+[    0.752140] sdhci: Secure Digital Host Controller Interface driver
+[    0.752749] sdhci: Copyright(c) Pierre Ossman
+[    0.753549] Synopsys Designware Multimedia Card Interface Driver
+[    0.755851] sdhci-pltfm: SDHCI platform and OF driver helper
+[    0.759597] No iBFT detected.
+[    0.761962] arm-scmi arm-scmi.0.auto: Using scmi_smc_transport
+[    0.762550] arm-scmi arm-scmi.0.auto: SCMI max-rx-timeout: 30ms / max-msg-size: 104bytes / max-msg: 20
+[    0.763815] scmi_protocol scmi_dev.1: Enabled polling mode TX channel - prot_id:16
+[    0.765102] arm-scmi arm-scmi.0.auto: SCMI Notifications - Core Enabled.
+[    0.765848] arm-scmi arm-scmi.0.auto: SCMI Protocol v2.0 'rockchip:' Firmware version 0x0
+[    0.766782] arm-scmi arm-scmi.0.auto: Enabling SCMI Quirk [quirk_clock_rates_triplet_out_of_spec]
+[    0.769193] SMCCC: SOC_ID: ARCH_SOC_ID not implemented, skipping ....
+[    0.770781] hid: raw HID events driver (C) Jiri Kosina
+[    0.771980] usbcore: registered new interface driver usbhid
+[    0.772529] usbhid: USB HID core driver
+[    0.785290] IPVS: Registered protocols (TCP, UDP, SCTP, AH, ESP)
+[    0.785933] IPVS: Connection hash table configured (size=4096, memory=32Kbytes)
+[    0.787026] IPVS: ipvs loaded.
+[    0.787343] IPVS: [rr] scheduler registered.
+[    0.790317] NET: Registered PF_INET6 protocol family
+[    0.793903] Segment Routing with IPv6
+[    0.794447] In-situ OAM (IOAM) with IPv6
+[    0.795071] NET: Registered PF_PACKET protocol family
+[    0.795659] Bridge firewalling registered
+[    0.796481] Key type dns_resolver registered
+[    0.839490] registered taskstats version 1
+[    0.840467] Loading compiled-in X.509 certificates
+[    0.850001] Loaded X.509 cert 'Build time autogenerated kernel key: 7f571147a01f16ec13445a5e45aff0cacc5e7799'
+[    0.897333] zswap: loaded using pool lz4
+[    0.899067] Key type .fscrypt registered
+[    0.899472] Key type fscrypt-provisioning registered
+[    0.901063] Key type encrypted registered
+[    0.901463] AppArmor: AppArmor sha256 policy hashing enabled
+[    0.953856] gpio gpiochip0: Static allocation of GPIO base is deprecated, use dynamic allocation.
+[    0.955562] rockchip-gpio ff610000.gpio: probed /pinctrl/gpio@ff610000
+[    0.981750] rk_gmac-dwmac ffbd0000.ethernet: IRQ eth_lpi not found
+[    0.982377] rk_gmac-dwmac ffbd0000.ethernet: IRQ sfty not found
+[    0.983383] rk_gmac-dwmac ffbd0000.ethernet: PTP uses main clock
+[    0.984077] rk_gmac-dwmac ffbd0000.ethernet: supply phy not found, using dummy regulator
+[    0.985148] rk_gmac-dwmac ffbd0000.ethernet: clock input or output? (input).
+[    0.985825] rk_gmac-dwmac ffbd0000.ethernet: Can not read property: tx_delay.
+[    0.986493] rk_gmac-dwmac ffbd0000.ethernet: set tx_delay to 0x30
+[    0.987072] rk_gmac-dwmac ffbd0000.ethernet: Can not read property: rx_delay.
+[    0.987739] rk_gmac-dwmac ffbd0000.ethernet: set rx_delay to 0x10
+[    0.988335] rk_gmac-dwmac ffbd0000.ethernet: integrated PHY? (yes).
+[    0.989108] rk_gmac-dwmac ffbd0000.ethernet: clock input from PHY
+[    0.994727] rk_gmac-dwmac ffbd0000.ethernet: init for RMII
+[    1.067886] rk_gmac-dwmac ffbd0000.ethernet: User ID: 0x30, Synopsys ID: 0x51
+[    1.068597] rk_gmac-dwmac ffbd0000.ethernet:         DWMAC4/5
+[    1.069160] rk_gmac-dwmac ffbd0000.ethernet: DMA HW capability register supported
+[    1.069864] rk_gmac-dwmac ffbd0000.ethernet: RX Checksum Offload Engine supported
+[    1.070565] rk_gmac-dwmac ffbd0000.ethernet: TX Checksum insertion supported
+[    1.071224] rk_gmac-dwmac ffbd0000.ethernet: Wake-Up On Lan supported
+[    1.071986] rk_gmac-dwmac ffbd0000.ethernet: TSO supported
+[    1.072512] rk_gmac-dwmac ffbd0000.ethernet: Enable RX Mitigation via HW Watchdog Timer
+[    1.073263] rk_gmac-dwmac ffbd0000.ethernet: Enabled RFS Flow TC (entries=10)
+[    1.073931] rk_gmac-dwmac ffbd0000.ethernet: TSO feature enabled
+[    1.074498] rk_gmac-dwmac ffbd0000.ethernet: SPH feature enabled
+[    1.075066] rk_gmac-dwmac ffbd0000.ethernet: Using 40/40 bits DMA host/device width
+[    1.089604] cpufreq: cpufreq_policy_online: CPU0: Running at unlisted initial frequency: 408000 kHz, changing to: 1200000 kHz
+[    1.092925] gpio gpiochip1: Static allocation of GPIO base is deprecated, use dynamic allocation.
+[    1.094077] rockchip-gpio ffaf0000.gpio: probed /pinctrl/gpio@ffaf0000
+[    1.094975] gpio gpiochip2: Static allocation of GPIO base is deprecated, use dynamic allocation.
+[    1.096073] rockchip-gpio ffb00000.gpio: probed /pinctrl/gpio@ffb00000
+[    1.096967] gpio gpiochip3: Static allocation of GPIO base is deprecated, use dynamic allocation.
+[    1.098075] rockchip-gpio ffb10000.gpio: probed /pinctrl/gpio@ffb10000
+[    1.098989] gpio gpiochip4: Static allocation of GPIO base is deprecated, use dynamic allocation.
+[    1.100104] rockchip-gpio ffb20000.gpio: probed /pinctrl/gpio@ffb20000
+[    1.107826] dwmmc_rockchip ffc30000.mmc: IDMAC supports 32-bit address mode.
+[    1.108447] netconsole: network logging started
+[    1.108490] dwmmc_rockchip ffc30000.mmc: Using internal DMA controller.
+[    1.109412] clk: Not disabling unused clocks
+[    1.109483] dwmmc_rockchip ffc30000.mmc: Version ID is 270a
+[    1.109878] PM: genpd: Not disabling unused power domains
+[    1.109887] ehci-platform ff100000.usb: EHCI Host Controller
+[    1.109909] ehci-platform ff100000.usb: new USB bus registered, assigned bus number 1
+[    1.110020] ehci-platform ff100000.usb: irq 33, io mem 0xff100000
+[    1.110025] ohci-platform ff140000.usb: Generic Platform OHCI controller
+[    1.110040] ohci-platform ff140000.usb: new USB bus registered, assigned bus number 2
+[    1.110137] ohci-platform ff140000.usb: irq 34, io mem 0xff140000
+[    1.110369] dwmmc_rockchip ffc30000.mmc: DW MMC controller at irq 35,32 bit host data width,256 deep fifo
+[    1.115388] dw-apb-uart ff9f0000.serial: forbid DMA for kernel console
+[    1.116056] check access for rdinit=/init failed: -2, ignoring
+[    1.128244] mmc_host mmc1: Bus speed (slot 0) = 400000Hz (slot req 400000Hz, actual 400000HZ div = 0)
+[    1.128757] ehci-platform ff100000.usb: USB 2.0 started, EHCI 1.00
+[    1.129792] usb usb1: New USB device found, idVendor=1d6b, idProduct=0002, bcdDevice= 6.18
+[    1.130525] usb usb1: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+[    1.131163] usb usb1: Product: EHCI Host Controller
+[    1.131595] usb usb1: Manufacturer: Linux 6.18.13-haos ehci_hcd
+[    1.132118] usb usb1: SerialNumber: ff100000.usb
+[    1.132983] hub 1-0:1.0: USB hub found
+[    1.133348] hub 1-0:1.0: 1 port detected
+[    1.135052] mmc0: SDHCI controller on ffbf0000.mmc [ffbf0000.mmc] using ADMA
+[    1.172910] usb usb2: New USB device found, idVendor=1d6b, idProduct=0001, bcdDevice= 6.18
+[    1.173665] usb usb2: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+[    1.174303] usb usb2: Product: Generic Platform OHCI controller
+[    1.174826] usb usb2: Manufacturer: Linux 6.18.13-haos ohci_hcd
+[    1.175350] usb usb2: SerialNumber: ff140000.usb
+[    1.176219] hub 2-0:1.0: USB hub found
+[    1.176604] hub 2-0:1.0: 1 port detected
+[    1.177249] md: Waiting for all devices to be available before autodetect
+[    1.177859] md: If you don't use raid, use raid=noautodetect
+[    1.178359] md: Autodetecting RAID arrays.
+[    1.178723] md: autorun ...
+[    1.179008] md: ... autorun DONE.
+[    1.179372] Waiting for root device PARTUUID=8d3d53e3-6d49-4c38-8349-aff6859e82fd...
+[    1.191587] sdhci-dwcmshc ffbf0000.mmc: Can't reduce the clock below 52MHz in HS200/HS400 mode
+[    1.192378] sdhci-dwcmshc ffbf0000.mmc: Can't reduce the clock below 52MHz in HS200/HS400 mode
+[    1.192558] mmc_host mmc1: Bus speed (slot 0) = 148500000Hz (slot req 150000000Hz, actual 148500000HZ div = 0)
+[    1.193134] sdhci-dwcmshc ffbf0000.mmc: Can't reduce the clock below 52MHz in HS200/HS400 mode
+[    1.195195] mmc0: new HS200 MMC card at address 0001
+[    1.196418] mmcblk0: mmc0:0001 hA8aP> 14.7 GiB
+[    1.200140]  mmcblk0: p1 p2 p3 p4 p5 p6 p7 p8 p9 p10 p11 p12 p13 p14
+[    1.202430] mmcblk0boot0: mmc0:0001 hA8aP> 4.00 MiB
+[    1.204948] mmcblk0boot1: mmc0:0001 hA8aP> 4.00 MiB
+[    1.207280] mmcblk0rpmb: mmc0:0001 hA8aP> 16.0 MiB, chardev (236:0)
+[    1.439881] dwmmc_rockchip ffc30000.mmc: Successfully tuned phase to 300
+[    1.440512] mmc1: new UHS-I speed SDR104 SDXC card at address 0001
+[    1.441946] mmcblk1: mmc1:0001 SD16G 58.2 GiB
+[    1.447200] GPT:Primary header thinks Alt. header is not at the end of the disk.
+[    1.447878] GPT:6291455 != 122138623
+[    1.448199] GPT:Alternate GPT header not at the end of the disk.
+[    1.448762] GPT:6291455 != 122138623
+[    1.449082] GPT: Use GNU Parted to correct GPT errors.
+[    1.449561]  mmcblk1: p1 p2 p3 p4 p5 p6 p7 p8 p9
+[    1.462287] F2FS-fs (mmcblk1p4): Magic Mismatch, valid(0xf2f52010) - read(0xe0f5e1e2)
+[    1.463006] F2FS-fs (mmcblk1p4): Can't find valid F2FS filesystem in 1th superblock
+[    1.464012] F2FS-fs (mmcblk1p4): Magic Mismatch, valid(0xf2f52010) - read(0x5)
+[    1.464652] F2FS-fs (mmcblk1p4): Can't find valid F2FS filesystem in 2th superblock
+[    1.466673] erofs (device mmcblk1p4): mounted with root inode @ nid 37.
+[    1.467336] VFS: Mounted root (erofs filesystem) readonly on device 179:100.
+[    1.468030] devtmpfs: mounted
+[    1.469167] Freeing unused kernel memory: 2432K
+[    1.469728] Run /sbin/init as init process
+[    1.752358] systemd[1]: System time before build time, advancing clock.
+[    1.822959] systemd[1]: Inserted module 'autofs4'
+[    1.950790] systemd[1]: MachineID '' is not valid, ignoring: Invalid argument
+[    1.968863] systemd[1]: systemd 256.17 running in system mode (+PAM +AUDIT -SELINUX +APPARMOR -IMA -SMACK +SECCOMP -GCRYPT -GNUTLS +OPENSSL -ACL +BLKID +CURL -ELFUTILS -FIDO2 -IDN2 -IDN +IPTC +KMOD +LIBCRYPTSETUP +LIBCRYPTSETUP_PLUGINS +LIBFDISK +PCRE2 -PWQUALITY -P11KIT -QRENCODE -TPM2 -BZIP2 -LZ4 -XZ +ZLIB -ZSTD -BPF_FRAMEWORK -XKBCOMMON -UTMP -SYSVINIT -LIBARCHIVE)
+[    1.971749] systemd[1]: Detected architecture arm64.
+[    1.972352] systemd[1]: Kernel command line argument says we are in first boot.
+
+Welcome to Home Assistant OS 17.1!
+
+[    1.993599] systemd[1]: Hostname set to <homeassistant>.
+[    1.994867] systemd[1]: Initializing machine ID from random generator.
+[    2.104385] systemd[1]: Failed to create timezone change event source: No such file or directory
+[    2.600927] systemd[1]: Populated /etc with preset unit settings.
+[    2.850235] systemd[1]: Queued start job for default target Multi-User System.
+[    2.925801] systemd[1]: Created slice Slice /system/ha-cli.
+[  OK  ] Created slice Slice /system/ha-cli.
+[    2.951004] systemd[1]: Created slice Slice /system/modprobe.
+[  OK  ] Created slice Slice /system/modprobe.
+[    2.971194] systemd[1]: Created slice Slice /system/serial-getty.
+[  OK  ] Created slice Slice /system/serial-getty.
+[    2.991037] systemd[1]: Created slice Slice /system/systemd-fsck.
+[  OK  ] Created slice Slice /system/systemd-fsck.
+[    3.011077] systemd[1]: Created slice Slice /system/systemd-growfs.
+[  OK  ] Created slice Slice /system/systemd-growfs.
+[    3.030479] systemd[1]: Created slice User and Session Slice.
+[  OK  ] Created slice User and Session Slice.
+[    3.049189] systemd[1]: Started Dispatch Password Requests to Console Directory Watch.
+[  OK  ] Started Dispatch Password Requests to Console Directory Watch.
+[    3.069163] systemd[1]: Started Forward Password Requests to Wall Directory Watch.
+[  OK  ] Started Forward Password Requests to Wall Directory Watch.
+[    3.089014] systemd[1]: Expecting device /dev/disk/by-label/hassos-boot...
+         Expecting device /dev/disk/by-label/hassos-boot...
+[    3.108898] systemd[1]: Expecting device /dev/disk/by-label/hassos-data...
+         Expecting device /dev/disk/by-label/hassos-data...
+[    3.128882] systemd[1]: Expecting device /dev/disk/by-label/hassos-overlay...
+         Expecting device /dev/disk/by-label/hassos-overlay...
+[    3.148888] systemd[1]: Expecting device /dev/ttyS0...
+         Expecting device /dev/ttyS0...
+[    3.150075] systemd[1]: Expecting device /dev/zram2...
+         Expecting device /dev/zram2...
+[    3.151272] systemd[1]: Reached target Local Encrypted Volumes.
+[  OK  ] Reached target Local Encrypted Volumes.
+[    3.168992] systemd[1]: Reached target HassOS hardware targets.
+[  OK  ] Reached target HassOS hardware targets.
+[    3.188966] systemd[1]: Reached target HassOS zram targets.
+[  OK  ] Reached target HassOS zram targets.
+[    3.208951] systemd[1]: Reached target Local Integrity Protected Volumes.
+[  OK  ] Reached target Local Integrity Protected Volumes.
+[    3.229007] systemd[1]: Reached target NFS client services.
+[  OK  ] Reached target NFS client services.
+[    3.249004] systemd[1]: Reached target Path Units.
+[  OK  ] Reached target Path Units.
+[    3.250315] systemd[1]: Reached target Preparation for Remote File Systems.
+[  OK  ] Reached target Preparation for Remote File Systems.
+[    3.268972] systemd[1]: Reached target Remote Encrypted Volumes.
+[  OK  ] Reached target Remote Encrypted Volumes.
+[    3.288969] systemd[1]: Reached target Remote File Systems.
+[  OK  ] Reached target Remote File Systems.
+[    3.308952] systemd[1]: Reached target Remote Verity Protected Volumes.
+[  OK  ] Reached target Remote Verity Protected Volumes.
+[    3.328994] systemd[1]: Reached target Slice Units.
+[  OK  ] Reached target Slice Units.
+[    3.330400] systemd[1]: Reached target Local Verity Protected Volumes.
+[  OK  ] Reached target Local Verity Protected Volumes.
+[    3.349405] systemd[1]: Listening on D-Bus System Message Bus Socket.
+[  OK  ] Listening on D-Bus System Message Bus Socket.
+[    3.419513] systemd[1]: Listening on RPCbind Server Activation Socket.
+[  OK  ] Listening on RPCbind Server Activation Socket.
+[    3.439017] systemd[1]: Reached target RPC Port Mapper.
+[  OK  ] Reached target RPC Port Mapper.
+[    3.463495] systemd[1]: Listening on Process Core Dump Socket.
+[  OK  ] Listening on Process Core Dump Socket.
+[    3.481983] systemd[1]: Listening on Credential Encryption/Decryption.
+[  OK  ] Listening on Credential Encryption/Decryption.
+[    3.499924] systemd[1]: Listening on Journal Audit Socket.
+[  OK  ] Listening on Journal Audit Socket.
+[    3.519496] systemd[1]: Listening on Journal Socket (/dev/log).
+[  OK  ] Listening on Journal Socket (/dev/log).
+[    3.549462] systemd[1]: Listening on Journal Sockets.
+[  OK  ] Listening on Journal Sockets.
+[    3.551413] systemd[1]: Listening on udev Control Socket.
+[  OK  ] Listening on udev Control Socket.
+[    3.569384] systemd[1]: Listening on udev Kernel Socket.
+[  OK  ] Listening on udev Kernel Socket.
+[    3.604919] systemd[1]: Mounting Huge Pages File System...
+         Mounting Huge Pages File System...
+[    3.610876] systemd[1]: Mounting POSIX Message Queue File System...
+         Mounting POSIX Message Queue File System...
+[    3.618016] systemd[1]: Mounting Kernel Debug File System...
+         Mounting Kernel Debug File System...
+[    3.620102] systemd[1]: Kernel Trace File System was skipped because of an unmet condition check (ConditionPathExists=/sys/kernel/tracing).
+[    3.627382] systemd[1]: Starting D-Bus System Message Bus...
+         Starting D-Bus System Message Bus...
+[    3.684587] systemd[1]: Starting Create List of Static Device Nodes...
+         Starting Create List of Static Device Nodes...
+[    3.698959] systemd[1]: Starting Load Kernel Module configfs...
+         Starting Load Kernel Module configfs...
+[    3.706628] systemd[1]: Starting Load Kernel Module drm...
+         Starting Load Kernel Module drm...
+[    3.713111] systemd[1]: Starting Load Kernel Module efi_pstore...
+         Starting Load Kernel Module efi_pstore...
+[    3.724754] systemd[1]: Starting Load Kernel Module fuse...
+         Starting Load Kernel Module fuse...
+[    3.741206] systemd[1]: Starting Journal Service...
+         Starting Journal Service...
+[    3.769601] systemd[1]: Starting Generate network units from Kernel command line...
+         Starting Generate network units from Kernel command line...
+[    3.805625] systemd[1]: Starting Remount Root and Kernel File Systems...
+         Starting Remount Root and Kernel File Systems...
+[    3.826006] systemd[1]: Starting Load udev Rules from Credentials...
+         Starting Load udev Rules from Credentials...
+[    3.839628] systemd[1]: Starting Coldplug All udev Devices...
+         Starting Coldplug All udev Devices...
+[    3.848056] systemd-journald[128]: Collecting audit messages is enabled.
+[    3.848699] systemd[1]: Starting Disk Manager...
+         Starting Disk Manager...
+[    3.866280] systemd[1]: Starting HassOS ZRAM tmp...
+         Starting HassOS ZRAM tmp...
+[    3.907168] systemd[1]: Starting HassOS ZRAM var...
+         Starting HassOS ZRAM var...
+[    3.927870] systemd[1]: Started D-Bus System Message Bus.
+[  OK  ] Started D-Bus System Message Bus.
+[    3.941635] systemd[1]: Mounted Huge Pages File System.
+[  OK  ] Mounted Huge Pages File System.[    3.942511] audit: type=1130 audit(1750871864.180:2): pid=1 uid=0 auid=4294967295 ses=4294967295 subj=unconfined msg='unit=dbus-broker comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+
+[    3.945558] systemd[1]: Mounted POSIX Message Queue File System.
+[  OK  ] Mounted POSIX Message Queue File System.
+[    3.959798] systemd[1]: Started Journal Service.
+[  OK  ] Started Journal Service.
+[    3.963975] audit: type=1130 audit(1750871864.200:3): pid=1 uid=0 auid=4294967295 ses=4294967295 subj=unconfined msg='unit=systemd-journald comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[  OK  ] Mounted Kernel Debug File System.
+[  OK  ] Finished Create List of Static Device Nodes.
+[    3.989644] audit: type=1130 audit(1750871864.230:4): pid=1 uid=0 auid=4294967295 ses=4294967295 subj=unconfined msg='unit=kmod-static-nodes comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[  OK  ] Finished Load Kernel Module configfs.
+[    3.999685] audit: type=1130 audit(1750871864.240:5): pid=1 uid=0 auid=4294967295 ses=4294967295 subj=unconfined msg='unit=modprobe@configfs comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[    4.001545] audit: type=1131 audit(1750871864.240:6): pid=1 uid=0 auid=4294967295 ses=4294967295 subj=unconfined msg='unit=modprobe@configfs comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[  OK  ] Finished Load Kernel Module drm.
+[    4.004639] audit: type=1130 audit(1750871864.240:7): pid=1 uid=0 auid=4294967295 ses=4294967295 subj=unconfined msg='unit=modprobe@drm comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[    4.008852] audit: type=1131 audit(1750871864.240:8): pid=1 uid=0 auid=4294967295 ses=4294967295 subj=unconfined msg='unit=modprobe@drm comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[    4.008861] zram1: detected capacity change from 0 to 65536
+[  OK  ] Finished Load Kernel Module efi_pstore.
+[    4.014842] zram2: detected capacity change from 0 to 32768
+[    4.018386] audit: type=1130 audit(1750871864.250:9): pid=1 uid=0 auid=4294967295 ses=4294967295 subj=unconfined msg='unit=modprobe@efi_pstore comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[    4.020532] audit: type=1131 audit(1750871864.250:10): pid=1 uid=0 auid=4294967295 ses=4294967295 subj=unconfined msg='unit=modprobe@efi_pstore comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[  OK  ] Finished Load Kernel Module fuse.
+[  OK  ] Finished Generate network units from Kernel command line.
+[  OK  ] Finished Remount Root and Kernel File Systems.
+[  OK  ] Finished Load udev Rules from Credentials.
+[  OK  ] Reached target Preparation for Network.
+         Mounting FUSE Control File System...
+         Mounting Kernel Configuration File System...
+         Starting Create Static Device Nodes in /dev gracefully...
+[  OK  ] Mounted FUSE Control File System.
+[  OK  ] Mounted Kernel Configuration File System.
+[  OK  ] Finished Create Static Device Nodes in /dev gracefully.
+         Starting Create Static Device Nodes in /dev...
+[  OK  ] Finished Create Static Device Nodes in /dev.
+[  OK  ] Reached target Preparation for Local File Systems.
+         Starting Rule-based Manager for Device Events and Files...
+[  OK  ] Finished Coldplug All udev Devices.
+[  OK  ] Started Rule-based Manager for Device Events and Files.
+[  OK  ] Found device /dev/zram2.
+[    4.876269] rk_gmac-dwmac ffbd0000.ethernet end0: renamed from eth0
+[  OK  ] Found device /dev/ttyS0.
+[  OK  ] Found device /dev/disk/by-label/hassos-overlay.
+[  OK  ] Found device /dev/disk/by-label/hassos-boot.
+[  OK  ] Found device /dev/disk/by-label/hassos-data.
+         Starting File System Check on /dev/disk/by-label/hassos-boot...
+         Starting File System Check on /dev/disk/by-label/hassos-data...
+         Starting File System Check on /dev/disk/by-label/hassos-overlay...
+[  OK  ] Finished File System Check on /dev/disk/by-label/hassos-boot.
+[    6.287964] kauditd_printk_skb: 11 callbacks suppressed
+[    6.287984] audit: type=1130 audit(1750871866.520:22): pid=1 uid=0 auid=4294967295 ses=4294967295 subj=unconfined msg='unit=systemd-fsck@dev-disk-by\x2dlabel-hassos\x2dboot comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+         Mounting HassOS boot partition...
+[  OK  ] Finished File System Check on /dev/disk/by-label/hassos-overlay.
+[    6.351177] audit: type=1130 audit(1750871866.590:23): pid=1 uid=0 auid=4294967295 ses=4294967295 subj=unconfined msg='unit=systemd-fsck@dev-disk-by\x2dlabel-hassos\x2doverlay comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[  OK  ] Finished File System Check on /dev/disk/by-label/hassos-data.
+[    6.400198] audit: type=1130 audit(1750871866.640:24): pid=1 uid=0 auid=4294967295 ses=4294967295 subj=unconfined msg='unit=systemd-fsck@dev-disk-by\x2dlabel-hassos\x2ddata comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+         Starting HAOS data disk detach...
+[  OK  ] Mounted HassOS boot partition.
+         Mounting HassOS overlay partition...
+[    6.803291] EXT4-fs (mmcblk1p8): mounted filesystem 3e48554a-7a86-4d19-8519-abea11282601 r/w with ordered data mode. Quota mode: none.
+[    6.816117] lima ff700000.gpu: gp - mali450 version major 0 minor 0
+[  OK  ] Mounted HassOS overlay partition.
+[    6.829260] lima ff700000.gpu: pp0 - mali450 version major 0 minor 0
+[    6.830078] lima ff700000.gpu: pp1 - mali450 version major 0 minor 0
+[    6.830745] lima ff700000.gpu: l2_cache0 8K, 4-way, 64byte cache line, 128bit external bus
+[    6.831503] lima ff700000.gpu: l2_cache1 64K, 4-way, 64byte cache line, 128bit external bus
+[    6.845568] lima ff700000.gpu: bus rate = 297000000
+[    6.846916] lima ff700000.gpu: mod rate = 300000000
+[    6.859489] [drm] Initialized lima 1.1.0 for ff700000.gpu on minor 0
+         Mounting Persistent /etc/default directory...
+         Mounting Dropbear persistent keys...
+         Mounting Kernel persistent modprobe.d...
+         Mounting Kernel persistent modules-load.d...
+         Mounting Kernel persistent sysctl.d...
+         Mounting Udev persistent rules.d...
+         Mounting USB modeswitch persistent directory...
+         Mounting Docker persistent user...
+         Mounting Dropbear persistent user...
+         Starting HassOS data resizing...
+         Starting HassOS overlay setup...
+         Starting Virtual Console Setup...
+[  OK  ] Mounted Persistent /etc/default directory.
+[  OK  ] Mounted Dropbear persistent keys.
+[  OK  ] Mounted Kernel persistent modprobe.d.
+[  OK  ] Mounted Kernel persistent modules-load.d.
+[  OK  ] Mounted Kernel persistent sysctl.d.
+[  OK  ] Mounted Udev persistent rules.d.
+[  OK  ] Mounted USB modeswitch persistent directory.
+[  OK  ] Mounted Docker persistent user.
+[    7.274968] random: udisksd: uninitialized urandom read (16 bytes read)
+[  OK  ] Mounted Dropbear persistent user.
+[  OK  ] Finished HassOS overlay setup.
+[    7.294356] audit: type=1130 audit(1750871867.530:25): pid=1 uid=0 auid=4294967295 ses=4294967295 subj=unconfined msg='unit=hassos-overlay comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[  OK  ] Finished Virtual Console Setup.
+[    7.299178] audit: type=1130 audit(1750871867.540:26): pid=1 uid=0 auid=4294967295 ses=4294967295 subj=unconfined msg='unit=systemd-vconsole-setup comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+         Mounting NetworkManager persistent system connections...
+         Mounting Hostname persistent configuration...
+         Mounting Hosts persistent configuration...
+         Mounting Timesyncd persistent configuration...
+         Starting Retrigger udev rules after user rules mounted...
+         Starting Apply Kernel Variables...
+[  OK  ] Mounted NetworkManager persistent system connections.
+[  OK  ] Mounted Hostname persistent configuration.
+[  OK  ] Mounted Hosts persistent configuration.
+[  OK  ] Mounted Timesyncd persistent configuration.
+[  OK  ] Finished Apply Kernel Variables.
+[  OK  ] Started Disk Manager.
+[  OK  ] Stopped File System Check on /dev/disk/by-label/hassos-data.
+[  OK  ] Finished HassOS ZRAM tmp.
+[  OK  ] Finished HassOS ZRAM var.
+[  OK  ] Finished Retrigger udev rules after user rules mounted.
+[  OK  ] Stopped Virtual Console Setup.
+         Stopping Virtual Console Setup...
+         Starting Virtual Console Setup...
+[  OK  ] Finished HassOS data resizing.
+[  OK  ] Finished Virtual Console Setup.
+[  OK  ] Finished HAOS data disk detach.
+         Mounting HassOS data partition...
+[  OK  ] Mounted HassOS data partition.
+         Starting Grow File System on /mnt/data...
+[  OK  ] Finished Grow File System on /mnt/data.
+         Starting HAOS swap...
+[  OK  ] Finished HAOS swap.
+         Activating swap HAOS swap file...
+[  OK  ] Activated swap HAOS swap file.
+[  OK  ] Reached target Swaps.
+         Mounting Temporary Directory /tmp...
+         Mounting Buildroot /var tmpfs...
+[  OK  ] Mounted Temporary Directory /tmp.
+[  OK  ] Mounted Buildroot /var tmpfs.
+         Mounting NetworkManager persistent data...
+         Mounting Bluetooth persistent state...
+         Mounting Docker persistent data...
+         Mounting Systemd persistent state...
+         Mounting Systemd persistent logging...
+[  OK  ] Mounted NetworkManager persistent data.
+[  OK  ] Mounted Bluetooth persistent state.
+[  OK  ] Mounted Docker persistent data.
+[  OK  ] Mounted Systemd persistent state.
+[  OK  ] Mounted Systemd persistent logging.
+[  OK  ] Reached target HassOS overlay targets.
+[  OK  ] Reached target Local File Systems.
+         Starting Flush Journal to Persistent Storage...
+         Starting Load/Save OS Random Seed...
+[  OK  ] Finished Load/Save OS Random Seed.
+[  OK  ] Reached target First Boot Complete.
+[  OK  ] Finished Flush Journal to Persistent Storage.
+         Starting Create System Files and Directories...
+[  OK  ] Finished Create System Files and Directories.
+         Starting Security Auditing Service...
+         Starting Network Name Resolution...
+[  OK  ] Started Security Auditing Service.
+[  OK  ] Started Network Name Resolution.
+[  OK  ] Reached target Host and Network Name Lookups.
+[  OK  ] Reached target System Initialization.
+[  OK  ] Started Daily Cleanup of Temporary Directories.
+         Starting Docker Socket for the API...
+[  OK  ] Listening on Hostname Service Socket.
+[  OK  ] Listening on Journal Gateway Service Socket.
+         Starting Home Assistant OS Agent...
+[  OK  ] Listening on Docker Socket for the API.
+[  OK  ] Reached target Socket Units.
+[  OK  ] Reached target Basic System.
+         Starting Network Manager...
+         Starting Docker environment and config initialization...
+         Starting Configure multigenerational LRU...
+         Starting HassOS persists data on bootstate...
+         Starting RAUC Update Service...
+         Starting RPC Bind...
+         Starting User Login Management...
+         Starting WPA supplicant...
+[  OK  ] Started RPC Bind.
+[  OK  ] Finished Docker environment and config initialization.
+[  OK  ] Finished Configure multigenerational LRU.
+[  OK  ] Finished HassOS persists data on bootstate.
+[  OK  ] Started Home Assistant OS Agent.
+[  OK  ] Started WPA supplicant.
+[  OK  ] Started RAUC Update Service.
+         Starting Ensure rauc.db contains version information...
+[  OK  ] Started User Login Management.
+         Starting Hostname Service...
+         Stopping RAUC Update Service...
+[  OK  ] Stopped RAUC Update Service.
+         Starting RAUC Update Service...
+[  OK  ] Started RAUC Update Service.
+[  OK  ] Finished Ensure rauc.db contains version information.
+[  OK  ] Started Hostname Service.
+         Starting Network Manager Script Dispatcher Service...
+[  OK  ] Started Network Manager.
+[  OK  ] Reached target Network.
+         Starting Network Manager Wait Online...
+         Starting containerd container runtime...
+         Starting HassOS Configuration Manager...
+         Starting Permit User Sessions...
+[  OK  ] Started Network Manager Script Dispatcher Service.
+[  OK  ] Finished Permit User Sessions.
+[  OK  ] Started containerd container runtime.
+[  OK  ] Finished HassOS Configuration Manager.
+[  OK  ] Finished Network Manager Wait Online.
+[  OK  ] Reached target Network is Online.
+         Starting Notify NFS peers of a restart...
+         Starting Wait Until Kernel Time Synchronized...
+         Starting Network Time Synchronization...
+[  OK  ] Started Notify NFS peers of a restart.
+[  OK  ] Started Network Time Synchronization.
+[  OK  ] Reached target System Time Set.
+[FAILED] Failed to start Wait Until Kernel Time Synchronized.
+See 'systemctl status systemd-time-wait-sync.service' for details.
+[  OK  ] Reached target System Time Synchronized.
+[  OK  ] Started Discard unused filesystem blocks once a week.
+[  OK  ] Reached target Timer Units.
+         Starting HassOS AppArmor...
+[  OK  ] Finished HassOS AppArmor.
+         Starting Docker Application Container Engine...
+[  OK  ] Started Docker Application Container Engine.
+         Starting HassOS supervisor...
+[  OK  ] Started HassOS supervisor.
+[  OK  ] Started Home Assistant CLI.
+[  OK  ] Started Serial Getty on ttyS0.
+[  OK  ] Reached target Login Prompts.
+[  OK  ] Reached target Multi-User System.
+
+Welcome to Home Assistant
+homeassistant login: root
+Welcome to Home Assistant OS.
+
+Use `ha` to access the Home Assistant CLI.
+#
+#
+#
+# ip a
+1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1000
+    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
+    inet 127.0.0.1/8 scope host lo
+       valid_lft forever preferred_lft forever
+    inet6 ::1/128 scope host noprefixroute
+       valid_lft forever preferred_lft forever
+2: end0: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1500 qdisc mq state DOWN group default qlen 1000
+    link/ether fe:d2:bc:8f:76:14 brd ff:ff:ff:ff:ff:ff
+3: docker0: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1500 qdisc noqueue state DOWN group default
+    link/ether fe:87:26:9c:03:6a brd ff:ff:ff:ff:ff:ff
+    inet 172.30.232.1/23 brd 172.30.233.255 scope global docker0
+       valid_lft forever preferred_lft forever
+# docker ps -a
+CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES
+# docker ps -a
+CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES
+# docker ps -a
+CONTAINER ID   IMAGE                                                      COMMAND               CREATED          STATUS          PORTS     NAMES
+556fa006ef79   ghcr.io/home-assistant/aarch64-hassio-observer:2026.02.0   "/usr/bin/observer"   1 second ago     Created                   hassio_observer
+8b645a3eae3b   ghcr.io/home-assistant/aarch64-hassio-dns:2026.02.0        "/init"               2 seconds ago    Created                   hassio_dns
+39bd87776d13   ghcr.io/home-assistant/aarch64-hassio-audio:2026.02.0      "/init"               7 seconds ago    Up 2 seconds              hassio_audio
+f70487ae7174   ghcr.io/home-assistant/aarch64-hassio-cli:2026.02.0        "/init"               17 seconds ago   Up 15 seconds             hassio_cli
+b511fad9e8b0   ghcr.io/home-assistant/aarch64-hassio-supervisor:latest    "/init"               52 seconds ago   Up 25 seconds             hassio_supervisor
+# docker ps -a
+CONTAINER ID   IMAGE                                                       COMMAND               CREATED              STATUS          PORTS     NAMES
+e51c15f29aa2   ghcr.io/home-assistant/aarch64-hassio-dns:2026.02.0         "/init"               8 seconds ago        Up 3 seconds              hassio_dns
+9e8870e2518b   ghcr.io/home-assistant/aarch64-hassio-multicast:2026.02.0   "/init"               13 seconds ago       Up 11 seconds             hassio_multicast
+556fa006ef79   ghcr.io/home-assistant/aarch64-hassio-observer:2026.02.0    "/usr/bin/observer"   16 seconds ago       Created                   hassio_observer
+39bd87776d13   ghcr.io/home-assistant/aarch64-hassio-audio:2026.02.0       "/init"               22 seconds ago       Up 17 seconds             hassio_audio
+f70487ae7174   ghcr.io/home-assistant/aarch64-hassio-cli:2026.02.0         "/init"               32 seconds ago       Up 30 seconds             hassio_cli
+b511fad9e8b0   ghcr.io/home-assistant/aarch64-hassio-supervisor:latest     "/init"               About a minute ago   Up 40 seconds             hassio_supervisor
+# docker ps -a
+CONTAINER ID   IMAGE                                                       COMMAND               CREATED              STATUS          PORTS     NAMES
+e581189f8bef   ghcr.io/home-assistant/aarch64-hassio-dns:2026.02.0         "/init"               5 seconds ago        Up 2 seconds              hassio_dns
+9e8870e2518b   ghcr.io/home-assistant/aarch64-hassio-multicast:2026.02.0   "/init"               28 seconds ago       Up 26 seconds             hassio_multicast
+556fa006ef79   ghcr.io/home-assistant/aarch64-hassio-observer:2026.02.0    "/usr/bin/observer"   31 seconds ago       Created                   hassio_observer
+39bd87776d13   ghcr.io/home-assistant/aarch64-hassio-audio:2026.02.0       "/init"               37 seconds ago       Up 32 seconds             hassio_audio
+f70487ae7174   ghcr.io/home-assistant/aarch64-hassio-cli:2026.02.0         "/init"               47 seconds ago       Up 45 seconds             hassio_cli
+b511fad9e8b0   ghcr.io/home-assistant/aarch64-hassio-supervisor:latest     "/init"               About a minute ago   Up 54 seconds             hassio_supervisor
+# ip a
+1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1000
+    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
+    inet 127.0.0.1/8 scope host lo
+       valid_lft forever preferred_lft forever
+    inet6 ::1/128 scope host noprefixroute
+       valid_lft forever preferred_lft forever
+2: end0: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1500 qdisc mq state DOWN group default qlen 1000
+    link/ether fe:d2:bc:8f:76:14 brd ff:ff:ff:ff:ff:ff
+3: docker0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP group default
+    link/ether fe:87:26:9c:03:6a brd ff:ff:ff:ff:ff:ff
+    inet 172.30.232.1/23 brd 172.30.233.255 scope global docker0
+       valid_lft forever preferred_lft forever
+    inet6 fe80::fc87:26ff:fe9c:36a/64 scope link proto kernel_ll
+       valid_lft forever preferred_lft forever
+4: vethf012134@if2: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue master docker0 state UP group default
+    link/ether c2:ac:30:17:8e:9e brd ff:ff:ff:ff:ff:ff link-netnsid 0
+    inet6 fe80::c0ac:30ff:fe17:8e9e/64 scope link proto kernel_ll
+       valid_lft forever preferred_lft forever
+5: hassio: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP group default
+    link/ether d2:21:d3:a7:79:7c brd ff:ff:ff:ff:ff:ff
+    inet 172.30.32.1/23 brd 172.30.33.255 scope global hassio
+       valid_lft forever preferred_lft forever
+    inet6 fd0c:ac1e:2100::1/48 scope global nodad
+       valid_lft forever preferred_lft forever
+    inet6 fe80::d021:d3ff:fea7:797c/64 scope link proto kernel_ll
+       valid_lft forever preferred_lft forever
+8: vethf136fb1@if4: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue master hassio state UP group default
+    link/ether da:9b:b2:11:d2:f5 brd ff:ff:ff:ff:ff:ff link-netnsid 0
+    inet6 fe80::d89b:b2ff:fe11:d2f5/64 scope link proto kernel_ll
+       valid_lft forever preferred_lft forever
+9: veth27202d2@if2: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue master hassio state UP group default
+    link/ether 12:72:d1:45:e1:29 brd ff:ff:ff:ff:ff:ff link-netnsid 1
+    inet6 fe80::1072:d1ff:fe45:e129/64 scope link proto kernel_ll
+       valid_lft forever preferred_lft forever
+12: veth9dbc5c7@if2: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue master hassio state UP group default
+    link/ether 12:f9:57:db:7e:42 brd ff:ff:ff:ff:ff:ff link-netnsid 3
+    inet6 fe80::10f9:57ff:fedb:7e42/64 scope link proto kernel_ll
+       valid_lft forever preferred_lft forever
+19: veth5d60091@if2: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue master hassio state UP group default
+    link/ether e6:e0:73:89:89:6b brd ff:ff:ff:ff:ff:ff link-netnsid 2
+    inet6 fe80::e4e0:73ff:fe89:896b/64 scope link proto kernel_ll
+       valid_lft forever preferred_lft forever
+# docker ps -a
+CONTAINER ID   IMAGE                                                       COMMAND               CREATED              STATUS              PORTS     NAMES
+e581189f8bef   ghcr.io/home-assistant/aarch64-hassio-dns:2026.02.0         "/init"               10 seconds ago       Up 8 seconds                  hassio_dns
+9e8870e2518b   ghcr.io/home-assistant/aarch64-hassio-multicast:2026.02.0   "/init"               33 seconds ago       Up 32 seconds                 hassio_multicast
+556fa006ef79   ghcr.io/home-assistant/aarch64-hassio-observer:2026.02.0    "/usr/bin/observer"   36 seconds ago       Created                       hassio_observer
+39bd87776d13   ghcr.io/home-assistant/aarch64-hassio-audio:2026.02.0       "/init"               42 seconds ago       Up 37 seconds                 hassio_audio
+f70487ae7174   ghcr.io/home-assistant/aarch64-hassio-cli:2026.02.0         "/init"               52 seconds ago       Up 50 seconds                 hassio_cli
+b511fad9e8b0   ghcr.io/home-assistant/aarch64-hassio-supervisor:latest     "/init"               About a minute ago   Up About a minute             hassio_supervisor
+# journalctl -u hassos-supervisor.service --no-pager
+Jun 25 17:18:44 homeassistant systemd[1]: Starting HassOS supervisor...
+Jun 25 17:18:45 homeassistant docker[745]: Error response from daemon: No such container: hassio_supervisor
+Jun 25 17:18:45 homeassistant systemd[1]: Started HassOS supervisor.
+Jun 25 17:18:45 homeassistant hassos-supervisor[780]: error: no such object: hassio_supervisor
+Jun 25 17:18:45 homeassistant hassos-supervisor[754]: [INFO] Creating a new Supervisor container...
+Jun 25 17:19:12 homeassistant hassos-supervisor[799]: b511fad9e8b00a5be5f1b1150baeb1eb3e4947599027bdce6c4f42649d4931cd
+Jun 25 17:19:12 homeassistant hassos-supervisor[754]: [INFO] Starting the Supervisor...
+Jun 25 17:19:12 homeassistant hassos-supervisor[1131]: hassio_supervisor
+#
+#
+#
+# ip a
+1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1000
+    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
+    inet 127.0.0.1/8 scope host lo
+       valid_lft forever preferred_lft forever
+    inet6 ::1/128 scope host noprefixroute
+       valid_lft forever preferred_lft forever
+2: end0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc mq state UP group default qlen 1000
+    link/ether fe:d2:bc:8f:76:14 brd ff:ff:ff:ff:ff:ff
+    inet 192.168.8.191/24 brd 192.168.8.255 scope global dynamic noprefixroute end0
+       valid_lft 43187sec preferred_lft 43187sec
+    inet6 fe80::3077:5af5:8efb:8c01/64 scope link noprefixroute
+       valid_lft forever preferred_lft forever
+3: docker0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP group default
+    link/ether fe:87:26:9c:03:6a brd ff:ff:ff:ff:ff:ff
+    inet 172.30.232.1/23 brd 172.30.233.255 scope global docker0
+       valid_lft forever preferred_lft forever
+    inet6 fe80::fc87:26ff:fe9c:36a/64 scope link proto kernel_ll
+       valid_lft forever preferred_lft forever
+4: vethf012134@if2: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue master docker0 state UP group default
+    link/ether c2:ac:30:17:8e:9e brd ff:ff:ff:ff:ff:ff link-netnsid 0
+    inet6 fe80::c0ac:30ff:fe17:8e9e/64 scope link proto kernel_ll
+       valid_lft forever preferred_lft forever
+5: hassio: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP group default
+    link/ether d2:21:d3:a7:79:7c brd ff:ff:ff:ff:ff:ff
+    inet 172.30.32.1/23 brd 172.30.33.255 scope global hassio
+       valid_lft forever preferred_lft forever
+    inet6 fd0c:ac1e:2100::1/48 scope global nodad
+       valid_lft forever preferred_lft forever
+    inet6 fe80::d021:d3ff:fea7:797c/64 scope link proto kernel_ll
+       valid_lft forever preferred_lft forever
+8: vethf136fb1@if4: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue master hassio state UP group default
+    link/ether da:9b:b2:11:d2:f5 brd ff:ff:ff:ff:ff:ff link-netnsid 0
+    inet6 fe80::d89b:b2ff:fe11:d2f5/64 scope link proto kernel_ll
+       valid_lft forever preferred_lft forever
+9: veth27202d2@if2: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue master hassio state UP group default
+    link/ether 12:72:d1:45:e1:29 brd ff:ff:ff:ff:ff:ff link-netnsid 1
+    inet6 fe80::1072:d1ff:fe45:e129/64 scope link proto kernel_ll
+       valid_lft forever preferred_lft forever
+12: veth9dbc5c7@if2: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue master hassio state UP group default
+    link/ether 12:f9:57:db:7e:42 brd ff:ff:ff:ff:ff:ff link-netnsid 3
+    inet6 fe80::10f9:57ff:fedb:7e42/64 scope link proto kernel_ll
+       valid_lft forever preferred_lft forever
+# docker ps -a
+CONTAINER ID   IMAGE                                                       COMMAND               CREATED              STATUS              PORTS     NAMES
+739bd9b6a642   ghcr.io/home-assistant/aarch64-hassio-dns:2026.02.0         "/init"               26 seconds ago       Up 11 seconds                 hassio_dns
+9e8870e2518b   ghcr.io/home-assistant/aarch64-hassio-multicast:2026.02.0   "/init"               About a minute ago   Up About a minute             hassio_multicast
+556fa006ef79   ghcr.io/home-assistant/aarch64-hassio-observer:2026.02.0    "/usr/bin/observer"   About a minute ago   Created                       hassio_observer
+39bd87776d13   ghcr.io/home-assistant/aarch64-hassio-audio:2026.02.0       "/init"               About a minute ago   Up About a minute             hassio_audio
+f70487ae7174   ghcr.io/home-assistant/aarch64-hassio-cli:2026.02.0         "/init"               2 minutes ago        Up 2 minutes                  hassio_cli
+b511fad9e8b0   ghcr.io/home-assistant/aarch64-hassio-supervisor:latest     "/init"               2 minutes ago        Up 2 minutes                  hassio_supervisor
+# docker images
+                                                            i Info →   U  In Use
+IMAGE                           ID             DISK USAGE   CONTENT SIZE   EXTRA
+ghcr.io/home-assistant/aarch64-hassio-audio:2026.02.0
+                                4cf5232dbd89        131MB         30.9MB    U
+ghcr.io/home-assistant/aarch64-hassio-cli:2026.02.0
+                                3472c1f5b278       90.6MB         23.5MB    U
+ghcr.io/home-assistant/aarch64-hassio-dns:2026.02.0
+                                9b73c5ea4cd4        111MB         28.8MB
+ghcr.io/home-assistant/aarch64-hassio-multicast:2026.02.0
+                                087c5a12406e         79MB         20.2MB    U
+ghcr.io/home-assistant/aarch64-hassio-observer:2026.02.0
+                                203927502c03       12.8MB         3.63MB    U
+ghcr.io/home-assistant/aarch64-hassio-supervisor:2026.02.3
+                                491197d5a0e2        523MB          131MB    U
+ghcr.io/home-assistant/aarch64-hassio-supervisor:latest
+                                491197d5a0e2        523MB          131MB    U
+ghcr.io/home-assistant/qemuarm-64-homeassistant:2026.2.3
+                                0eee047b7e25        750MB          750MB
+# docker ps -a
+CONTAINER ID   IMAGE                                                       COMMAND               CREATED          STATUS         PORTS     NAMES
+801718df6bde   ghcr.io/home-assistant/aarch64-hassio-dns:2026.02.0         "/init"               18 seconds ago   Up 4 seconds             hassio_dns
+9e8870e2518b   ghcr.io/home-assistant/aarch64-hassio-multicast:2026.02.0   "/init"               2 minutes ago    Up 2 minutes             hassio_multicast
+556fa006ef79   ghcr.io/home-assistant/aarch64-hassio-observer:2026.02.0    "/usr/bin/observer"   2 minutes ago    Created                  hassio_observer
+39bd87776d13   ghcr.io/home-assistant/aarch64-hassio-audio:2026.02.0       "/init"               2 minutes ago    Up 2 minutes             hassio_audio
+f70487ae7174   ghcr.io/home-assistant/aarch64-hassio-cli:2026.02.0         "/init"               2 minutes ago    Up 2 minutes             hassio_cli
+b511fad9e8b0   ghcr.io/home-assistant/aarch64-hassio-supervisor:latest     "/init"               3 minutes ago    Up 2 minutes             hassio_supervisor
+# ip a
+1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1000
+    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
+    inet 127.0.0.1/8 scope host lo
+       valid_lft forever preferred_lft forever
+    inet6 ::1/128 scope host noprefixroute
+       valid_lft forever preferred_lft forever
+2: end0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc mq state UP group default qlen 1000
+    link/ether fe:d2:bc:8f:76:14 brd ff:ff:ff:ff:ff:ff
+    inet 192.168.8.191/24 brd 192.168.8.255 scope global dynamic noprefixroute end0
+       valid_lft 43113sec preferred_lft 43113sec
+    inet6 fe80::3077:5af5:8efb:8c01/64 scope link noprefixroute
+       valid_lft forever preferred_lft forever
+3: docker0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP group default
+    link/ether fe:87:26:9c:03:6a brd ff:ff:ff:ff:ff:ff
+    inet 172.30.232.1/23 brd 172.30.233.255 scope global docker0
+       valid_lft forever preferred_lft forever
+    inet6 fe80::fc87:26ff:fe9c:36a/64 scope link proto kernel_ll
+       valid_lft forever preferred_lft forever
+4: vethf012134@if2: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue master docker0 state UP group default
+    link/ether c2:ac:30:17:8e:9e brd ff:ff:ff:ff:ff:ff link-netnsid 0
+    inet6 fe80::c0ac:30ff:fe17:8e9e/64 scope link proto kernel_ll
+       valid_lft forever preferred_lft forever
+5: hassio: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP group default
+    link/ether d2:21:d3:a7:79:7c brd ff:ff:ff:ff:ff:ff
+    inet 172.30.32.1/23 brd 172.30.33.255 scope global hassio
+       valid_lft forever preferred_lft forever
+    inet6 fd0c:ac1e:2100::1/48 scope global nodad
+       valid_lft forever preferred_lft forever
+    inet6 fe80::d021:d3ff:fea7:797c/64 scope link proto kernel_ll
+       valid_lft forever preferred_lft forever
+8: vethf136fb1@if4: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue master hassio state UP group default
+    link/ether da:9b:b2:11:d2:f5 brd ff:ff:ff:ff:ff:ff link-netnsid 0
+    inet6 fe80::d89b:b2ff:fe11:d2f5/64 scope link proto kernel_ll
+       valid_lft forever preferred_lft forever
+9: veth27202d2@if2: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue master hassio state UP group default
+    link/ether 12:72:d1:45:e1:29 brd ff:ff:ff:ff:ff:ff link-netnsid 1
+    inet6 fe80::1072:d1ff:fe45:e129/64 scope link proto kernel_ll
+       valid_lft forever preferred_lft forever
+12: veth9dbc5c7@if2: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue master hassio state UP group default
+    link/ether 12:f9:57:db:7e:42 brd ff:ff:ff:ff:ff:ff link-netnsid 3
+    inet6 fe80::10f9:57ff:fedb:7e42/64 scope link proto kernel_ll
+       valid_lft forever preferred_lft forever
+# docker ps -a
+CONTAINER ID   IMAGE                                                       COMMAND               CREATED         STATUS         PORTS     NAMES
+71cbdd4d9b13   ghcr.io/home-assistant/aarch64-hassio-dns:2026.02.0         "/init"               6 seconds ago   Up 3 seconds             hassio_dns
+9e8870e2518b   ghcr.io/home-assistant/aarch64-hassio-multicast:2026.02.0   "/init"               2 minutes ago   Up 2 minutes             hassio_multicast
+556fa006ef79   ghcr.io/home-assistant/aarch64-hassio-observer:2026.02.0    "/usr/bin/observer"   2 minutes ago   Created                  hassio_observer
+39bd87776d13   ghcr.io/home-assistant/aarch64-hassio-audio:2026.02.0       "/init"               2 minutes ago   Up 2 minutes             hassio_audio
+f70487ae7174   ghcr.io/home-assistant/aarch64-hassio-cli:2026.02.0         "/init"               3 minutes ago   Up 3 minutes             hassio_cli
+b511fad9e8b0   ghcr.io/home-assistant/aarch64-hassio-supervisor:latest     "/init"               3 minutes ago   Up 3 minutes             hassio_supervisor
+# docker ps -a
+CONTAINER ID   IMAGE                                                       COMMAND               CREATED          STATUS                      PORTS     NAMES
+62ae287054cd   ghcr.io/home-assistant/aarch64-hassio-dns:2026.02.0         "/init"               33 seconds ago   Exited (1) 26 seconds ago             hassio_dns
+9e8870e2518b   ghcr.io/home-assistant/aarch64-hassio-multicast:2026.02.0   "/init"               3 minutes ago    Up 3 minutes                          hassio_multicast
+556fa006ef79   ghcr.io/home-assistant/aarch64-hassio-observer:2026.02.0    "/usr/bin/observer"   3 minutes ago    Created                               hassio_observer
+39bd87776d13   ghcr.io/home-assistant/aarch64-hassio-audio:2026.02.0       "/init"               3 minutes ago    Up 3 minutes                          hassio_audio
+f70487ae7174   ghcr.io/home-assistant/aarch64-hassio-cli:2026.02.0         "/init"               3 minutes ago    Up 3 minutes                          hassio_cli
+b511fad9e8b0   ghcr.io/home-assistant/aarch64-hassio-supervisor:latest     "/init"               4 minutes ago    Up 3 minutes                          hassio_supervisor
+# docker ps -a
+CONTAINER ID   IMAGE                                                       COMMAND               CREATED          STATUS                      PORTS     NAMES
+62ae287054cd   ghcr.io/home-assistant/aarch64-hassio-dns:2026.02.0         "/init"               46 seconds ago   Exited (1) 39 seconds ago             hassio_dns
+50a0ca4ced65   ghcr.io/home-assistant/qemuarm-64-homeassistant:2026.2.3    "/init"               3 minutes ago    Up 5 seconds                          homeassistant
+9e8870e2518b   ghcr.io/home-assistant/aarch64-hassio-multicast:2026.02.0   "/init"               3 minutes ago    Up 3 minutes                          hassio_multicast
+556fa006ef79   ghcr.io/home-assistant/aarch64-hassio-observer:2026.02.0    "/usr/bin/observer"   3 minutes ago    Created                               hassio_observer
+39bd87776d13   ghcr.io/home-assistant/aarch64-hassio-audio:2026.02.0       "/init"               3 minutes ago    Up 3 minutes                          hassio_audio
+f70487ae7174   ghcr.io/home-assistant/aarch64-hassio-cli:2026.02.0         "/init"               3 minutes ago    Up 3 minutes                          hassio_cli
+b511fad9e8b0   ghcr.io/home-assistant/aarch64-hassio-supervisor:latest     "/init"               4 minutes ago    Up 4 minutes                          hassio_supervisor
+# docker ps -a
+CONTAINER ID   IMAGE                                                       COMMAND               CREATED              STATUS                          PORTS     NAMES
+62ae287054cd   ghcr.io/home-assistant/aarch64-hassio-dns:2026.02.0         "/init"               About a minute ago   Exited (1) About a minute ago             hassio_dns
+50a0ca4ced65   ghcr.io/home-assistant/qemuarm-64-homeassistant:2026.2.3    "/init"               3 minutes ago        Up 31 seconds                             homeassistant
+9e8870e2518b   ghcr.io/home-assistant/aarch64-hassio-multicast:2026.02.0   "/init"               4 minutes ago        Up 3 minutes                              hassio_multicast
+556fa006ef79   ghcr.io/home-assistant/aarch64-hassio-observer:2026.02.0    "/usr/bin/observer"   4 minutes ago        Created                                   hassio_observer
+39bd87776d13   ghcr.io/home-assistant/aarch64-hassio-audio:2026.02.0       "/init"               4 minutes ago        Up 4 minutes                              hassio_audio
+f70487ae7174   ghcr.io/home-assistant/aarch64-hassio-cli:2026.02.0         "/init"               4 minutes ago        Up 4 minutes                              hassio_cli
+b511fad9e8b0   ghcr.io/home-assistant/aarch64-hassio-supervisor:latest     "/init"               4 minutes ago        Up 4 minutes                              hassio_supervisor
+# journalctl -u hassos-dns.service --no-pager
+-- No entries --
+# docker ps -a
+CONTAINER ID   IMAGE                                                       COMMAND               CREATED         STATUS                     PORTS     NAMES
+62ae287054cd   ghcr.io/home-assistant/aarch64-hassio-dns:2026.02.0         "/init"               3 minutes ago   Exited (1) 2 minutes ago             hassio_dns
+50a0ca4ced65   ghcr.io/home-assistant/qemuarm-64-homeassistant:2026.2.3    "/init"               5 minutes ago   Up 2 minutes                         homeassistant
+9e8870e2518b   ghcr.io/home-assistant/aarch64-hassio-multicast:2026.02.0   "/init"               5 minutes ago   Up 5 minutes                         hassio_multicast
+556fa006ef79   ghcr.io/home-assistant/aarch64-hassio-observer:2026.02.0    "/usr/bin/observer"   5 minutes ago   Created                              hassio_observer
+39bd87776d13   ghcr.io/home-assistant/aarch64-hassio-audio:2026.02.0       "/init"               6 minutes ago   Up 5 minutes                         hassio_audio
+f70487ae7174   ghcr.io/home-assistant/aarch64-hassio-cli:2026.02.0         "/init"               6 minutes ago   Up 6 minutes                         hassio_cli
+b511fad9e8b0   ghcr.io/home-assistant/aarch64-hassio-supervisor:latest     "/init"               6 minutes ago   Up 6 minutes                         hassio_supervisor
+# journalctl -u homeassistant.service --no-pager
+-- No entries --
+# docker ps -a
+CONTAINER ID   IMAGE                                                       COMMAND               CREATED         STATUS                     PORTS     NAMES
+62ae287054cd   ghcr.io/home-assistant/aarch64-hassio-dns:2026.02.0         "/init"               3 minutes ago   Exited (1) 3 minutes ago             hassio_dns
+50a0ca4ced65   ghcr.io/home-assistant/qemuarm-64-homeassistant:2026.2.3    "/init"               6 minutes ago   Up 2 minutes                         homeassistant
+9e8870e2518b   ghcr.io/home-assistant/aarch64-hassio-multicast:2026.02.0   "/init"               6 minutes ago   Up 6 minutes                         hassio_multicast
+556fa006ef79   ghcr.io/home-assistant/aarch64-hassio-observer:2026.02.0    "/usr/bin/observer"   6 minutes ago   Created                              hassio_observer
+39bd87776d13   ghcr.io/home-assistant/aarch64-hassio-audio:2026.02.0       "/init"               6 minutes ago   Up 6 minutes                         hassio_audio
+f70487ae7174   ghcr.io/home-assistant/aarch64-hassio-cli:2026.02.0         "/init"               6 minutes ago   Up 6 minutes                         hassio_cli
+b511fad9e8b0   ghcr.io/home-assistant/aarch64-hassio-supervisor:latest     "/init"               7 minutes ago   Up 6 minutes                         hassio_supervisor
+# journalctl -u docker.service --no-pager
+Jun 26 01:18:41 homeassistant systemd[1]: Starting Docker Application Container Engine...
+Jun 26 01:18:42 homeassistant dockerd[538]: time="2025-06-25T17:18:42.921074404Z" level=info msg="Starting up"
+Jun 26 01:18:42 homeassistant dockerd[538]: time="2025-06-25T17:18:42.925779862Z" level=info msg="OTEL tracing is not configured, using no-op tracer provider"
+Jun 26 01:18:42 homeassistant dockerd[538]: time="2025-06-25T17:18:42.928275070Z" level=info msg="CDI directory does not exist, skipping: failed to monitor for changes: no such file or directory" dir=/etc/cdi
+Jun 26 01:18:42 homeassistant dockerd[538]: time="2025-06-25T17:18:42.928436362Z" level=info msg="CDI directory does not exist, skipping: failed to monitor for changes: no such file or directory" dir=/var/run/cdi
+Jun 26 01:18:43 homeassistant dockerd[538]: time="2025-06-25T17:18:43.108708529Z" level=warning msg="\"containerd-snapshotter\" is now the default and no longer needed to be set"
+Jun 26 01:18:43 homeassistant dockerd[538]: time="2025-06-25T17:18:43.213780570Z" level=info msg="Creating a containerd client" address=/run/containerd/containerd.sock timeout=1m0s
+Jun 26 01:18:43 homeassistant dockerd[538]: time="2025-06-25T17:18:43.246219737Z" level=info msg="Loading containers: start."
+Jun 26 01:18:43 homeassistant dockerd[538]: time="2025-06-25T17:18:43.247224529Z" level=info msg="Starting daemon with containerd snapshotter integration enabled"
+Jun 26 01:18:43 homeassistant dockerd[538]: time="2025-06-25T17:18:43.257602029Z" level=info msg="Restoring containers: start."
+Jun 26 01:18:43 homeassistant dockerd[538]: time="2025-06-25T17:18:43.377748570Z" level=info msg="Deleting nftables IPv4 rules" error="exit status 1"
+Jun 26 01:18:43 homeassistant dockerd[538]: time="2025-06-25T17:18:43.437605279Z" level=info msg="Deleting nftables IPv6 rules" error="exit status 1"
+Jun 26 01:18:44 homeassistant dockerd[538]: time="2025-06-25T17:18:44.633673404Z" level=info msg="Loading containers: done."
+Jun 26 01:18:44 homeassistant dockerd[538]: time="2025-06-25T17:18:44.667138946Z" level=info msg="Docker daemon" commit=buildroot containerd-snapshotter=true storage-driver=overlayfs version=29.1.3
+Jun 26 01:18:44 homeassistant dockerd[538]: time="2025-06-25T17:18:44.668246113Z" level=info msg="Initializing buildkit"
+Jun 26 01:18:44 homeassistant dockerd[538]: time="2025-06-25T17:18:44.686320404Z" level=warning msg="git source cannot be enabled: failed to find git binary: exec: \"git\": executable file not found in $PATH"
+Jun 26 01:18:44 homeassistant dockerd[538]: time="2025-06-25T17:18:44.691931196Z" level=info msg="Completed buildkit initialization"
+Jun 26 01:18:44 homeassistant dockerd[538]: time="2025-06-25T17:18:44.721183613Z" level=info msg="Daemon has completed initialization"
+Jun 26 01:18:44 homeassistant dockerd[538]: time="2025-06-25T17:18:44.721444071Z" level=info msg="API listen on /run/docker.sock"
+Jun 26 01:18:44 homeassistant systemd[1]: Started Docker Application Container Engine.
+Jun 26 01:19:12 homeassistant dockerd[538]: time="2025-06-25T17:19:12.779261751Z" level=info msg="No non-localhost DNS nameservers are left in resolv.conf. Using default external servers"
+Jun 26 01:19:12 homeassistant dockerd[538]: time="2025-06-25T17:19:12.791053543Z" level=info msg="sbJoin: gwep4 ''->'33c6e2f9f966', gwep6 ''->''" eid=33c6e2f9f966 ep=hassio_supervisor net=bridge nid=8524bd1768fe
+Jun 26 01:19:13 homeassistant hassio_supervisor[538]: s6-rc: info: service s6rc-oneshot-runner: starting
+Jun 26 01:19:13 homeassistant hassio_supervisor[538]: s6-rc: info: service s6rc-oneshot-runner successfully started
+Jun 26 01:19:13 homeassistant hassio_supervisor[538]: s6-rc: info: service fix-attrs: starting
+Jun 26 01:19:13 homeassistant hassio_supervisor[538]: s6-rc: info: service fix-attrs successfully started
+Jun 26 01:19:13 homeassistant hassio_supervisor[538]: s6-rc: info: service legacy-cont-init: starting
+Jun 26 01:19:13 homeassistant hassio_supervisor[538]: cont-init: info: running /etc/cont-init.d/udev.sh
+Jun 26 01:19:13 homeassistant hassio_supervisor[538]: [17:19:13] INFO: Using udev information from host
+Jun 26 01:19:13 homeassistant hassio_supervisor[538]: cont-init: info: /etc/cont-init.d/udev.sh exited 0
+Jun 26 01:19:13 homeassistant hassio_supervisor[538]: s6-rc: info: service legacy-cont-init successfully started
+Jun 26 01:19:13 homeassistant hassio_supervisor[538]: s6-rc: info: service legacy-services: starting
+Jun 26 01:19:13 homeassistant hassio_supervisor[538]: services-up: info: copying legacy longrun supervisor (no readiness notification)
+Jun 26 01:19:13 homeassistant hassio_supervisor[538]: services-up: info: copying legacy longrun watchdog (no readiness notification)
+Jun 26 01:19:13 homeassistant hassio_supervisor[538]: [17:19:13] INFO: Starting local supervisor watchdog...
+Jun 26 01:19:13 homeassistant hassio_supervisor[538]: s6-rc: info: service legacy-services successfully started
+Jun 26 01:19:17 homeassistant hassio_supervisor[538]: 2025-06-25 17:19:17.350 INFO (MainThread) [__main__] Initializing Supervisor setup
+Jun 26 01:19:17 homeassistant dockerd[538]: time="2025-06-25T17:19:17.711090753Z" level=warning msg="DNS resolver has no external nameservers" cid=b511fad9e8b00a5be5f1b1150baeb1eb3e4947599027bdce6c4f42649d4931cd
+Jun 26 01:19:17 homeassistant dockerd[538]: time="2025-06-25T17:19:17.817741295Z" level=error msg="Resolver Start failed for container b511fad9e8b00a5be5f1b1150baeb1eb3e4947599027bdce6c4f42649d4931cd, \"setting up DNAT/SNAT rules failed: set up rule failed, [-t nat -I DOCKER_OUTPUT -d 127.0.0.11 -p udp --dport 53 -j DNAT --to-destination 127.0.0.11:49798]\""
+Jun 26 01:19:17 homeassistant dockerd[538]: time="2025-06-25T17:19:17.827575420Z" level=info msg="Skipping check for route to send NA, EMSGSIZE" eid=3b46ed492d6d ep=hassio_supervisor net=hassio nid=6284b0655d18
+Jun 26 01:19:17 homeassistant dockerd[538]: time="2025-06-25T17:19:17.839230712Z" level=info msg="sbJoin: gwep4 '33c6e2f9f966'->'3b46ed492d6d', gwep6 ''->'3b46ed492d6d'" eid=3b46ed492d6d ep=hassio_supervisor net=hassio nid=6284b0655d18
+Jun 26 01:19:17 homeassistant hassio_supervisor[538]: 2025-06-25 17:19:17.919 ERROR (MainThread) [supervisor.docker.network] Can't find hassio_observer: [404] No such container: hassio_observer
+Jun 26 01:19:17 homeassistant hassio_supervisor[538]: 2025-06-25 17:19:17.923 ERROR (MainThread) [supervisor.docker.network] Can't find hassio_cli: [404] No such container: hassio_cli
+Jun 26 01:19:17 homeassistant hassio_supervisor[538]: 2025-06-25 17:19:17.927 ERROR (MainThread) [supervisor.docker.network] Can't find hassio_dns: [404] No such container: hassio_dns
+Jun 26 01:19:17 homeassistant hassio_supervisor[538]: 2025-06-25 17:19:17.930 ERROR (MainThread) [supervisor.docker.network] Can't find hassio_audio: [404] No such container: hassio_audio
+Jun 26 01:19:18 homeassistant hassio_supervisor[538]: 2025-06-25 17:19:18.066 INFO (MainThread) [supervisor.coresys] Setting up coresys for machine: qemuarm-64
+Jun 26 01:19:18 homeassistant hassio_supervisor[538]: 2025-06-25 17:19:18.088 INFO (MainThread) [supervisor.docker.supervisor] Attaching to Supervisor ghcr.io/home-assistant/aarch64-hassio-supervisor with version 2026.02.3
+Jun 26 01:19:18 homeassistant hassio_supervisor[538]: 2025-06-25 17:19:18.089 INFO (MainThread) [supervisor.docker.supervisor] Connecting Supervisor to hassio-network
+Jun 26 01:19:18 homeassistant dockerd[538]: time="2025-06-25T17:19:18.419643004Z" level=info msg="Skipping check for route to send8]: time="2025-06-25T17:19:22.371937506Z" level=info msg="sbJoin: gwep4 ''->'3de080b32c73', gwep6 ''->'3de080b32c73'" eid=3de080b32c73 ep=hassio_cli net=hassio nid=6284b0655d18
+Jun 26 01:19:22 homeassistant hassio_supervisor[538]: 2025-06-25 17:19:22.448 INFO (MainThread) [supervisor.docker.cli] Starting CLI ghcr.io/home-assistant/aarch64-hassio-cli with version 2026.02.0 - 172.30.32.5
+Jun 26 01:19:22 homeassistant hassio_supervisor[538]: 2025-06-25 17:19:22.598 INFO (MainThread) [supervisor.docker.interface] Found ghcr.io/home-assistant/aarch64-hassio-dns versions: [<AwesomeVersion CalVer '2026.02.0'>]
+Jun 26 01:19:22 homeassistant hassio_cli[538]: s6-rc: info: service s6rc-oneshot-runner: starting
+Jun 26 01:19:22 homeassistant hassio_cli[538]: s6-rc: info: service s6rc-oneshot-runner successfully started
+Jun 26 01:19:22 homeassistant hassio_cli[538]: s6-rc: info: service fix-attrs: starting
+Jun 26 01:19:22 homeassistant hassio_supervisor[538]: 2025-06-25 17:19:22.708 INFO (MainThread) [supervisor.docker.interface] Attaching to ghcr.io/home-assistant/aarch64-hassio-dns with version 2026.02.0
+Jun 26 01:19:22 homeassistant hassio_cli[538]: s6-rc: info: service fix-attrs successfully started
+Jun 26 01:19:22 homeassistant hassio_cli[538]: s6-rc: info: service legacy-cont-init: starting
+Jun 26 01:19:22 homeassistant hassio_cli[538]: s6-rc: info: service legacy-cont-init successfully started
+Jun 26 01:19:22 homeassistant hassio_cli[538]: s6-rc: info: service legacy-services: starting
+Jun 26 01:19:22 homeassistant hassio_supervisor[538]: 2025-06-25 17:19:22.880 INFO (MainThread) [supervisor.plugins.dns] Starting CoreDNS plugin
+Jun 26 01:19:22 homeassistant hassio_cli[538]: s6-rc: info: service legacy-services successfully started
+Jun 26 01:19:28 homeassistant dockerd[538]: time="2025-06-25T17:19:28.524928467Z" level=warning msg="DNS resolver has no external nameservers" cid=47f3a09af1c8c1e4f542d3ad78150117a58e19c3f6dce98cdee9a56db353c81b
+Jun 26 01:19:28 homeassistant dockerd[538]: time="2025-06-25T17:19:28.637629634Z" level=error msg="Resolver Start failed for container 47f3a09af1c8c1e4f542d3ad78150117a58e19c3f6dce98cdee9a56db353c81b, \"setting up DNAT/SNAT rules failed: set up rule failed, [-t nat -I DOCKER_OUTPUT -d 127.0.0.11 -p udp --dport 53 -j DNAT --to-destination 127.0.0.11:59096]\""
+Jun 26 01:19:28 homeassistant dockerd[538]: time="2025-06-25T17:19:28.644313759Z" level=info msg="Skipping check for route to send NA, EMSGSIZE" eid=4d4ebd0f7238 ep=hassio_dns net=hassio nid=6284b0655d18
+Jun 26 01:19:28 homeassistant dockerd[538]: time="2025-06-25T17:19:28.663123634Z" level=info msg="sbJoin: gwep4 ''->'4d4ebd0f7238', gwep6 ''->'4d4ebd0f7238'" eid=4d4ebd0f7238 ep=hassio_dns net=hassio nid=6284b0655d18
+Jun 26 01:19:29 homeassistant hassio_supervisor[538]: 2025-06-25 17:19:29.084 INFO (MainThread) [supervisor.docker.dns] Starting DNS ghcr.io/home-assistant/aarch64-hassio-dns with version 2026.02.0 - 172.30.32.3
+Jun 26 01:19:29 homeassistant hassio_supervisor[538]: 2025-06-25 17:19:29.137 INFO (MainThread) [supervisor.plugins.dns] Updated /etc/resolv.conf
+Jun 26 01:19:29 homeassistant hassio_supervisor[538]: 2025-06-25 17:19:29.278 INFO (MainThread) [supervisor.docker.interface] Found ghcr.io/home-assistant/aarch64-hassio-audio versions: [<AwesomeVersion CalVer '2026.02.0'>]
+Jun 26 01:19:29 homeassistant hassio_supervisor[538]: 2025-06-25 17:19:29.384 INFO (MainThread) [supervisor.docker.interface] 87776d139b7cc41912d50676c4a8d1c020280de93e3f073f099e7a9a475d, \"setting up DNAT/SNAT rules failed: set up rule failed, [-t nat -I DOCKER_OUTPUT -d 127.0.0.11 -p udp --dport 53 -j DNAT --to-destination 127.0.0.11:38240]\""
+Jun 26 01:19:35 homeassistant dockerd[538]: time="2025-06-25T17:19:35.605675804Z" level=info msg="Skipping check for route to send NA, EMSGSIZE" eid=db53ce884deb ep=hassio_audio net=hassio nid=6284b0655d18
+Jun 26 01:19:35 homeassistant dockerd[538]: time="2025-06-25T17:19:35.624769179Z" level=info msg="sbJoin: gwep4 ''->'db53ce884deb', gwep6 ''->'db53ce884deb'" eid=db53ce884deb ep=hassio_audio net=hassio nid=6284b0655d18
+Jun 26 01:19:35 homeassistant hassio_supervisor[538]: 2025-06-25 17:19:35.676 WARNING (MainThread) [supervisor.plugins.dns] Ignoring user DNS settings because of loop
+Jun 26 01:19:35 homeassistant hassio_supervisor[538]: 2025-06-25 17:19:35.696 INFO (MainThread) [supervisor.plugins.dns] Starting CoreDNS plugin
+Jun 26 01:19:35 homeassistant hassio_supervisor[538]: 2025-06-25 17:19:35.724 INFO (MainThread) [supervisor.docker.audio] Starting Audio ghcr.io/home-assistant/aarch64-hassio-audio with version 2026.02.0 - 172.30.32.4
+Jun 26 01:19:35 homeassistant hassio_supervisor[538]: 2025-06-25 17:19:35.848 INFO (MainThread) [supervisor.docker.interface] Found ghcr.io/home-assistant/aarch64-hassio-observer versions: [<AwesomeVersion CalVer '2026.02.0'>]
+Jun 26 01:19:35 homeassistant hassio_supervisor[538]: 2025-06-25 17:19:35.951 INFO (MainThread) [supervisor.docker.interface] Attaching to ghcr.io/home-assistant/aarch64-hassio-observer with version 2026.02.0
+Jun 26 01:19:36 homeassistant hassio_audio[538]: s6-rc: info: service s6rc-oneshot-runner: starting
+Jun 26 01:19:36 homeassistant hassio_audio[538]: s6-rc: info: service s6rc-oneshot-runner successfully started
+Jun 26 01:19:36 homeassistant hassio_audio[538]: s6-rc: info: service fix-attrs: starting
+Jun 26 01:19:36 homeassistant hassio_audio[538]: s6-rc: info: service fix-attrs successfully started
+Jun 26 01:19:36 homeassistant hassio_audio[538]: s6-rc: info: service legacy-cont-init: starting
+Jun 26 01:19:36 homeassistant hassio_audio[538]: cont-init: info: running /etc/cont-init.d/filesystem.sh
+Jun 26 01:19:36 homeassistant hassio_supervisor[538]: 2025-06-25 17:19:36.171 INFO (MainThread) [supervisor.plugins.observer] Starting observer plugin
+Jun 26 01:19:36 homeassistant hassio_audio[538]: cont-init: info: /etc/cont-init.d/filesystem.sh exited 0
+Jun 26 01:19:36 homeassistant hassio_audio[538]: s6-rc: info: service legacy-cont-init successfully started
+Jun 26 01:19:36 homeassistant hassio_audio[538]: s6-rc: info: service alsa: starting
+Jun 26 01:19:36 homeassistant hassio_audio[538]: s6-rc: info: service alsa successfully started
+Jun 26 01:19:36 homeassistant hassio_audio[538]: s6-rc: info: service alsa-init: starting
+Jun 26 01:19:36 homeassistant hassio_audio[538]: [17:19:36] INFO: Adjust ALSA mixer settings for /dev/snd/control*
+Jun 26 01:19:36 homeassistant hassio_audio[538]: cat: can't open '/sys/class/sound/control*/device/id': No such file or directory
+Jun 26 01:19:37 homeassistant hassio_audio[538]: s6-rc: info: service alsa-init successfully started
+Jun 26 01:19:37 homeassistant hassio_audio[538]: s6-rc: info: service pulseaudio: starting
+Jun 26 01:19:37 homeassistant hassles v1.8.11 (nf_tables):  RULE_APPEND failed (No such file or directory): rule in chain DOCKER\n (exit status 4))"
+Jun 26 01:19:39 homeassistant hassio_supervisor[538]: 2025-06-25 17:19:39.143 ERROR (MainThread) [supervisor.docker.manager] Can't start hassio_observer: [500] failed to set up container networking: driver failed programming external connectivity on endpoint hassio_observer (d7bacaa5bc6f2d736fec4ab83a67d9bfd60c5af381e372d16d353293fb448150): Unable to enable DNAT rule:  (iptables failed: iptables --wait -t nat -A DOCKER -p tcp -d 0/0 --dport 4357 -j DNAT --to-destination 172.30.32.6:80 ! -i hassio: Warning: Extension DNAT revision 0 not supported, missing kernel module?
+Jun 26 01:19:39 homeassistant hassio_supervisor[538]: iptables v1.8.11 (nf_tables):  RULE_APPEND failed (No such file or directory): rule in chain DOCKER
+Jun 26 01:19:39 homeassistant hassio_supervisor[538]:  (exit status 4))
+Jun 26 01:19:39 homeassistant hassio_supervisor[538]: 2025-06-25 17:19:39.144 ERROR (MainThread) [supervisor.plugins.observer] Can't start observer plugin
+Jun 26 01:19:39 homeassistant hassio_supervisor[538]: 2025-06-25 17:19:39.237 INFO (MainThread) [supervisor.docker.interface] Found ghcr.io/home-assistant/aarch64-hassio-multicast versions: [<AwesomeVersion CalVer '2026.02.0'>]
+Jun 26 01:19:39 homeassistant hassio_supervisor[538]: 2025-06-25 17:19:39.320 INFO (MainThread) [supervisor.docker.interface] Attaching to ghcr.io/home-assistant/aarch64-hassio-multicast with version 2026.02.0
+Jun 26 01:19:39 homeassistant hassio_supervisor[538]: 2025-06-25 17:19:39.414 INFO (MainThread) [supervisor.plugins.multicast] Starting Multicast plugin
+Jun 26 01:19:39 homeassistant hassio_dns[538]: [FATAL] plugin/loop: Loop (127.0.0.1:46955 -> :53) detected for zone ".", see https://coredns.io/plugins/loop#troubleshooting. Query: "HINFO 5180697868003638199.7025130076765904143."
+Jun 26 01:19:39 homeassistant hassio_dns[538]: [17:19:39] WARNING: Halt DNS plug-in with exit code 1
+Jun 26 01:19:39 homeassistant hassio_dns[538]: s6-rc: info: service legacy-services: stopping
+Jun 26 01:19:39 homeassistant hassio_dns[538]: s6-rc: info: service legacy-services successfully stopped
+Jun 26 01:19:39 homeassistant hassio_dns[538]: s6-rc: info: service legacy-cont-init: stopping
+Jun 26 01:19:39 homeassistant hassio_dns[538]: s6-rc: info: service legacy-cont-init successfully stopped
+Jun 26 01:19:39 homeassistant hassio_dns[538]: s6-rc: info: service fix-attrs: stopping
+Jun 26 01:19:39 homeassistant hassio_dns[538]: s6-rc: info: service fix-attrs successfully stopped
+Jun 26 01:19:39 homeassistant hassio_dns[538]: s6-rc: info: service s6rc-oneshot-runner: stopping
+Jun 26 01:19:39 homeassistant hassio_dns[538]: s6-rc: info: service s6rc-oneshot-runner successfully stopped
+Jun 26 01:19:40 homeassistant dockerd[538]: time="2025-06-25T17:19:40.505282056Z" level=info msg="sbJoin: gwep4 ''->'', gwep6 ''->''" eid=0247892daedf ep=hassio_multicast net=host nid=d3d097469c08
+Jun 26 01:19:40 homeassistant hassio_supervisor[538]: 2025-06-25 17:19:40.569 INFO (MainThread) [supervisor.docker.multicast] Starting Multicast ghcr.io/home-assistant/aarch64-hassio-multicast with version 2026.02.0 - Host
+Jun 26 01:19:40 homeassistant hassio_supervisor[538]: 2025-06-25 17:19:40.580 INFO (MainThread) [supervisor.homeassistant.secrets] Loaded 0 Home Assistant secrets
+Jun 26 01:19:40 homeassistant hassio_multicast[53ssue fatal_error - store / d5369777
+Jun 26 01:19:41 homeassistant hassio_supervisor[538]: 2025-06-25 17:19:41.299 INFO (MainThread) [supervisor.store] Loading add-ons from store: 0 all - 0 new - 0 remove
+Jun 26 01:19:41 homeassistant hassio_supervisor[538]: 2025-06-25 17:19:41.300 INFO (MainThread) [supervisor.addons.manager] Found 0 installed add-ons
+Jun 26 01:19:41 homeassistant hassio_supervisor[538]: 2025-06-25 17:19:41.309 INFO (MainThread) [supervisor.backups.manager] Found 0 backup files
+Jun 26 01:19:41 homeassistant hassio_supervisor[538]: 2025-06-25 17:19:41.309 INFO (MainThread) [supervisor.discovery] Loaded 0 messages
+Jun 26 01:19:41 homeassistant hassio_supervisor[538]: 2025-06-25 17:19:41.309 INFO (MainThread) [supervisor.ingress] Loaded 0 ingress sessions
+Jun 26 01:19:41 homeassistant hassio_supervisor[538]: 2025-06-25 17:19:41.310 INFO (MainThread) [supervisor.resolution.check] Starting system checks with state setup
+Jun 26 01:19:41 homeassistant hassio_supervisor[538]: 2025-06-25 17:19:41.310 INFO (MainThread) [supervisor.resolution.checks.base] Run check for multiple_data_disks/system
+Jun 26 01:19:41 homeassistant hassio_supervisor[538]: 2025-06-25 17:19:41.311 INFO (MainThread) [supervisor.resolution.checks.base] Run check for detached_addon_missing/addon
+Jun 26 01:19:41 homeassistant hassio_supervisor[538]: 2025-06-25 17:19:41.311 INFO (MainThread) [supervisor.resolution.checks.base] Run check for disabled_data_disk/system
+Jun 26 01:19:41 homeassistant hassio_supervisor[538]: 2025-06-25 17:19:41.311 INFO (MainThread) [supervisor.resolution.checks.base] Run check for deprecated_addon/addon
+Jun 26 01:19:41 homeassistant hassio_supervisor[538]: 2025-06-25 17:19:41.312 INFO (MainThread) [supervisor.resolution.checks.base] Run check for duplicate_os_installation/system
+Jun 26 01:19:41 homeassistant hassio_supervisor[538]: 2025-06-25 17:19:41.414 INFO (MainThread) [supervisor.resolution.checks.base] Run check for detached_addon_removed/addon
+Jun 26 01:19:41 homeassistant hassio_supervisor[538]: 2025-06-25 17:19:41.414 INFO (MainThread) [supervisor.resolution.check] System checks complete
+Jun 26 01:19:41 homeassistant hassio_supervisor[538]: 2025-06-25 17:19:41.415 INFO (MainThread) [supervisor.resolution.evaluate] Starting system evaluation with state setup
+Jun 26 01:19:41 homeassistant hassio_supervisor[538]: 2025-06-25 17:19:41.415 INFO (MainThread) [supervisor.resolution.evaluate] System evaluation complete
+Jun 26 01:19:41 homeassistant hassio_supervisor[538]: 2025-06-25 17:19:41.416 INFO (MainThread) [supervisor.jobs] 'ResolutionFixup.run_autofix' blocked from execution, system is not running - setup
+Jun 26 01:19:41 homeassistant hassio_supervisor[538]: 2025-06-25 17:19:41.504 INFO (MainThread) [supervisor.os.manager] Rauc: slot A - activated slot kernel.0, marked slot kernel.0 as good
+Jun 26 01:19:41 homeassistant hassio_supervisor[538]: 2025-06-25 17:19:41.545 INFO (MainThread) [supervisor.updater] No Supervisor connectivity, delaying version fetch
+Jun 26 01:19:41 homeassistant hassio_supervisor[538]: 2025-06-25 17:19:41.546 INFO (MainThread) [supervisor.addons.manager] Phase 'initialize' starting 0 add-ons
+Jun 26 01:19:41 homeassistant hassio_supervisor[538]: 2025-06-25 17:19:41.561 INFO (MainThread) [supervisor.addons.manager] Phase 'system' start1:51275 -> :53) detected for zone ".", see https://coredns.io/plugins/loop#troubleshooting. Query: "HINFO 4759458102707902232.5689717055303743244."
+Jun 26 01:19:50 homeassistant hassio_dns[538]: [17:19:50] WARNING: Halt DNS plug-in with exit code 1
+Jun 26 01:19:50 homeassistant hassio_dns[538]: s6-rc: info: service legacy-services: stopping
+Jun 26 01:19:50 homeassistant hassio_dns[538]: s6-rc: info: service legacy-services successfully stopped
+Jun 26 01:19:50 homeassistant hassio_dns[538]: s6-rc: info: service legacy-cont-init: stopping
+Jun 26 01:19:50 homeassistant hassio_dns[538]: s6-rc: info: service legacy-cont-init successfully stopped
+Jun 26 01:19:50 homeassistant hassio_dns[538]: s6-rc: info: service fix-attrs: stopping
+Jun 26 01:19:50 homeassistant hassio_dns[538]: s6-rc: info: service fix-attrs successfully stopped
+Jun 26 01:19:50 homeassistant hassio_dns[538]: s6-rc: info: service s6rc-oneshot-runner: stopping
+Jun 26 01:19:50 homeassistant hassio_dns[538]: s6-rc: info: service s6rc-oneshot-runner successfully stopped
+Jun 26 01:19:53 homeassistant dockerd[538]: time="2025-06-25T17:19:53.598393562Z" level=info msg="ignoring event" container=e51c15f29aa27d60bd737b4b98dfb9f2f9016fc9d4e4ebb27e2b5b2f821971e4 module=libcontainerd namespace=moby topic=/tasks/delete type="*events.TaskDelete"
+Jun 26 01:20:02 homeassistant hassio_supervisor[538]: 2025-06-25 17:20:02.077 ERROR (MainThread) [supervisor.plugins.dns] Detected a DNS loop in local Network!
+Jun 26 01:20:02 homeassistant hassio_supervisor[538]: 2025-06-25 17:20:02.090 WARNING (MainThread) [supervisor.plugins.base] Watchdog found dns plugin failed, restarting...
+Jun 26 01:20:02 homeassistant hassio_supervisor[538]: 2025-06-25 17:20:02.102 INFO (MainThread) [supervisor.docker.manager] Cleaning hassio_dns application
+Jun 26 01:20:02 homeassistant hassio_supervisor[538]: 2025-06-25 17:20:02.240 WARNING (MainThread) [supervisor.plugins.dns] Ignoring user DNS settings because of loop
+Jun 26 01:20:02 homeassistant hassio_supervisor[538]: 2025-06-25 17:20:02.269 INFO (MainThread) [supervisor.plugins.dns] Starting CoreDNS plugin
+Jun 26 01:20:04 homeassistant dockerd[538]: time="2025-06-25T17:20:04.543678151Z" level=warning msg="DNS resolver has no external nameservers" cid=e581189f8befde8c8beedc671640bd58d93b6af283e5786abc23f2efea1aba37
+Jun 26 01:20:04 homeassistant dockerd[538]: time="2025-06-25T17:20:04.657789234Z" level=error msg="Resolver Start failed for container e581189f8befde8c8beedc671640bd58d93b6af283e5786abc23f2efea1aba37, \"setting up DNAT/SNAT rules failed: set up rule failed, [-t nat -I DOCKER_OUTPUT -d 127.0.0.11 -p udp --dport 53 -j DNAT --to-destination 127.0.0.11:56265]\""
+Jun 26 01:20:04 homeassistant dockerd[538]: time="2025-06-25T17:20:04.679663359Z" level=info msg="Skipping check for route to send NA, EMSGSIZE" eid=c313d2aa1ab6 ep=hassio_dns net=hassio nid=6284b0655d18
+Jun 26 01:20:04 homeassistant dockerd[538]: time="2025-06-25T17:20:04.728805693Z" level=info msg="sbJoin: gwep4 ''->'c313d2aa1ab6', gwep6 ''->'c313d2aa1ab6'" eid=c313d2aa1ab6 ep=hassio_dns net=hassio nid=6284b0655d18
+Jun 26 01:20:05 homeassistant hassio_supervisor[538]: 2025-06-25 17:20:05.291 INFO (MainThread) [supervisor.docker.dns] Starting DNS ghcr.io/home-assistant/aarch64-hassio-dns with version 2026.02.0 - 172.30.32.3
+Jun 26 01:20:05 homeassistant hassio_dns[538]: s6-rc: info: service s6rc-oneshot-runner: starting
+Jun 26 01:20:05 homeassistant hassio_dns[538]: /aarch64-hassio-dns with version 2026.02.0 - 172.30.32.3
+Jun 26 01:20:25 homeassistant hassio_dns[538]: s6-rc: info: service s6rc-oneshot-runner: starting
+Jun 26 01:20:25 homeassistant hassio_dns[538]: s6-rc: info: service s6rc-oneshot-runner successfully started
+Jun 26 01:20:25 homeassistant hassio_dns[538]: s6-rc: info: service fix-attrs: starting
+Jun 26 01:20:25 homeassistant hassio_dns[538]: s6-rc: info: service fix-attrs successfully started
+Jun 26 01:20:25 homeassistant hassio_dns[538]: s6-rc: info: service legacy-cont-init: starting
+Jun 26 01:20:25 homeassistant hassio_dns[538]: cont-init: info: running /etc/cont-init.d/corefile.sh
+Jun 26 01:20:25 homeassistant hassio_dns[538]: cont-init: info: /etc/cont-init.d/corefile.sh exited 0
+Jun 26 01:20:25 homeassistant hassio_dns[538]: s6-rc: info: service legacy-cont-init successfully started
+Jun 26 01:20:25 homeassistant hassio_dns[538]: s6-rc: info: service legacy-services: starting
+Jun 26 01:20:25 homeassistant hassio_dns[538]: services-up: info: copying legacy longrun coredns (no readiness notification)
+Jun 26 01:20:25 homeassistant hassio_dns[538]: s6-rc: info: service legacy-services successfully started
+Jun 26 01:20:25 homeassistant hassio_dns[538]: [ERROR] plugin/mdns: could not locate primary interface due to: All attempts to contact name servers or networks failed
+Jun 26 01:20:25 homeassistant hassio_dns[538]: .:53
+Jun 26 01:20:25 homeassistant hassio_dns[538]: .:5553
+Jun 26 01:20:25 homeassistant hassio_dns[538]: CoreDNS-1.11.4
+Jun 26 01:20:25 homeassistant hassio_dns[538]: linux/arm64, go1.25.7, 6e11ebd-dirty
+Jun 26 01:20:26 homeassistant hassio_dns[538]: [FATAL] plugin/loop: Loop (127.0.0.1:47179 -> :53) detected for zone ".", see https://coredns.io/plugins/loop#troubleshooting. Query: "HINFO 5618972914618109319.2819589266936644348."
+Jun 26 01:20:26 homeassistant hassio_dns[538]: [17:20:26] WARNING: Halt DNS plug-in with exit code 1
+Jun 26 01:20:26 homeassistant hassio_dns[538]: s6-rc: info: service legacy-services: stopping
+Jun 26 01:20:26 homeassistant hassio_dns[538]: s6-rc: info: service legacy-services successfully stopped
+Jun 26 01:20:26 homeassistant hassio_dns[538]: s6-rc: info: service legacy-cont-init: stopping
+Jun 26 01:20:26 homeassistant hassio_dns[538]: s6-rc: info: service legacy-cont-init successfully stopped
+Jun 26 01:20:26 homeassistant hassio_dns[538]: s6-rc: info: service fix-attrs: stopping
+Jun 26 01:20:26 homeassistant hassio_dns[538]: s6-rc: info: service fix-attrs successfully stopped
+Jun 26 01:20:26 homeassistant hassio_dns[538]: s6-rc: info: service s6rc-oneshot-runner: stopping
+Jun 26 01:20:26 homeassistant hassio_dns[538]: s6-rc: info: service s6rc-oneshot-runner successfully stopped
+Jun 26 01:20:29 homeassistant dockerd[538]: time="2025-06-25T17:20:29.754702288Z" level=info msg="ignoring event" container=a15817b71743fb013960af1be3808e3a0bd2eac1b49d06f4ac1af66095ae7d91 module=libcontainerd namespace=moby topic=/tasks/delete type="*events.TaskDelete"
+Jun 26 01:20:35 homeassistant hassio_supervisor[538]: 2025-06-25 17:20:35.633 ERROR (MainThread) [supervisor.plugins.dns] Detected a DNS loop in local Network!
+Jun 26 01:20:35 homeassistant hassio_supervisor[538]: 2025-06-25 17:20:35.644 WARNING (MainThread) [supervisor.plugins.base] Watchdogtasks/delete type="*events.TaskDelete"
+Jun 26 01:21:00 homeassistant hassio_supervisor[538]: 2025-06-25 17:21:00.857 ERROR (MainThread) [supervisor.plugins.dns] Detected a DNS loop in local Network!
+Jun 26 01:21:00 homeassistant hassio_supervisor[538]: 2025-06-25 17:21:00.871 WARNING (MainThread) [supervisor.plugins.base] Watchdog found dns plugin failed, restarting...
+Jun 26 01:21:00 homeassistant hassio_supervisor[538]: 2025-06-25 17:21:00.883 INFO (MainThread) [supervisor.docker.manager] Cleaning hassio_dns application
+Jun 26 01:21:01 homeassistant hassio_supervisor[538]: 2025-06-25 17:21:01.041 WARNING (MainThread) [supervisor.plugins.dns] Ignoring user DNS settings because of loop
+Jun 26 01:21:01 homeassistant hassio_supervisor[538]: 2025-06-25 17:21:01.067 INFO (MainThread) [supervisor.plugins.dns] Starting CoreDNS plugin
+Jun 26 01:21:16 homeassistant dockerd[538]: time="2025-06-25T17:21:16.208046310Z" level=error msg="Resolver Start failed for container 739bd9b6a64263e867885f542b61959adf93681eda4eaf570f414103f44cba5f, \"setting up DNAT/SNAT rules failed: set up rule failed, [-t nat -I DOCKER_OUTPUT -d 127.0.0.11 -p udp --dport 53 -j DNAT --to-destination 127.0.0.11:36303]\""
+Jun 26 01:21:16 homeassistant dockerd[538]: time="2025-06-25T17:21:16.219730477Z" level=info msg="Skipping check for route to send NA, EMSGSIZE" eid=5736a3caef74 ep=hassio_dns net=hassio nid=6284b0655d18
+Jun 26 01:21:16 homeassistant dockerd[538]: time="2025-06-25T17:21:16.233836935Z" level=info msg="sbJoin: gwep4 ''->'5736a3caef74', gwep6 ''->'5736a3caef74'" eid=5736a3caef74 ep=hassio_dns net=hassio nid=6284b0655d18
+Jun 26 01:21:16 homeassistant hassio_supervisor[538]: 2025-06-25 17:21:16.370 INFO (MainThread) [supervisor.docker.dns] Starting DNS ghcr.io/home-assistant/aarch64-hassio-dns with version 2026.02.0 - 172.30.32.3
+Jun 26 01:21:16 homeassistant hassio_dns[538]: s6-rc: info: service s6rc-oneshot-runner: starting
+Jun 26 01:21:16 homeassistant hassio_dns[538]: s6-rc: info: service s6rc-oneshot-runner successfully started
+Jun 26 01:21:16 homeassistant hassio_dns[538]: s6-rc: info: service fix-attrs: starting
+Jun 26 01:21:16 homeassistant hassio_dns[538]: s6-rc: info: service fix-attrs successfully started
+Jun 26 01:21:16 homeassistant hassio_dns[538]: s6-rc: info: service legacy-cont-init: starting
+Jun 26 01:21:16 homeassistant hassio_dns[538]: cont-init: info: running /etc/cont-init.d/corefile.sh
+Jun 26 01:21:16 homeassistant hassio_dns[538]: cont-init: info: /etc/cont-init.d/corefile.sh exited 0
+Jun 26 01:21:16 homeassistant hassio_dns[538]: s6-rc: info: service legacy-cont-init successfully started
+Jun 26 01:21:16 homeassistant hassio_dns[538]: s6-rc: info: service legacy-services: starting
+Jun 26 01:21:16 homeassistant hassio_dns[538]: services-up: info: copying legacy longrun coredns (no readiness notification)
+Jun 26 01:21:16 homeassistant hassio_dns[538]: s6-rc: info: service legacy-services successfully started
+Jun 26 01:21:17 homeassistant hassio_dns[538]: [ERROR] plugin/mdns: could not locate primary interface due to: Could not resolve '8.8.8.8.in-addr.arpa', server or network returned error: REFUSED
+Jun 26 01:21:17 homeassistant hassio_dns[538]: .:53
+Jun 26 01:21:17 homeassistant hassio_dns[538]: .:5553
+Jun 26 01:21:17 homeassistant hassio_dns[538]: CoreDNS-1.11.4
+Jun 26 01:21:17 homeassistant hassio_dns[538]: linux/arm64, go1.25.7, 6e11ebd-dirty
+Jun 26 01:21 service fix-attrs: stopping
+Jun 26 01:21:48 homeassistant hassio_dns[538]: s6-rc: info: service fix-attrs successfully stopped
+Jun 26 01:21:48 homeassistant hassio_dns[538]: s6-rc: info: service s6rc-oneshot-runner: stopping
+Jun 26 01:21:48 homeassistant hassio_dns[538]: s6-rc: info: service s6rc-oneshot-runner successfully stopped
+Jun 26 01:21:51 homeassistant dockerd[538]: time="2025-06-25T17:21:51.379705285Z" level=info msg="ignoring event" container=801718df6bde6393ed6735165df2edc4f24d6d138907737e693a7b9c1b134f4b module=libcontainerd namespace=moby topic=/tasks/delete type="*events.TaskDelete"
+Jun 26 01:22:01 homeassistant hassio_supervisor[538]: 2025-06-25 17:22:01.540 ERROR (MainThread) [supervisor.plugins.dns] Detected a DNS loop in local Network!
+Jun 26 01:22:01 homeassistant hassio_supervisor[538]: 2025-06-25 17:22:01.551 WARNING (MainThread) [supervisor.plugins.base] Watchdog found dns plugin failed, restarting...
+Jun 26 01:22:01 homeassistant hassio_supervisor[538]: 2025-06-25 17:22:01.563 INFO (MainThread) [supervisor.docker.manager] Cleaning hassio_dns application
+Jun 26 01:22:01 homeassistant hassio_supervisor[538]: 2025-06-25 17:22:01.675 WARNING (MainThread) [supervisor.plugins.dns] Ignoring user DNS settings because of loop
+Jun 26 01:22:01 homeassistant hassio_supervisor[538]: 2025-06-25 17:22:01.701 INFO (MainThread) [supervisor.plugins.dns] Starting CoreDNS plugin
+Jun 26 01:22:06 homeassistant dockerd[538]: time="2025-06-25T17:22:06.807884667Z" level=error msg="Resolver Start failed for container 7b3038991a2a5709ad80bddcdba0d3c3aca41cb1788ce9f6f22e956f2ef7c526, \"setting up DNAT/SNAT rules failed: set up rule failed, [-t nat -I DOCKER_OUTPUT -d 127.0.0.11 -p udp --dport 53 -j DNAT --to-destination 127.0.0.11:38061]\""
+Jun 26 01:22:06 homeassistant dockerd[538]: time="2025-06-25T17:22:06.817650542Z" level=info msg="Skipping check for route to send NA, EMSGSIZE" eid=8bdf63644f07 ep=hassio_dns net=hassio nid=6284b0655d18
+Jun 26 01:22:06 homeassistant dockerd[538]: time="2025-06-25T17:22:06.828891667Z" level=info msg="sbJoin: gwep4 ''->'8bdf63644f07', gwep6 ''->'8bdf63644f07'" eid=8bdf63644f07 ep=hassio_dns net=hassio nid=6284b0655d18
+Jun 26 01:22:06 homeassistant hassio_supervisor[538]: 2025-06-25 17:22:06.933 INFO (MainThread) [supervisor.docker.dns] Starting DNS ghcr.io/home-assistant/aarch64-hassio-dns with version 2026.02.0 - 172.30.32.3
+Jun 26 01:22:07 homeassistant hassio_dns[538]: s6-rc: info: service s6rc-oneshot-runner: starting
+Jun 26 01:22:07 homeassistant hassio_dns[538]: s6-rc: info: service s6rc-oneshot-runner successfully started
+Jun 26 01:22:07 homeassistant hassio_dns[538]: s6-rc: info: service fix-attrs: starting
+Jun 26 01:22:07 homeassistant hassio_dns[538]: s6-rc: info: service fix-attrs successfully started
+Jun 26 01:22:07 homeassistant hassio_dns[538]: s6-rc: info: service legacy-cont-init: starting
+Jun 26 01:22:07 homeassistant hassio_dns[538]: cont-init: info: running /etc/cont-init.d/corefile.sh
+Jun 26 01:22:07 homeassistant hassio_dns[538]: cont-init: info: /etc/cont-init.d/corefile.sh exited 0
+Jun 26 01:22:07 homeassistant hassio_dns[538]: s6-rc: info: service legacy-cont-init successfully started
+Jun 26 01:22:07 homeassistant hassio_dns[538]: s6-rc: info: service legacy-services: starting
+Jun 26 01:22:07 homeassistant hassio_dns[538]: services-up: inf-cont-init successfully started
+Jun 26 01:22:21 homeassistant hassio_dns[538]: s6-rc: info: service legacy-services: starting
+Jun 26 01:22:21 homeassistant hassio_dns[538]: services-up: info: copying legacy longrun coredns (no readiness notification)
+Jun 26 01:22:21 homeassistant hassio_dns[538]: s6-rc: info: service legacy-services successfully started
+Jun 26 01:22:21 homeassistant hassio_dns[538]: [ERROR] plugin/mdns: could not locate primary interface due to: Could not resolve '8.8.8.8.in-addr.arpa', server or network returned error: REFUSED
+Jun 26 01:22:21 homeassistant hassio_dns[538]: .:53
+Jun 26 01:22:21 homeassistant hassio_dns[538]: .:5553
+Jun 26 01:22:21 homeassistant hassio_dns[538]: CoreDNS-1.11.4
+Jun 26 01:22:21 homeassistant hassio_dns[538]: linux/arm64, go1.25.7, 6e11ebd-dirty
+Jun 26 01:22:21 homeassistant hassio_dns[538]: [FATAL] plugin/loop: Loop (127.0.0.1:52736 -> :53) detected for zone ".", see https://coredns.io/plugins/loop#troubleshooting. Query: "HINFO 4645568806773104513.7113276200755363076."
+Jun 26 01:22:22 homeassistant hassio_dns[538]: [17:22:22] WARNING: Halt DNS plug-in with exit code 1
+Jun 26 01:22:22 homeassistant hassio_dns[538]: s6-rc: info: service legacy-services: stopping
+Jun 26 01:22:22 homeassistant hassio_dns[538]: s6-rc: info: service legacy-services successfully stopped
+Jun 26 01:22:22 homeassistant hassio_dns[538]: s6-rc: info: service legacy-cont-init: stopping
+Jun 26 01:22:22 homeassistant hassio_dns[538]: s6-rc: info: service legacy-cont-init successfully stopped
+Jun 26 01:22:22 homeassistant hassio_dns[538]: s6-rc: info: service fix-attrs: stopping
+Jun 26 01:22:22 homeassistant hassio_dns[538]: s6-rc: info: service fix-attrs successfully stopped
+Jun 26 01:22:22 homeassistant hassio_dns[538]: s6-rc: info: service s6rc-oneshot-runner: stopping
+Jun 26 01:22:22 homeassistant hassio_dns[538]: s6-rc: info: service s6rc-oneshot-runner successfully stopped
+Jun 26 01:22:25 homeassistant dockerd[538]: time="2025-06-25T17:22:25.267785343Z" level=info msg="ignoring event" container=71cbdd4d9b139e82f34f90c9539740b43c3cc653836f93e6493690d30c8b8ff7 module=libcontainerd namespace=moby topic=/tasks/delete type="*events.TaskDelete"
+Jun 26 01:22:27 homeassistant hassio_supervisor[538]: 2025-06-25 17:22:27.529 ERROR (MainThread) [supervisor.plugins.dns] Detected a DNS loop in local Network!
+Jun 26 01:22:27 homeassistant hassio_supervisor[538]: 2025-06-25 17:22:27.540 WARNING (MainThread) [supervisor.plugins.base] Watchdog found dns plugin failed, restarting...
+Jun 26 01:22:27 homeassistant hassio_supervisor[538]: 2025-06-25 17:22:27.551 INFO (MainThread) [supervisor.docker.manager] Cleaning hassio_dns application
+Jun 26 01:22:27 homeassistant hassio_supervisor[538]: 2025-06-25 17:22:27.663 WARNING (MainThread) [supervisor.plugins.dns] Ignoring user DNS settings because of loop
+Jun 26 01:22:27 homeassistant hassio_supervisor[538]: 2025-06-25 17:22:27.683 INFO (MainThread) [supervisor.plugins.dns] Starting CoreDNS plugin
+Jun 26 01:22:29 homeassistant dockerd[538]: time="2025-06-25T17:22:29.288328386Z" level=error msg="Resolver Start failed for container 62ae287054cdd8c671ada5f5b2d2b136b9bc5b1f12dbe1e3065c8bac09cf661c, \"setting up DNAT/SNAT rules failed: set up rule failed, [-t nat -I DOCKER_OUTPUT -d 127.0.0.11 -p udp --dport 53 -j DNAT --to-destination 127.0.0.11:33959]\""
+Jun 26 01:22:29 homeassistant dockerd[538]: time="2025-06-25T17:22:29.296071261Z"sio_supervisor[538]: 2025-06-25 17:23:41.567 INFO (MainThread) [supervisor.host.control] Setting host timezone: UTC
+Jun 26 01:23:42 homeassistant hassio_supervisor[538]: 2025-06-25 17:23:42.115 INFO (MainThread) [supervisor.resolution.evaluate] Starting system evaluation with state startup
+Jun 26 01:23:42 homeassistant hassio_supervisor[538]: 2025-06-25 17:23:42.116 INFO (MainThread) [supervisor.resolution.evaluate] System evaluation complete
+Jun 26 01:23:43 homeassistant hassio_supervisor[538]: 2025-06-25 17:23:43.533 INFO (MainThread) [supervisor.homeassistant.api] Updated Home Assistant API token
+Jun 26 01:23:43 homeassistant hassio_supervisor[538]: 2025-06-25 17:23:43.547 INFO (MainThread) [supervisor.homeassistant.core] Home Assistant Core state changed to APIState(core_state='NOT_RUNNING', offline_db_migration=False)
+Jun 26 01:23:54 homeassistant hassio_supervisor[538]: 2025-06-25 17:23:54.101 INFO (MainThread) [supervisor.homeassistant.core] Home Assistant Core state changed to APIState(core_state='RUNNING', offline_db_migration=False)
+Jun 26 01:23:54 homeassistant hassio_supervisor[538]: 2025-06-25 17:23:54.102 INFO (MainThread) [supervisor.homeassistant.core] Detect a running Home Assistant instance
+Jun 26 01:23:54 homeassistant hassio_supervisor[538]: 2025-06-25 17:23:54.103 INFO (MainThread) [supervisor.addons.manager] Phase 'application' starting 0 add-ons
+Jun 26 01:23:54 homeassistant hassio_supervisor[538]: 2025-06-25 17:23:54.121 INFO (MainThread) [supervisor.misc.tasks] All core tasks are scheduled
+Jun 26 01:23:54 homeassistant hassio_supervisor[538]: 2025-06-25 17:23:54.122 INFO (MainThread) [supervisor.host.info] Updating local host information
+Jun 26 01:23:54 homeassistant hassio_supervisor[538]: 2025-06-25 17:23:54.124 INFO (MainThread) [supervisor.resolution.check] Starting system checks with state running
+Jun 26 01:23:54 homeassistant hassio_supervisor[538]: 2025-06-25 17:23:54.125 INFO (MainThread) [supervisor.resolution.checks.base] Run check for pwned/addon
+Jun 26 01:23:54 homeassistant hassio_supervisor[538]: 2025-06-25 17:23:54.136 INFO (MainThread) [supervisor.core] Supervisor is up and running
+Jun 26 01:23:54 homeassistant hassio_supervisor[538]: 2025-06-25 17:23:54.146 INFO (MainThread) [__main__] Running Supervisor
+Jun 26 01:23:54 homeassistant hassio_supervisor[538]: 2025-06-25 17:23:54.807 INFO (MainThread) [supervisor.host.services] Updating service information
+Jun 26 01:23:54 homeassistant hassio_supervisor[538]: 2025-06-25 17:23:54.838 INFO (MainThread) [supervisor.host.network] Updating local network information
+Jun 26 01:23:55 homeassistant hassio_supervisor[538]: 2025-06-25 17:23:55.370 INFO (MainThread) [supervisor.host.sound] Updating PulseAudio information
+Jun 26 01:23:55 homeassistant hassio_supervisor[538]: 2025-06-25 17:23:55.414 INFO (MainThread) [supervisor.host.manager] Host information reload completed
+Jun 26 01:24:03 homeassistant hassio_supervisor[538]: 2025-06-25 17:24:03.044 INFO (MainThread) [supervisor.jobs] 'CheckAddonPwned.run_check' blocked from execution, no supervisor internet connection
+Jun 26 01:24:03 homeassistant hassio_supervisor[538]: 2025-06-25 17:24:03.044 INFO (MainThread) [supervisor.resolution.checks.base] Run check for ipv4_connection_problem/system
+Jun 26 01:24:03 homeassistant hassio_supervisor[meassistant[538]: 2025-06-25 17:26:05.010 WARNING (MainThread) [homeassistant.helpers.translation] Failed to load integration for translation: Invalid domain mobile_app.notify
+Jun 26 01:26:05 homeassistant homeassistant[538]: 2025-06-25 17:26:05.012 WARNING (MainThread) [homeassistant.helpers.translation] Failed to load integration for translation: Invalid domain energy.sensor
+#
+#
+# systemctl list-units 'hassos-*' --no-pager
+  UNIT                        LOAD   ACTIVE SUB     DESCRIPTION
+  hassos-apparmor.service     loaded active exited  HassOS AppArmor
+  hassos-overlay.service      loaded active exited  HassOS overlay setup
+  hassos-persists.service     loaded active exited  HassOS persists data on boo…
+  hassos-supervisor.service   loaded active running HassOS supervisor
+  hassos-user-rules-udev-tri… loaded active exited  Retrigger udev rules after …
+  hassos-bind.target          loaded active active  HassOS overlay targets
+  hassos-hardware.target      loaded active active  HassOS hardware targets
+  hassos-zram.target          loaded active active  HassOS zram targets
+
+Legend: LOAD   → Reflects whether the unit definition was properly loaded.
+        ACTIVE → The high-level unit activation state, i.e. generalization of SUB.
+        SUB    → The low-level unit activation state, values depend on unit type.
+
+8 loaded units listed. Pass --all to see loaded but inactive units, too.
+To show all installed unit files use 'systemctl list-unit-files'.
+#
+#
+#
+#
+#

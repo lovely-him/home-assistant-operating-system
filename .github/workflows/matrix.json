@@ -60,6 +60,12 @@
     "label": "board/orangepi"
   },
   {
+    "id": "rk3528-tvbox-x88pro13",
+    "defconfig": "rk3528_tvbox_x88pro13",
+    "architecture": "aarch64",
+    "label": "board/rk3528_tvbox_x88pro13"
+  },
+  {
     "id": "rpi3-64",
     "defconfig": "rpi3_64",
     "architecture": "aarch64",

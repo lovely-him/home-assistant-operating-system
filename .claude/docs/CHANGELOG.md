@@ -9,6 +9,27 @@
 
 ---
 
+## 2026-02-28
+
+### 新功能 (Features)
+- feat(rk3528): 添加 X88Pro13 (RK3528) TV Box 完整板级支持
+  - 新增 board/rk3528_tvbox_x88pro13 板级配置 (meta, boot-env, kernel.config, uboot.config 等)
+  - 添加 13 个 Linux 内核补丁 (USB 2.0 PHY, DWC3, power domain)
+  - 新增 rk3528_tvbox_x88pro13_defconfig 构建配置
+  - 加入 CI matrix 构建目标
+
+### 重构 (Refactoring)
+- refactor(hassio): 容器镜像官方化, supervisor 镜像源从 ghcr.io/lovely-him 切换至 ghcr.io/home-assistant
+- refactor(hassio): 版本服务器从 lovely-him.github.io/version 切换至 version.home-assistant.io
+- refactor(hassio): SUPERVISOR_MACHINE 统一使用 qemuarm-64 通用机型
+
+### 其他变更 (Others)
+- chore(docker): 添加 Docker 失败不重启调试配置 (no-reboot.conf)
+- docs: 重组文档目录结构, 按板级分类 (orangepi3b, x88pro13)
+- docs: 新增 X88Pro13 设备树分析/WiFi 驱动分析/容器镜像官方化等文档
+
+---
+
 ## 2026-02-26
 
 ### 新功能 (Features)

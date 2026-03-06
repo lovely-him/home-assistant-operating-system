@@ -1,0 +1,49 @@
+# Serial Terminal 默认配置
+
+# 默认波特率
+default_baudrate: 115200
+
+# 默认超时时间（秒）
+default_timeout: 5.0
+
+# 默认提示符正则表达式
+# 匹配常见的 shell 提示符: #, $, >
+default_prompt: '[#$>]'
+
+# 常用波特率列表（用于故障排查时尝试）
+common_baudrates:
+  - 9600
+  - 19200
+  - 38400
+  - 57600
+  - 115200
+  - 230400
+  - 460800
+  - 921600
+  - 1500000
+
+# 常用串口路径（优先检查这些路径）
+favorite_ports:
+  - /dev/ttyUSB0
+  - /dev/ttyUSB1
+  - /dev/ttyACM0
+  - /dev/ttyACM1
+
+# 提示符模式库（不同设备类型的常见提示符）
+prompt_patterns:
+  linux: '[#$]'                    # Linux shell
+  buildroot: 'buildroot login:|#'  # Buildroot 登录提示或 shell
+  busybox: '/ #'                   # BusyBox shell
+  uboot: '=>'                      # U-Boot bootloader
+  rtos: '>'                        # 通用 RTOS 提示符
+  esp32: 'esp32>'                  # ESP-IDF console
+  custom: '[#$>]'                  # 自定义（通用）
+
+# 日志设置
+log:
+  # 是否保存原始输出
+  save_raw_output: true
+  # 日志文件保留天数（0 表示永久保留）
+  retention_days: 30
+  # 是否记录命令历史
+  save_history: true

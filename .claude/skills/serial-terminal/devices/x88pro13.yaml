@@ -1,0 +1,40 @@
+# X88Pro13 设备配置
+# Rockchip RK3528 TV Box running Home Assistant OS
+
+name: X88Pro13
+description: Rockchip RK3528 TV Box running HAOS (Buildroot-based)
+
+# 串口配置
+port: /dev/ttyUSB0
+baudrate: 1500000  # RK3528 使用 1.5M 波特率
+
+# 超时配置
+timeout: 10.0  # 设备启动可能较慢，使用更长的超时
+
+# 提示符配置
+# 匹配 "buildroot login:" 或 shell 提示符 "#"
+prompt: 'buildroot login:|#'
+
+# 设备信息
+hardware:
+  soc: Rockchip RK3528
+  board: X88Pro13 TV Box
+  ram: 2GB
+  storage: 16GB eMMC
+
+# 常用命令（参考）
+common_commands:
+  - cat /proc/version          # 查看内核版本
+  - cat /proc/cpuinfo          # 查看 CPU 信息
+  - free -h                    # 查看内存使用
+  - df -h                      # 查看磁盘使用
+  - dmesg | tail -n 50         # 查看最近的内核日志
+  - systemctl status           # 查看系统服务状态
+  - ha info                    # Home Assistant 信息
+  - ha os info                 # OS 信息
+
+# 注意事项
+notes: |
+  - 设备使用 1.5M 波特率，不是标准的 115200
+  - 启动时会显示 U-Boot 日志，需要等待进入 Linux
+  - 如果看到 "buildroot login:"，需要先登录（用户名: root，无密码）

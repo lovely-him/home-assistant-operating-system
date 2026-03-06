@@ -3,7 +3,24 @@
     "allow": [
       "Bash(cat *)",
       "Bash(ls *)",
-      "Bash(git *)"
+      "Bash(git status *)",
+      "Bash(git diff *)",
+      "Bash(git log *)",
+      "Bash(git show *)",
+      "Bash(git branch)",
+      "Bash(git branch -l *)",
+      "Bash(git branch --list *)",
+      "Bash(git remote)",
+      "Bash(git remote -v)",
+      "Bash(git ls-files *)",
+      "Bash(git ls-tree *)",
+      "Bash(git rev-parse *)",
+      "Bash(git describe *)",
+      "Bash(git tag)",
+      "Bash(git tag -l *)",
+      "Bash(git tag --list *)",
+      "Bash(git config --get *)",
+      "Bash(git config --list *)"
     ],
     "deny": [
       "Read(.claude/settings.local.json)",

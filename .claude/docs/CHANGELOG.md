@@ -9,6 +9,25 @@
 
 ---
 
+## 2026-03-06
+
+### 新功能 (Features)
+- feat(board): 添加 Loader 和 DDR 相关 bin 文件, rk3528 usb 设备树调整
+  - 新增 Orange Pi 3B loader: rk3566_spl_loader_1056MHz_v1.10.bin
+  - 新增 RK3528 loader: rk3528_spl_loader_786MHz_v1.11.106.bin
+  - 新增 RK3528 DDR bin: rk3528_ddr_786MHz_v1.11_modified.bin
+  - RK3528 设备树启用 USB 2.0 PHY (u2phy_otg) 和 XHCI 主机控制器
+  - RK3528 内核配置启用 USB Gadget 和 Mass Storage 支持
+  - 新增 serial-terminal skill (串口终端工具)
+
+### 文档更新 (Documentation)
+- docs: 新增 HACN 项目文档 (Linux 发行版概念解析, 三大构建仓库对比分析)
+- docs: 新增 X88Pro13 相关文档 (eMMC 启动, USB 功能, HDMI 支持方案等)
+- docs: 新增 Matter 设备配网与控制指南
+- docs: 清理临时日志文件和设备树文件
+
+---
+
 ## 2026-02-28
 
 ### 新功能 (Features)

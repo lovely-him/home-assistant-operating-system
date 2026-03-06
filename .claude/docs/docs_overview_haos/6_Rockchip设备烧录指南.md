@@ -140,6 +140,84 @@ cd output/build/rockchip-blobs-*/
 - `LOADER_OPTION` → FlashData（DDR init）+ FlashBoot（SPL）
 - `OUTPUT` → 生成文件名 `rk3528_spl_loader_v1.11.106.bin`
 
+#### 生成自定义 DDR 频率的 Loader（X88Pro13 专用）
+
+**背景**：X88Pro13 硬件只支持 DDR 786MHz，使用 1056MHz 会导致系统不稳定。需要生成包含 786MHz DDR 初始化程序的 Loader 文件。
+
+**步骤 1**：使用 `ddrbin_tool` 修改 DDR 频率
+
+```bash
+cd output/build/rockchip-blobs-*/tools
+
+# 创建配置文件，将 DDR3 频率设置为 786MHz
+cat > /tmp/ddr_786mhz_config.txt << 'EOF'
+start tag=0x12345678
+ddr3_freq=786
+ddr3_f1_freq_mhz=324
+ddr3_f2_freq_mhz=528
+ddr3_f3_freq_mhz=786
+end
+EOF
+
+# 生成 786MHz DDR 初始化程序
+python3 ddrbin_tool.py rk3528 /tmp/ddr_786mhz_config.txt ../bin/rk35/rk3528_ddr_1056MHz_v1.11.bin
+
+# 备份修改后的文件
+cp ../bin/rk35/rk3528_ddr_1056MHz_v1.11.bin ../bin/rk35/rk3528_ddr_786MHz_v1.11_modified.bin
+```
+
+**步骤 2**：创建自定义 INI 配置
+
+```bash
+cat > RKBOOT/RK3528MINIALL_786MHz.ini << 'EOF'
+[CHIP_NAME]
+NAME=RK3528
+[VERSION]
+MAJOR=1
+MINOR=4
+[CODE471_OPTION]
+NUM=1
+Path1=bin/rk35/rk3528_ddr_786MHz_v1.11_modified.bin
+Sleep=1
+[CODE472_OPTION]
+NUM=1
+Path1=bin/rk35/rk3528_usbplug_v1.04.bin
+[LOADER_OPTION]
+NUM=2
+LOADER1=FlashData
+LOADER2=FlashBoot
+FlashData=bin/rk35/rk3528_ddr_786MHz_v1.11_modified.bin
+FlashBoot=bin/rk35/rk3528_spl_v1.06.bin
+[OUTPUT]
+PATH=rk3528_spl_loader_786MHz_v1.11.106.bin
+[SYSTEM]
+NEWIDB=true
+[FLAG]
+471_RC4_OFF=true
+RC4_OFF=true
+CREATE_IDB=true
+EOF
+```
+
+**步骤 3**：生成 786MHz Loader 文件
+
+```bash
+./tools/boot_merger RKBOOT/RK3528MINIALL_786MHz.ini
+# 输出: rk3528_spl_loader_786MHz_v1.11.106.bin (约 465K)
+```
+
+**验证**：烧录后查看启动日志，应显示：
+```
+DDR 56f70fd2ad huan.he 26/03/02-14:05.45,fwver: v1.11
+...
+change to: 786MHz(final freq)
+```
+
+**注意**：
+- 时间戳应为修改时的时间（如 `26/03/02-14:05.45`），而非原始版本的 `25/02/26-09:55:30`
+- DDR 最终频率应为 `786MHz`，而非 `1056MHz`
+- 此 Loader 文件仅用于 Maskrom 模式下的烧录过程，系统启动时使用的是镜像内嵌的 DDR 初始化程序
+
 ## 3. 烧录操作
 
 ### 3.1 准备工作

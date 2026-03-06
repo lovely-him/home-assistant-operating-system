@@ -1,0 +1,19 @@
+# Log Directory
+
+此目录用于存储串口命令执行日志。
+
+## 说明
+
+- 日志文件格式: `YYYY-MM-DD_HH-MM-SS_<port>.log`
+- 命令历史文件: `history.txt`
+- 此目录不会提交到 git (已在 .gitignore 中配置)
+- 脚本会在首次运行时自动创建此目录
+
+## 日志清理
+
+建议定期清理旧日志：
+
+```bash
+# 删除 30 天前的日志
+find .claude/skills/serial-terminal/log/ -name "*.log" -mtime +30 -delete
+```

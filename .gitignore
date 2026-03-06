@@ -11,3 +11,13 @@ output*/
 # vscode generated files
 .vscode*
 .claude/settings.local.json
+
+# Serial Terminal Skill logs
+.claude/skills/serial-terminal/log/*.log
+.claude/skills/serial-terminal/log/history.txt
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd

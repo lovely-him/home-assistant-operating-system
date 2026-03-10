@@ -1,0 +1,7 @@
+config BR2_PACKAGE_YDER
+	bool "yder"
+	select BR2_PACKAGE_ORCANIA
+	help
+	  Logging library for C applications.
+
+	  https://github.com/babelouest/yder

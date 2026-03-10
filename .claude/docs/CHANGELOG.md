@@ -9,6 +9,23 @@
 
 ---
 
+## 2026-03-10
+
+### 新功能 (Features)
+- feat(orangepi3b): 添加 meshtastic 与 meshtastic-web 软件包, 适配香橙派接口
+  - 新增 meshtastic 软件包 (meshtasticd daemon, systemd service)
+  - 新增 meshtastic-web 前端软件包
+  - 新增依赖库: orcania, ulfius, yder
+  - 添加内核补丁启用 SPI3 和 UART7 接口 (适配 Meshtastic 硬件)
+  - 新增 meshtasticd 配置文件 (config.yaml)
+  - 更新 orangepi3b_defconfig 启用相关软件包
+
+### 文档更新 (Documentation)
+- docs: 新增 meshtastic 相关开发文档 (x86_64 编译实践, buildroot 包开发, 硬件外设匹配, web 客户端扩展等)
+- docs: 新增 HAOS 宿主机 SSH 访问指南及 Core 容器启动失败诊断文档
+
+---
+
 ## 2026-03-06
 
 ### 新功能 (Features)

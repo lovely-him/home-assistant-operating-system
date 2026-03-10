@@ -1,0 +1,9 @@
+config BR2_PACKAGE_ULFIUS
+	bool "ulfius"
+	select BR2_PACKAGE_ORCANIA
+	select BR2_PACKAGE_YDER
+	select BR2_PACKAGE_LIBMICROHTTPD
+	help
+	  HTTP framework for REST applications in C.
+
+	  https://github.com/babelouest/ulfius

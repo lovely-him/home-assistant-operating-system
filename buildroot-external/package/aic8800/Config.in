@@ -1,0 +1,24 @@
+config BR2_PACKAGE_AIC8800
+	bool "aic8800"
+	depends on BR2_LINUX_KERNEL
+	help
+	  AIC8800 WiFi driver for SDIO interface.
+	  Supports AIC8800DC (D40), AIC8800D80, and other variants.
+
+	  https://github.com/radxa-pkg/aic8800
+
+if BR2_PACKAGE_AIC8800
+
+config BR2_PACKAGE_AIC8800_SDIO
+	bool "SDIO support"
+	default y
+	help
+	  Enable SDIO interface support for AIC8800 WiFi.
+
+config BR2_PACKAGE_AIC8800_FIRMWARE
+	bool "Install firmware files"
+	default y
+	help
+	  Install AIC8800 firmware files to /lib/firmware.
+
+endif

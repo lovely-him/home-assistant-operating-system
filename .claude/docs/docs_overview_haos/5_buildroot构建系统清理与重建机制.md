@@ -4,6 +4,11 @@
 > Buildroot 版本：2025.02.10（`buildroot/Makefile:95`）
 > 适用：HAOS 仓库，在构建容器内执行
 
+所有构建在 Docker 容器内进行。首先进入构建环境：
+```bash
+./scripts/enter.sh
+```
+
 ---
 
 ## 1. 前置概念：stamp 文件机制

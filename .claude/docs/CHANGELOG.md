@@ -9,6 +9,22 @@
 
 ---
 
+## 2026-03-24
+
+### 新功能 (Features)
+- feat(rk3566): 添加 DFAMTB156 板级支持与 AIC8800 WiFi 驱动
+  - 新增 board/rk3566_dfamtb156 板级配置 (meta, DTS, kernel.config, uboot.config, boot 脚本)
+  - 添加 RK356x SPL loader (v1.18.112)
+  - 新增 rk3566_dfamtb156_defconfig 构建配置
+  - 新增 aic8800 WiFi 驱动包 (SDIO 接口, 含 4 个修复补丁, 固件安装)
+  - 注册 aic8800 包到 Config.in
+
+### 文档更新 (Documentation)
+- docs(dfamtb156): 添加移植总览和源码资料索引文档
+- docs(haos): 更新 buildroot 构建系统清理与重建机制文档
+
+---
+
 ## 2026-03-12
 
 ### 文档更新 (Documentation)

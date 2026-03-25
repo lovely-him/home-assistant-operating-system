@@ -2,8 +2,8 @@ config BR2_PACKAGE_AIC8800
 	bool "aic8800"
 	depends on BR2_LINUX_KERNEL
 	help
-	  AIC8800 WiFi driver for SDIO interface.
-	  Supports AIC8800DC (D40), AIC8800D80, and other variants.
+	  AIC8800 WiFi/BT driver for SDIO interface.
+	  Rock 3C uses AIC8800D80 variant.
 
 	  https://github.com/radxa-pkg/aic8800
 
@@ -19,6 +19,32 @@ config BR2_PACKAGE_AIC8800_FIRMWARE
 	bool "Install firmware files"
 	default y
 	help
-	  Install AIC8800 firmware files to /lib/firmware.
+	  Install AIC8800D80 firmware files to /lib/firmware/aic8800D80.
 
-endif
+config BR2_PACKAGE_AIC8800_BT
+	bool "Bluetooth HCI UART service"
+	default n
+	help
+	  Install aic-bluetooth systemd service to initialize AIC8800
+	  Bluetooth over UART using hciattach (-r reset then re-attach).
+
+	  Requires bluez5_utils (hciattach) to be present in the system.
+
+if BR2_PACKAGE_AIC8800_BT
+
+config BR2_PACKAGE_AIC8800_BT_UART_DEV
+	string "UART device"
+	default "/dev/ttyS1"
+	help
+	  UART device node for Bluetooth HCI.
+	  Rock 3C: /dev/ttyS1 (uart1, fe650000, with CTS/RTS)
+
+config BR2_PACKAGE_AIC8800_BT_BAUD
+	string "UART baudrate"
+	default "1500000"
+	help
+	  UART baudrate for Bluetooth HCI. AIC8800D80 uses 1500000.
+
+endif # BR2_PACKAGE_AIC8800_BT
+
+endif # BR2_PACKAGE_AIC8800

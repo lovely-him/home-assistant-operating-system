@@ -9,6 +9,26 @@
 
 ---
 
+## 2026-03-25
+
+### 新功能 (Features)
+- feat(rock3c): 添加 Radxa ROCK 3C (RK3566) 板级支持与 AIC8800 蓝牙服务
+  - 新增 board/radxa/rock3c 板级配置 (meta, DTS, kernel.config, uboot.config, boot 脚本, SPL 分区)
+  - 新增 rock3c_defconfig 构建配置 (kernel 6.12.67, AIC8800 WiFi/BT, v4l2loopback)
+  - 加入 CI matrix 构建目标 (board/radxa)
+  - AIC8800 包新增蓝牙 HCI UART 服务 (aic-bluetooth, systemd service, hciattach)
+  - AIC8800 固件路径从 aic8800DC 切换至 aic8800D80
+
+### 文档更新 (Documentation)
+- docs(rock3c): 添加 Rock 3C 移植完整技术文档 (12 篇, 涵盖 boot chain/defconfig/DTS/kernel/genimage/RAUC/构建验证)
+- docs(aic8800): 添加 AIC8800 WiFi-BT 集成指南
+- docs(haos): 添加 RAUC 在线升级操作手册和 USB 接口测试方法
+
+### 其他变更 (Others)
+- chore(serial-terminal): 添加 rock3c 设备配置, 优化 serial_exec.py 脚本
+
+---
+
 ## 2026-03-24
 
 ### 新功能 (Features)

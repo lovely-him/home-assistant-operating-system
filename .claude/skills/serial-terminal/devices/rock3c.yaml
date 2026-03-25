@@ -1,0 +1,27 @@
+# ROCK 3C 设备配置
+# Radxa ROCK 3C running official RadxaOS via UART console
+
+name: ROCK3C
+
+# 串口配置
+port: /dev/ttyUSB0
+baudrate: 1500000
+
+# 超时配置
+timeout: 10.0
+
+# 设备信息
+hardware:
+  soc: Rockchip RK3566
+  board: Radxa ROCK 3C
+  ram: 4GB
+  storage: eMMC
+
+# 常用命令（参考）
+common_commands:
+  - uname -a
+  - cat /etc/os-release
+  - free -h
+  - df -h
+  - ip -brief addr
+  - systemctl --failed --no-pager

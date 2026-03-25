@@ -17,6 +17,45 @@ except ImportError:
     print("[ERROR] pyserial not installed. Please run: pip install pyserial", file=sys.stderr)
     sys.exit(1)
 
+try:
+    import yaml
+except ImportError:
+    print("[ERROR] PyYAML not installed. Please run: pip install pyyaml", file=sys.stderr)
+    sys.exit(1)
+
+
+SCRIPT_DIR = Path(__file__).resolve().parent
+SKILL_DIR = SCRIPT_DIR.parent
+DEFAULT_CONFIG_FILE = SKILL_DIR / 'config.yaml'
+DEFAULT_DEVICES_DIR = SKILL_DIR / 'devices'
+
+
+def load_yaml_file(path: Path) -> dict:
+    """加载 YAML 配置文件，不存在时返回空字典。"""
+    if not path.exists():
+        return {}
+
+    with open(path, 'r', encoding='utf-8') as file:
+        data = yaml.safe_load(file) or {}
+        if not isinstance(data, dict):
+            raise ValueError(f"Invalid YAML object in {path}")
+        return data
+
+
+def load_runtime_config(device_name: str | None) -> dict:
+    """合并全局配置与设备配置。设备配置优先级更高。"""
+    config = load_yaml_file(DEFAULT_CONFIG_FILE)
+
+    if device_name:
+        device_path = DEFAULT_DEVICES_DIR / f'{device_name}.yaml'
+        if not device_path.exists():
+            raise FileNotFoundError(f"Device config not found: {device_path}")
+        device_config = load_yaml_file(device_path)
+        config.update(device_config)
+        config['_device_config_path'] = str(device_path)
+
+    return config
+
 
 def clean_ansi_codes(text: str) -> str:
     """移除 ANSI 转义序列"""
@@ -58,6 +97,83 @@ def clean_output(raw_output: str, command: str) -> str:
     return '\n'.join(cleaned_lines).strip()
 
 
+def read_for_duration(ser: serial.Serial, seconds: float) -> str:
+    """在给定时间内尽可能读取串口输出。"""
+    output = ''
+    end_time = time.time() + seconds
+
+    while time.time() < end_time:
+        if ser.in_waiting > 0:
+            chunk = ser.read(ser.in_waiting).decode('utf-8', errors='replace')
+            output += chunk
+        time.sleep(0.1)
+
+    return output
+
+
+def ensure_shell_ready(
+    ser: serial.Serial,
+    prompt_pattern: str,
+    timeout: float,
+    username: str | None = None,
+    password: str | None = None,
+    login_prompt: str = r'login:',
+    password_prompt: str = r'Password:'
+) -> tuple[str, bool]:
+    """确保串口会话已经进入 shell，必要时自动执行登录。"""
+    prompt_regex = re.compile(prompt_pattern, re.M)
+    login_regex = re.compile(login_prompt)
+    password_regex = re.compile(password_prompt)
+
+    ser.write(b'\n')
+    ser.flush()
+    output = read_for_duration(ser, 1.5)
+
+    if prompt_regex.search(output):
+        return output, True
+
+    if not login_regex.search(output):
+        ser.write(b'\n')
+        ser.flush()
+        output += read_for_duration(ser, 2.0)
+        if prompt_regex.search(output):
+            return output, True
+
+    if login_regex.search(output):
+        if not username:
+            return output, False
+
+        ser.write((username + '\n').encode('utf-8'))
+        ser.flush()
+        output += read_for_duration(ser, 1.0)
+
+        password_output, got_password_prompt = wait_for_prompt(ser, password_prompt, timeout)
+        output += password_output
+
+        if got_password_prompt:
+            if password is None:
+                return output, False
+            ser.write((password + '\n').encode('utf-8'))
+            ser.flush()
+            shell_output, got_shell = wait_for_prompt(ser, prompt_pattern, timeout)
+            output += shell_output
+            return output, got_shell
+
+        if prompt_regex.search(output):
+            return output, True
+
+    if password_regex.search(output):
+        if password is None:
+            return output, False
+        ser.write((password + '\n').encode('utf-8'))
+        ser.flush()
+        shell_output, got_shell = wait_for_prompt(ser, prompt_pattern, timeout)
+        output += shell_output
+        return output, got_shell
+
+    return output, False
+
+
 def wait_for_prompt(ser: serial.Serial, prompt_pattern: str, timeout: float) -> tuple[str, bool]:
     """
     等待设备提示符
@@ -94,6 +210,10 @@ def execute_command(
     baudrate: int = 115200,
     timeout: float = 5.0,
     prompt: str = r'[#$>]',
+    username: str | None = None,
+    password: str | None = None,
+    login_prompt: str = r'login:',
+    password_prompt: str = r'Password:',
     log_dir: str = './log'
 ) -> dict:
     """
@@ -139,6 +259,25 @@ def execute_command(
         # 等待设备稳定
         time.sleep(0.5)
 
+        # 确保已经进入 shell，必要时执行登录
+        login_output, shell_ready = ensure_shell_ready(
+            ser=ser,
+            prompt_pattern=prompt,
+            timeout=timeout,
+            username=username,
+            password=password,
+            login_prompt=login_prompt,
+            password_prompt=password_prompt,
+        )
+
+        result['raw_output'] = login_output
+
+        if not shell_ready:
+            ser.close()
+            result['error'] = 'Failed to reach shell prompt or complete login'
+            print(f"[ERROR] {result['error']}", file=sys.stderr)
+            return result
+
         # 发送命令
         print(f"[INFO] Sending command: {command}")
         cmd_bytes = (command + '\n').encode('utf-8')
@@ -155,7 +294,7 @@ def execute_command(
         # 计算耗时
         duration = time.time() - start_time
         result['duration'] = duration
-        result['raw_output'] = raw_output
+        result['raw_output'] += raw_output
 
         if success:
             # 清理输出
@@ -276,22 +415,50 @@ def append_history(log_dir: str, port: str, baudrate: int, command: str, success
 
 def main():
     parser = argparse.ArgumentParser(description='Execute command on serial device')
-    parser.add_argument('--port', required=True, help='Serial port path (e.g., /dev/ttyUSB0)')
+    parser.add_argument('--port', help='Serial port path (e.g., /dev/ttyUSB0)')
+    parser.add_argument('--device', help='Device config name under devices/ (e.g., rock3c)')
     parser.add_argument('--command', required=True, help='Command to execute')
-    parser.add_argument('--baudrate', type=int, default=115200, help='Baud rate (default: 115200)')
-    parser.add_argument('--timeout', type=float, default=5.0, help='Timeout in seconds (default: 5.0)')
-    parser.add_argument('--prompt', default=r'[#$>]', help='Prompt regex pattern (default: [#$>])')
+    parser.add_argument('--baudrate', type=int, help='Baud rate (default: from device/global config or 115200)')
+    parser.add_argument('--timeout', type=float, help='Timeout in seconds (default: from device/global config or 5.0)')
+    parser.add_argument('--prompt', help='Prompt regex pattern (default: from device/global config or [#$>])')
     parser.add_argument('--log-dir', default='./log', help='Log directory (default: ./log)')
 
     args = parser.parse_args()
 
+    try:
+        runtime_config = load_runtime_config(args.device)
+    except Exception as error:
+        print(f"[ERROR] Failed to load config: {error}", file=sys.stderr)
+        sys.exit(2)
+
+    port = args.port or runtime_config.get('port')
+    baudrate = args.baudrate or runtime_config.get('baudrate') or runtime_config.get('default_baudrate', 115200)
+    timeout = args.timeout or runtime_config.get('timeout') or runtime_config.get('default_timeout', 5.0)
+    prompt = args.prompt or runtime_config.get('prompt') or runtime_config.get('default_prompt', r'[#$>]')
+    username = runtime_config.get('username')
+    password = runtime_config.get('password')
+    login_prompt = runtime_config.get('login_prompt', r'login:')
+    password_prompt = runtime_config.get('password_prompt', r'Password:')
+
+    if not port:
+        print('[ERROR] Serial port is required. Provide --port or configure it in devices/<name>.yaml', file=sys.stderr)
+        sys.exit(2)
+
+    if args.device and runtime_config.get('_device_config_path'):
+        print(f"[INFO] Using device config: {runtime_config['_device_config_path']}")
+    print(f"[INFO] Effective settings: port={port}, baudrate={baudrate}, timeout={timeout}, prompt={prompt}")
+
     # 执行命令
     result = execute_command(
-        port=args.port,
+        port=port,
         command=args.command,
-        baudrate=args.baudrate,
-        timeout=args.timeout,
-        prompt=args.prompt,
+        baudrate=baudrate,
+        timeout=timeout,
+        prompt=prompt,
+        username=username,
+        password=password,
+        login_prompt=login_prompt,
+        password_prompt=password_prompt,
         log_dir=args.log_dir
     )
 

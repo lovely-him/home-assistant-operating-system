@@ -1,0 +1,13 @@
+[Unit]
+Description=AIC8800 Bluetooth HCI attach
+After=@UART_DEV_UNIT@
+ConditionPathExists=@UART_DEV@
+
+[Service]
+Type=simple
+ExecStart=/usr/libexec/aic-bluetooth
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

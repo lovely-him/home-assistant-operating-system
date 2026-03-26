@@ -421,7 +421,9 @@ def main():
     parser.add_argument('--baudrate', type=int, help='Baud rate (default: from device/global config or 115200)')
     parser.add_argument('--timeout', type=float, help='Timeout in seconds (default: from device/global config or 5.0)')
     parser.add_argument('--prompt', help='Prompt regex pattern (default: from device/global config or [#$>])')
-    parser.add_argument('--log-dir', default='./log', help='Log directory (default: ./log)')
+    script_dir = Path(__file__).resolve().parent.parent
+    default_log_dir = str(script_dir / 'log')
+    parser.add_argument('--log-dir', default=default_log_dir, help=f'Log directory (default: {default_log_dir})')
 
     args = parser.parse_args()
 

@@ -1,0 +1,44 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: HAOS Builder <builder@haos.local>
+Date: Tue, 25 Mar 2026 00:00:00 +0000
+Subject: [PATCH] arm64: dts: rockchip: rk3528-rock-2a: fix gmac1 phy reset
+ timing
+
+Move PHY reset GPIO from the PHY node to the GMAC node using
+snps,reset-gpios/snps,reset-delays-us properties. This ensures the
+stmmac driver asserts/deasserts the PHY reset via bus->reset callback
+during __mdiobus_register, before the MDIO bus scan attempts to read
+PHY IDs.
+
+Without this, the PHY reset GPIO (GPIO4_PC2) may not be deasserted
+before the MDIO scan runs, causing "MDIO device at address 1 is
+missing" and "cannot attach to PHY" errors.
+
+Signed-off-by: HAOS Builder <builder@haos.local>
+---
+ arch/arm64/boot/dts/rockchip/rk3528-rock-2a.dts | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+--- a/arch/arm64/boot/dts/rockchip/rk3528-rock-2a.dts
++++ b/arch/arm64/boot/dts/rockchip/rk3528-rock-2a.dts
+@@ -33,6 +33,8 @@
+ 	pinctrl-names = "default";
+ 	pinctrl-0 = <&rgmii_miim>, <&rgmii_tx_bus2>, <&rgmii_rx_bus2>,
+ 		    <&rgmii_rgmii_clk>, <&rgmii_rgmii_bus>;
++	snps,reset-gpios = <&gpio4 RK_PC2 GPIO_ACTIVE_LOW>;
++	snps,reset-delays-us = <0 20000 100000>;
+ 	status = "okay";
+ };
+ 
+@@ -55,9 +57,6 @@
+ 		reg = <0x1>;
+ 		pinctrl-names = "default";
+ 		pinctrl-0 = <&gmac1_rstn_l>;
+-		reset-assert-us = <20000>;
+-		reset-deassert-us = <100000>;
+-		reset-gpios = <&gpio4 RK_PC2 GPIO_ACTIVE_LOW>;
+ 	};
+ };
+ 
+-- 
+2.34.1

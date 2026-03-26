@@ -9,6 +9,23 @@
 
 ---
 
+## 2026-03-26
+
+### 新功能 (Features)
+- feat(rock2a): 添加 Radxa ROCK 2A 板级支持与 AIC8800 USB 驱动
+  - 新增 board/radxa/rock2a 板级配置 (meta, cmdline, kernel.config, U-Boot 启动脚本, SPL 分区)
+  - 新增 rock2a_defconfig, 加入 CI matrix 构建目标
+  - 扩展 aic8800 包支持 USB 模式, 安装 USB 固件并适配板载 AIC8800D80 WiFi/BT
+  - 新增 14 个 Linux 内核补丁, 修复 RK3528 USB PHY, 以太网 PHY 复位, USB 3.0 和 WiFi 供电
+
+### 文档更新 (Documentation)
+- docs(rock2a): 添加 ROCK 2A 移植系列文档和 Rockchip UART 命名说明
+
+### 其他变更 (Others)
+- chore(serial-terminal): 添加 rock2a 串口设备配置, 修正 serial_exec.py 默认日志目录
+
+---
+
 ## 2026-03-25
 
 ### 新功能 (Features)

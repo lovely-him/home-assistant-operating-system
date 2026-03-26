@@ -1,0 +1,36 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Home Assistant OS <os@home-assistant.io>
+Date: Fri, 28 Feb 2026 00:00:00 +0000
+Subject: [PATCH] pmdomain: rockchip: Set RK3528 power domains always-on
+
+The mainline RK3528 power domain driver has issues with QoS register
+access during power domain transitions. The BL31 firmware (v1.20) does
+not properly support runtime power domain management, causing SError
+interrupts when the kernel tries to save/restore QoS state.
+
+Set all RK3528 power domains to always-on to prevent the kernel from
+attempting to power them off. This ensures stable operation while
+maintaining power domain registration for device attachment.
+
+---
+ drivers/pmdomain/rockchip/pm-domains.c | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/drivers/pmdomain/rockchip/pm-domains.c b/drivers/pmdomain/rockchip/pm-domains.c
+index 111111111111..222222222222 100644
+--- a/drivers/pmdomain/rockchip/pm-domains.c
++++ b/drivers/pmdomain/rockchip/pm-domains.c
+@@ -878,6 +878,11 @@ static int rockchip_pm_add_one_domain(struct rockchip_pmu *pmu,
+ 	pd->genpd.flags = GENPD_FLAG_PM_CLK | GENPD_FLAG_NO_STAY_ON;
+ 	if (pd_info->active_wakeup)
+ 		pd->genpd.flags |= GENPD_FLAG_ACTIVE_WAKEUP;
++
++	/* RK3528: Keep all domains always-on to avoid QoS register access issues */
++	if (of_device_is_compatible(node->parent, "rockchip,rk3528-power-controller"))
++		pd->genpd.flags |= GENPD_FLAG_ALWAYS_ON;
++
+ 	pm_genpd_init(&pd->genpd, NULL,
+ 		      !rockchip_pmu_domain_is_on(pd) ||
+ 		      (pd->info->mem_status_mask && !rockchip_pmu_domain_is_mem_on(pd)));
+--
+2.39.0

@@ -66,6 +66,12 @@
     "label": "board/radxa"
   },
   {
+    "id": "rock2a",
+    "defconfig": "rock2a",
+    "architecture": "aarch64",
+    "label": "board/radxa"
+  },
+  {
     "id": "rk3528-tvbox-x88pro13",
     "defconfig": "rk3528_tvbox_x88pro13",
     "architecture": "aarch64",

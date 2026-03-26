@@ -9,17 +9,32 @@ AIC8800_SITE = $(call github,radxa-pkg,aic8800,$(AIC8800_VERSION))
 AIC8800_LICENSE = GPL-3.0
 AIC8800_LICENSE_FILES = LICENSE
 
-AIC8800_MODULE_SUBDIRS = src/SDIO/driver_fw/driver/aic8800
-AIC8800_MODULE_MAKE_OPTS = \
+ifeq ($(BR2_PACKAGE_AIC8800_SDIO),y)
+AIC8800_MODULE_SUBDIRS += src/SDIO/driver_fw/driver/aic8800
+AIC8800_MODULE_MAKE_OPTS += \
 	CONFIG_AIC_WLAN_SUPPORT=m \
 	CONFIG_AIC8800_WLAN_SUPPORT=m \
 	CONFIG_SDIO_SUPPORT=y
+endif
+
+ifeq ($(BR2_PACKAGE_AIC8800_USB),y)
+AIC8800_MODULE_SUBDIRS += \
+	src/USB/driver_fw/drivers/aic8800 \
+	src/USB/driver_fw/drivers/aic_btusb
+endif
 
 ifeq ($(BR2_PACKAGE_AIC8800_FIRMWARE),y)
+ifeq ($(BR2_PACKAGE_AIC8800_USB),y)
+define AIC8800_INSTALL_FIRMWARE
+	mkdir -p $(TARGET_DIR)/lib/firmware/aic8800D80
+	cp -r $(@D)/src/USB/driver_fw/fw/aic8800D80/* $(TARGET_DIR)/lib/firmware/aic8800D80/
+endef
+else
 define AIC8800_INSTALL_FIRMWARE
 	mkdir -p $(TARGET_DIR)/lib/firmware/aic8800D80
 	cp -r $(@D)/src/SDIO/driver_fw/fw/aic8800D80/* $(TARGET_DIR)/lib/firmware/aic8800D80/
 endef
+endif
 AIC8800_POST_INSTALL_TARGET_HOOKS += AIC8800_INSTALL_FIRMWARE
 endif
 

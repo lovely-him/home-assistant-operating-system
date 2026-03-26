@@ -2,8 +2,9 @@ config BR2_PACKAGE_AIC8800
 	bool "aic8800"
 	depends on BR2_LINUX_KERNEL
 	help
-	  AIC8800 WiFi/BT driver for SDIO interface.
-	  Rock 3C uses AIC8800D80 variant.
+	  AIC8800 WiFi/BT driver.
+	  Rock 3C uses AIC8800D80 via SDIO.
+	  Rock 2A uses AIC8800D80 via USB.
 
 	  https://github.com/radxa-pkg/aic8800
 
@@ -14,6 +15,15 @@ config BR2_PACKAGE_AIC8800_SDIO
 	default y
 	help
 	  Enable SDIO interface support for AIC8800 WiFi.
+
+config BR2_PACKAGE_AIC8800_USB
+	bool "USB support"
+	default n
+	help
+	  Enable USB interface support for AIC8800 WiFi/BT.
+	  Rock 2A uses AIC8800D80 via USB (ID a69c:8d81).
+	  In USB mode, Bluetooth uses aic_btusb kernel module (USB HCI),
+	  no UART hciattach service is needed.
 
 config BR2_PACKAGE_AIC8800_FIRMWARE
 	bool "Install firmware files"

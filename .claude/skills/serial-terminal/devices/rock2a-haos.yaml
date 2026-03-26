@@ -1,0 +1,37 @@
+# Rock 2A 设备配置
+# Radxa ROCK 2A running Home Assistant OS
+
+name: rock2a-haos
+description: Radxa ROCK 2A (Rockchip RK3528) running HAOS (Buildroot-based)
+
+# 串口配置
+port: /dev/ttyUSB0
+baudrate: 1500000  # RK3528 使用 1.5M 波特率
+
+# 超时配置
+timeout: 15.0  # HAOS 启动较慢，使用更长的超时
+
+# 提示符配置
+# HAOS Buildroot 登录后 shell 提示符为 "#"
+# 也可能是 "ha >" (Home Assistant CLI)
+prompt: 'login:|#|ha >'
+
+# 登录信息（HAOS 默认 root 无密码）
+username: root
+password: ''
+
+# 设备信息
+hardware:
+  soc: Rockchip RK3528
+  board: Radxa ROCK 2A
+  ram: 1GB/2GB/4GB (variant)
+  storage: SD card / eMMC
+
+# 常用命令（参考）
+common_commands:
+  - uname -a                              # 内核版本
+  - cat /proc/cpuinfo | head -20          # CPU 信息
+  - cat /sys/kernel/debug/clk/clk_summary # 时钟树
+  - lsusb                                 # USB 设备列表
+  - ls /sys/bus/platform/drivers/         # 已加载平台驱动
+  - dmesg | grep -i usb                   # USB 相关内核日志

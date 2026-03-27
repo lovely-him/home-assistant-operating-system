@@ -1,0 +1,32 @@
+# DK602 设备配置
+# DK602 running Home Assistant OS
+
+name: dk602-haos
+description: DK602 running HAOS (Buildroot-based)
+
+# 串口配置
+port: /dev/ttyUSB0
+baudrate: 1500000
+
+# 超时配置
+timeout: 15.0  # HAOS 启动较慢，使用更长的超时
+
+# 提示符配置
+# HAOS Buildroot 登录后 shell 提示符为 "#"
+# 也可能是 "ha >" (Home Assistant CLI)
+prompt: 'login:|#|ha >'
+
+# 登录信息（HAOS 默认 root 无密码）
+username: root
+password: ''
+
+# 常用命令（参考）
+common_commands:
+  - uname -a                              # 内核版本
+  - cat /etc/os-release                   # 系统版本
+  - cat /proc/cpuinfo | head -20          # CPU 信息
+  - free -h                               # 内存使用
+  - df -h                                 # 磁盘使用
+  - ip -brief addr                        # 网络接口
+  - systemctl --failed --no-pager         # 失败的服务
+  - dmesg | tail -20                      # 内核日志

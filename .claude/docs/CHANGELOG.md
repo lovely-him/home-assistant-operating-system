@@ -9,6 +9,20 @@
 
 ---
 
+## 2026-03-27
+
+### 新功能 (Features)
+- feat(rk3566): 添加 DK602 板级支持与目录结构重构
+  - 新增 board/rockchips/rk3566_dk602 完整板级配置 (meta, DTS, kernel.config, uboot.config, boot 脚本, SPL 分区)
+  - 新增 MIPI DSI 面板驱动补丁 (DK602 800x1280 面板)
+  - 新增 rk3566_dk602_defconfig 构建配置
+  - 重构板级目录结构: 将 rk3528/rk3566 板级文件移至 board/rockchips/ 子目录
+
+### 文档更新 (Documentation)
+- docs(dk602): 添加 DK602 电源调试文档、设备树文件、串口终端配置
+
+---
+
 ## 2026-03-26
 
 ### 新功能 (Features)

@@ -19,8 +19,8 @@ make <target>           # 构建目标（如 make generic_x86_64）
 make <target>-config    # 仅配置 buildroot，不构建
 make help               # 列出可用目标
 make distclean          # 切换目标前清理
-make linux-disclean     # 清理内核
-make aic8800-disclean   # 清理软件包
+make linux-dirclean     # 清理内核
+make aic8800-dirclean   # 清理软件包
 ```
 
 可用目标：generic_x86_64, generic_aarch64, rpi3_64, rpi4_64, rpi5_64, odroid_c2, odroid_c4, odroid_m1, odroid_m1s, odroid_n2, khadas_vim3, yellow, green, ova

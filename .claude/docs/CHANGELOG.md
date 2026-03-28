@@ -9,6 +9,29 @@
 
 ---
 
+## 2026-03-28
+
+### 优化改进 (Optimizations)
+- opt(systemd): 优化系统启动速度，缩短关键服务超时时间
+  - 将 systemd-time-wait-sync 超时从 15s 缩短至 5s
+  - 将 NetworkManager-wait-online 超时设为 5s
+  - 将 systemd-random-seed 超时设为 5s
+  - 将 systemd-resolved 超时设为 5s
+  - 无网络或熵源不足时快速继续启动，服务在后台自动恢复
+
+### 重构 (Refactoring)
+- refactor(rk3566_dk602): 移除 MIPI DSI 显示支持，切换 USB 为 OTG 模式
+  - 删除内核 DRM/VOP2/MIPI DSI 配置
+  - 删除 MIPI DSI 面板驱动补丁
+  - 移除设备树中的 backlight/panel/vop/dsi 节点
+  - USB Type-C 从 host 模式切换为 otg 模式
+
+### 文档更新 (Documentation)
+- docs(dk602): 重命名电源调试文档为中文标题，新增 USB Gadget 配置指南
+- docs(haos): 完善 RAUC 在线升级操作手册
+
+---
+
 ## 2026-03-27
 
 ### 新功能 (Features)

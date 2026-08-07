@@ -1,0 +1,29 @@
+Lora:
+  Module: sx1262
+  DIO2_AS_RF_SWITCH: true
+  DIO3_TCXO_VOLTAGE: false
+  SX126X_MAX_POWER: 22
+  spidev: spidev3.0
+  CS:
+    pin: 24
+    gpiochip: 4
+    line: 6
+  Busy:
+    pin: 38
+    gpiochip: 3
+    line: 26
+  Reset:
+    pin: 12
+    gpiochip: 3
+    line: 23
+  IRQ:
+    pin: 36
+    gpiochip: 3
+    line: 29
+
+GPS:
+  SerialPath: /dev/ttyS7
+
+Webserver:
+  Port: 443
+  RootPath: /usr/share/meshtasticd/web

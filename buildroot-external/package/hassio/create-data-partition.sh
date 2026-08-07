@@ -13,7 +13,11 @@ APPARMOR_URL="https://version.home-assistant.io/apparmor_${channel}.txt"
 
 # Make image
 rm -f "${data_img}"
-truncate --size="1280M" "${data_img}"
+# Size the data partition generously so the full Core image (HASSIO_CORE_FULL)
+# and other preloaded containers fit during the build. The filesystem is
+# shrunk to its actual content size afterwards, so this only limits what fits
+# during the build, not the final image size.
+truncate --size="4G" "${data_img}"
 mkfs.ext4 -L "hassos-data" -E lazy_itable_init=0,lazy_journal_init=0 "${data_img}"
 
 # Mount / init file structs

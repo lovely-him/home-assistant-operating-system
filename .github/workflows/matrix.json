@@ -54,6 +54,30 @@
     "label": "board/odroid"
   },
   {
+    "id": "rk3566-orangepi3b",
+    "defconfig": "rk3566_orangepi3b",
+    "architecture": "aarch64",
+    "label": "board/rockchips"
+  },
+  {
+    "id": "rk3566-rock3c",
+    "defconfig": "rk3566_rock3c",
+    "architecture": "aarch64",
+    "label": "board/rockchips"
+  },
+  {
+    "id": "rk3528a-rock2a",
+    "defconfig": "rk3528a_rock2a",
+    "architecture": "aarch64",
+    "label": "board/rockchips"
+  },
+  {
+    "id": "rk3528-tvbox-x88pro13",
+    "defconfig": "rk3528_tvbox_x88pro13",
+    "architecture": "aarch64",
+    "label": "board/rockchips"
+  },
+  {
     "id": "rpi3-64",
     "defconfig": "rpi3_64",
     "architecture": "aarch64",

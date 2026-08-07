@@ -1,0 +1,7 @@
+config BR2_PACKAGE_MESHTASTIC_WEB
+	bool "meshtastic-web"
+	help
+	  Web client for Meshtastic. Provides a browser-based interface for
+	  node management, messaging, map and settings.
+
+	  https://github.com/meshtastic/web

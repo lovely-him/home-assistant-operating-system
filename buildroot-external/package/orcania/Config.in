@@ -1,0 +1,7 @@
+config BR2_PACKAGE_ORCANIA
+	bool "orcania"
+	help
+	  Potluck with different functions for different purposes that can be
+	  shared among C programs.
+
+	  https://github.com/babelouest/orcania

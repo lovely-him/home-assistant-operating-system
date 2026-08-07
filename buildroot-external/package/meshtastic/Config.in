@@ -1,0 +1,33 @@
+config BR2_PACKAGE_MESHTASTIC
+	bool "Meshtastic Native Daemon"
+	select BR2_PACKAGE_YAML_CPP
+	select BR2_PACKAGE_LIBGPIOD
+	select BR2_PACKAGE_LIBUV
+	select BR2_PACKAGE_BLUEZ5_UTILS
+	select BR2_PACKAGE_LIBUSB
+	select BR2_PACKAGE_OPENSSL
+	select BR2_PACKAGE_I2C_TOOLS
+	help
+	  Meshtastic native daemon for Linux systems.
+	  Provides LoRa mesh networking capabilities.
+
+	  https://meshtastic.org
+
+if BR2_PACKAGE_MESHTASTIC
+
+config BR2_PACKAGE_MESHTASTIC_WEB_SUPPORT
+	bool "Web interface support"
+	default y
+	select BR2_PACKAGE_ORCANIA
+	select BR2_PACKAGE_YDER
+	select BR2_PACKAGE_ULFIUS
+	select BR2_PACKAGE_MESHTASTIC_WEB
+	select BR2_PACKAGE_LIBMICROHTTPD
+	select BR2_PACKAGE_LIBMICROHTTPD_SSL
+	help
+	  Enable built-in HTTPS web server for browser-based
+	  node management, messaging, map and settings interface.
+
+	  Requires ulfius HTTP framework and its dependencies.
+
+endif

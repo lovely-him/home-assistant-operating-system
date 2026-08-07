@@ -1,0 +1,24 @@
+[Unit]
+Description=Meshtastic Native Daemon
+Documentation=https://meshtastic.org/docs/
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=root
+ExecStart=/usr/bin/meshtasticd --fsdir=/var/lib/meshtasticd
+Restart=on-failure
+RestartSec=10
+StandardOutput=journal
+StandardError=journal
+
+# Security settings
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/meshtasticd /etc/meshtasticd
+
+[Install]
+WantedBy=multi-user.target

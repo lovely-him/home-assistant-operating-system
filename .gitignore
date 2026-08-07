@@ -10,3 +10,7 @@ output*/
 
 # vscode generated files
 .vscode*
+
+# Python build
+__pycache__/
+*.py[cod]

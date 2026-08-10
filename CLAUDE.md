@@ -29,12 +29,59 @@ make aic8800-dirclean   # 清理软件包
 
 不推荐交互式使用容器, 会导致 `loop` 无法释放, 推荐直接执行并自动退出:
 ```bash
-./scripts/enter.sh bash -c 'mkdir -p output/.tmp/logs && make <target> 2>&1 | tee output/.tmp/logs/build-$(date +%Y%m%d-%H%M%S).log'
+./scripts/enter.sh bash -c '
+  mkdir -p output/<target>/.tmp/logs &&
+  make O=output/<target> <target> 2>&1 |
+  tee output/<target>/.tmp/logs/build-$(date +%Y%m%d-%H%M%S).log
+'
 ```
+
+构建输出目录：`output/`（可通过 `O=<path>` 环境变量配置）。
+缓存目录：`~/hassos-cache`（可通过 `CACHE_DIR` 环境变量配置）。
 
 可用目标：generic_x86_64, generic_aarch64, rpi3_64, rpi4_64, rpi5_64, odroid_c2, odroid_c4, odroid_m1, odroid_m1s, odroid_n2, khadas_vim3, yellow, green, ova
 
-构建输出目录：`output/`。缓存目录：`~/hassos-cache`（可通过 `CACHE_DIR` 环境变量配置）。
+## 烧录指令
+
+烧录前先确认设备名，如 /dev/sdb, 然后卸载分区:
+```bash
+lsblk
+sudo umount /dev/sdb*
+```
+
+推荐两种烧录指令:
+```bash
+# 1. dd（最通用，适合 HAOS/树莓派镜像，警惕可能因分区导致烧录失败）
+xz -dc haos_<target>-18.2.img.xz | sudo dd of=/dev/sdb bs=4M status=progress conv=fsync
+
+# 2. bmaptool（更快，支持 HAOS 的 bmap 索引）
+xz -dk haos_<target>-18.2.img.xz # -k 保留原 .xz 不动
+sudo bmaptool copy haos_<target>-18.2.img /dev/sdb
+```
+
+烧录完后, 稳妥起见再卸载/同步/弹出:
+```bash
+sudo umount /dev/sdb*
+sync
+sudo eject /dev/sdb
+```
+
+## 串口监视
+
+过滤端口号
+```bash
+ls /dev/tty* | grep -E 'ttyUSB|ttyACM'
+```
+
+查看端口id
+```bash
+ls -la /dev/serial/by-id/
+```
+
+推荐串口工具, 默认波特率 `1500000`
+```shell
+sudo minicom -D /dev/ttyUSB0 -b 1500000
+```
 
 ## 基于 QEMU 的集成测试
 

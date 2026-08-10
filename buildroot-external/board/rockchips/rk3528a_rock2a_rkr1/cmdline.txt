@@ -1,0 +1,1 @@
+console=tty0 console=ttyS0,1500000n8 loglevel=7 earlycon=uart8250,mmio32,0xff9f0000 clk_ignore_unused pd_ignore_unused

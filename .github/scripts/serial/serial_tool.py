@@ -23,6 +23,14 @@
     python3 serial_tool.py --port /dev/ttyUSB0 --baud 1500000 \
         --login-user root --cmd "dmesg | tail -30" --prompt "# "
 
+    # 4) 发送按键/控制序列（如中断卡住的程序）
+    python3 serial_tool.py --port /dev/ttyUSB0 --baud 1500000 \
+        --keys ctrl-c --prompt "# "
+    python3 serial_tool.py --port /dev/ttyUSB0 --baud 1500000 \
+        --keys "ctrl-c,enter" --prompt "# "
+    #    命名键: ctrl-a..ctrl-z, enter/return, tab, space, esc/escape, backspace/del
+    #    原始字节: \\x03 等 \\xHH；多键用逗号分隔；普通字符直接发送
+
 依赖: pip install pyserial    (见 requirements.txt)
 
 提示符(prompt)由 AI 根据上下文传入:
@@ -137,6 +145,48 @@ def read_until_prompt(ser, logger, prompts, timeout, settle=0.15, tag="OUT"):
     return buf.decode("utf-8", "replace"), False
 
 
+# 命名按键 -> 发送字节（用于 --keys 参数）
+NAMED_KEYS = {
+    f"ctrl-{chr(c)}": chr(c - 96) for c in range(ord("a"), ord("z") + 1)
+}
+NAMED_KEYS.update({
+    "enter": "\r", "return": "\r",
+    "tab": "\t", "space": " ",
+    "esc": "\x1b", "escape": "\x1b",
+    "backspace": "\x7f", "del": "\x7f", "delete": "\x7f",
+})
+
+
+def parse_keys(keys):
+    """把 --keys 参数解析为要发送的字节串。
+
+    支持：
+      - 命名键：ctrl-a..ctrl-z、enter/return、tab、space、esc/escape、backspace/del
+      - 原始字节：\\xHH（如 \\x03 表示 Ctrl+C）
+      - 常见转义：\\n、\\r、\\t
+      - 多键：逗号分隔（如 "ctrl-c,enter"）；普通字符直接按 UTF-8 发送
+    """
+    out = b""
+    for part in keys.split(","):
+        part = part.strip()
+        if not part:
+            continue
+        low = part.lower()
+        if low in NAMED_KEYS:
+            out += NAMED_KEYS[low].encode()
+        elif re.fullmatch(r"\\x[0-9a-fA-F]{2}", part):
+            out += bytes([int(part[2:], 16)])
+        elif part == r"\n":
+            out += b"\n"
+        elif part == r"\r":
+            out += b"\r"
+        elif part == r"\t":
+            out += b"\t"
+        else:
+            out += part.encode("utf-8")
+    return out
+
+
 def probe(ser, logger, prompts, settle=0.15, timeout=2.0, tag="PROBE"):
     """发送回车，检测提示符，判断终端是否可输入；回显实时输出。
 
@@ -228,6 +278,9 @@ def main():
     ap.add_argument("--port", default="/dev/ttyUSB0", help="串口设备 (默认 /dev/ttyUSB0)")
     ap.add_argument("--baud", type=int, default=1500000, help="波特率 (默认 1500000)")
     ap.add_argument("--cmd", help="要执行的命令（不传则只做探测）")
+    ap.add_argument("--keys", help="发送按键/控制序列（不追加回车）。"
+                    "命名键如 ctrl-c/ctrl-d/enter/tab/escape/space；"
+                    "原始字节如 \\x03；多键逗号分隔如 ctrl-c,enter")
     ap.add_argument("--probe-only", action="store_true", help="只探测终端状态，不发命令")
     ap.add_argument("--prompt", help="提示符（如 '# ', '$ ', 'ha > '），未指定则自动匹配")
     ap.add_argument("--login-user", help="登录用户名（可为空）")
@@ -286,7 +339,21 @@ def main():
             # 登录后再次探测
             prompt, echo2 = probe(ser, logger, prompts, tag="PROBE-after-login")
 
-        # ---- 5. 执行命令 ----
+        # ---- 5. 发送按键/控制序列（如提供）----
+        if args.keys:
+            if not args.quiet:
+                sys.stdout.write(f"\n== 发送按键: {args.keys} ==\n")
+                sys.stdout.flush()
+            ser.reset_input_buffer()
+            payload = parse_keys(args.keys)
+            ser.write(payload)
+            logger.log("KEYS", f"keys={args.keys!r} payload={payload!r}")
+            out, got_prompt = read_until_prompt(ser, logger, prompts, args.timeout)
+            if not args.quiet:
+                sys.stdout.write(f"\n== 按键结束 (prompt匹配={got_prompt}) ==\n")
+                sys.stdout.flush()
+
+        # ---- 6. 执行命令（如提供）----
         if args.cmd:
             if not args.quiet:
                 sys.stdout.write(f"\n== 执行命令: {args.cmd} ==\n")
@@ -299,13 +366,13 @@ def main():
                 sys.stdout.write(f"\n== 命令结束 (prompt匹配={got_prompt}) ==\n")
                 sys.stdout.flush()
 
-        # ---- 6. 结束探测 ----
+        # ---- 7. 结束探测 ----
         if not args.quiet:
             sys.stdout.write("\n== 结束探测 ==\n")
             sys.stdout.flush()
         prompt_end, echo_end = probe(ser, logger, prompts, tag="PROBE-end")
 
-        # ---- 7. 状态判定 ----
+        # ---- 8. 状态判定 ----
         ready = prompt is not None and prompt_end is not None
         if ready:
             print(f"\nSTATUS: READY (提示符: {prompt_end!r})", flush=True)

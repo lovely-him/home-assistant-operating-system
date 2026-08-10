@@ -1,5 +1,2 @@
 # 忽略串口收发日志
-*.log
-*.txt
-*
-!.gitignore
+logs/

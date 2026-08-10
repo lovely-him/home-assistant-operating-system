@@ -1,3 +1,7 @@
-# .github/scripts 依赖
+# .github/scripts 依赖（所有子目录脚本共用）
 # 安装: pip install -r .github/scripts/requirements.txt
+#
+# 目录结构:
+#   serial/serial_tool.py         串口交互调试工具
+#   bootlog/analyze_bootlog.py    启动日志分析工具
 pyserial>=3.5

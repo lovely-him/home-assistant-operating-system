@@ -1,6 +1,6 @@
 ---
 name: serial-terminal
-description: 通过宿主机串口与开发板（如 HAOS Rock 2A / X88Pro13 等）交互调试——执行命令、查看输出、诊断启动与硬件问题。当设备无法通过网络访问、或需要查看串口控制台/启动日志时使用。工具本体为 .github/scripts/serial_tool.py。
+description: 通过宿主机串口与开发板（如 HAOS Rock 2A / X88Pro13 等）交互调试——执行命令、查看输出、诊断启动与硬件问题。当设备无法通过网络访问、或需要查看串口控制台/启动日志时使用。工具本体为 .github/scripts/serial/serial_tool.py。
 ---
 
 # 串口终端调试（serial-terminal）
@@ -13,9 +13,9 @@ description: 通过宿主机串口与开发板（如 HAOS Rock 2A / X88Pro13 等
 
 ## 工具与前置
 
-- **工具本体**：`.github/scripts/serial_tool.py`（Python + pyserial）
-- **依赖安装**：`pip install -r .github/scripts/requirements.txt`
-- **日志保存**：每次调用自动存到 `.github/scripts/logs/`（已 gitignore）
+- **工具本体**：`.github/scripts/serial/serial_tool.py`（Python + pyserial）
+- **依赖安装**：`pip install -r .github/scripts/requirements.txt`（所有脚本共用）
+- **日志保存**：每次调用自动存到 `.github/scripts/serial/logs/`（已 gitignore）
 - **串口权限**：需要当前用户属于 `dialout` 组（`sudo usermod -aG dialout $USER`）；权限不足时工具会提示
 
 ## 关键约定（AI 必须理解）
@@ -50,30 +50,41 @@ HAOS 串口控制台可能出现 `homeassistant login:`：
 3. 每次调用都会在开头和结尾做 probe，确保不会因上一条命令停在特殊输入态（如 `vi`、`less`、交互式程序）而卡住后续命令。
 
 ### 5. 特殊输入态的恢复
-如果 probe 返回 NOT_READY，可能终端停在交互程序里：
-- 先发 `Ctrl+C`（工具暂未内置，可用 `--cmd` 传 `\x03` 类场景或人工介入）
-- 或对设备断电重启后重新连接
+如果 probe 返回 NOT_READY，可能终端停在交互程序里（如 `vi`、`less`、spinner 卡住）：
+- 用 `--keys` 发送 Ctrl+C 中断：`--keys ctrl-c`（或原始字节 `--keys "\\x03"`），工具发送后会自动等待输出并探测提示符恢复
+- 多键组合：`--keys "ctrl-c,enter"`；命名键支持 ctrl-a..ctrl-z、enter、tab、esc、space、backspace
+- 仍不行则对设备断电重启后重新连接
 
 ## 示例
 
 ```bash
 # 探测 rock2a 是否就绪
-python3 .github/scripts/serial_tool.py --port /dev/ttyUSB0 --baud 1500000 \
+python3 .github/scripts/serial/serial_tool.py --port /dev/ttyUSB0 --baud 1500000 \
     --probe-only --prompt "# "
 
+# 发送 Ctrl+C 中断卡住的程序（ha CLI spinner 等）
+python3 .github/scripts/serial/serial_tool.py --port /dev/ttyUSB0 --baud 1500000 \
+    --keys ctrl-c --prompt "# " --timeout 10
+
+# 多键 + 原始字节
+python3 .github/scripts/serial/serial_tool.py --port /dev/ttyUSB0 --baud 1500000 \
+    --keys "ctrl-c,enter" --prompt "# " --timeout 10
+python3 .github/scripts/serial/serial_tool.py --port /dev/ttyUSB0 --baud 1500000 \
+    --keys "\x03" --prompt "# " --timeout 10
+
 # 查看内核日志尾部
-python3 .github/scripts/serial_tool.py --port /dev/ttyUSB0 --baud 1500000 \
+python3 .github/scripts/serial/serial_tool.py --port /dev/ttyUSB0 --baud 1500000 \
     --cmd "dmesg | tail -40" --prompt "# " --timeout 15
 
 # 查看 HA 版本（若已在 root shell）
-python3 .github/scripts/serial_tool.py --port /dev/ttyUSB0 --baud 1500000 \
+python3 .github/scripts/serial/serial_tool.py --port /dev/ttyUSB0 --baud 1500000 \
     --cmd "ha version" --prompt "# " --timeout 20
 
 # 登录后执行（首次连接可能出现 login:）
-python3 .github/scripts/serial_tool.py --port /dev/ttyUSB0 --baud 1500000 \
+python3 .github/scripts/serial/serial_tool.py --port /dev/ttyUSB0 --baud 1500000 \
     --login-user root --cmd "journalctl -b --no-pager | tail -60" --prompt "# " --timeout 30
 ```
 
 ## 配套工具
 
-- **启动日志分析**：`.github/scripts/analyze_bootlog.py` —— 解析本工具或 minicom 捕获的启动日志，输出结构化诊断报告（启动链、服务状态、错误分类）。
+- **启动日志分析**：`.github/scripts/bootlog/analyze_bootlog.py` —— 解析本工具或 minicom 捕获的启动日志，输出结构化诊断报告（启动链、服务状态、错误分类）。

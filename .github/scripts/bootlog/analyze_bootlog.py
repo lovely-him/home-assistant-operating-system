@@ -30,8 +30,9 @@ RE_UBOOT    = re.compile(r"^U-Boot (?!SPL)(\d{4}\.\d+[^\s]*)", re.MULTILINE)
 RE_KERNEL   = re.compile(r"Linux version (\S+)")
 RE_MACHINE  = re.compile(r"Machine model: (.+)")
 RE_SYSTEMD  = re.compile(r"systemd (\S+) running in system mode")
-RE_HAOS_VER = re.compile(r"Welcome to Home Assistant OS ([\d.]+)")
-RE_LOGIN    = re.compile(r"(\S+) login:")
+RE_HAOS_VER    = re.compile(r"Welcome to Home Assistant OS ([\d.]+)")
+RE_HAOS_BANNER = re.compile(r"Welcome to Home Assistant(?: OS)?")
+RE_LOGIN       = re.compile(r"(\S+) login:")
 RE_OK       = re.compile(r"\[  OK  \] (.+)")
 RE_FAILED   = re.compile(r"\[FAILED\] (.+)")
 
@@ -63,12 +64,23 @@ EXPECTED_PATTERNS = [
     "System time before build time",   # 无 RTC 首次启动
     "MachineID '' is not valid",       # 首次启动
     "timezone change event source",    # 首次启动无时区文件
+    "ramoops:",                        # pstore/ramoops 崩溃日志后端正常初始化（勿误判为 oops）
+    "pstore: Registered ramoops",      # 同上
 ]
 
 
 # ---------------------------------------------------------------------------
 # 辅助函数
 # ---------------------------------------------------------------------------
+# ANSI 颜色/控制序列（systemd 彩色输出会把 [  OK  ]、目标名等拆开，解析前先剥离）
+ANSI_RE = re.compile(r"\x1b\[[0-9;?]*[a-zA-Z]|\x1b\][^\x07]*\x07|\x1b[()][0-9A-B]")
+
+
+def strip_ansi(text):
+    """剥离 ANSI 颜色/控制序列，避免干扰文本匹配。"""
+    return ANSI_RE.sub("", text)
+
+
 def find_all(pattern, text, group=1):
     """返回所有匹配的捕获组。"""
     return pattern.findall(text)
@@ -103,6 +115,9 @@ def analyze(path, verbose=False):
     with open(path, "r", encoding="utf-8", errors="replace") as f:
         raw = f.read()
 
+    # systemd 彩色输出含 ANSI 码（会把 [  OK  ]、Reached target 等拆开），先剥离
+    raw = strip_ansi(raw)
+
     lines = raw.splitlines()
     total_lines = len(lines)
 
@@ -113,7 +128,8 @@ def analyze(path, verbose=False):
     kernel  = find_all(RE_KERNEL, raw)
     machine = find_all(RE_MACHINE, raw)
     systemd = find_all(RE_SYSTEMD, raw)
-    haos    = find_all(RE_HAOS_VER, raw)
+    haos       = find_all(RE_HAOS_VER, raw)
+    haos_banner = find_all(RE_HAOS_BANNER, raw)
     login   = find_all(RE_LOGIN, raw)
 
     # 服务状态
@@ -141,7 +157,7 @@ def analyze(path, verbose=False):
     for line in lines:
         low = line.lower()
         is_expected = any(re.search(p, line) for p in EXPECTED_PATTERNS)
-        if "failed" in low or "error" in low or "panic" in low or "oops" in low:
+        if re.search(r"\b(failed|error|panic|oops)", low):
             if is_expected:
                 continue
             err_lines.append(line.strip())
@@ -163,9 +179,9 @@ def analyze(path, verbose=False):
     else:
         final_status = "未捕获到完成标志（日志可能被截断）"
 
-    # 致命问题判定
-    fatal = [l for l in err_lines if any(k in l.lower() for k in (
-        "panic", "oops", "mount", "probe with driver", "segfault", "no space"))]
+    # 致命问题判定（词边界避免 ramoops 内含 'oops' 误伤）
+    re_fatal = re.compile(r"\b(?:panic|oops|segfault)\b|mount|probe with driver|no space")
+    fatal = [l for l in err_lines if re_fatal.search(l.lower())]
     nonfatal = [l for l in err_lines if l not in fatal]
 
     # ---------------- 输出 ----------------
@@ -182,7 +198,12 @@ def analyze(path, verbose=False):
     print(f"  Linux 内核 : {kernel[0] if kernel else '未检测到'}")
     print(f"  板型       : {machine[0] if machine else '未检测到'}")
     print(f"  systemd    : {systemd[0] if systemd else '未检测到'}")
-    print(f"  HAOS 版本  : {haos[0] if haos else '未检测到'}")
+    if haos:
+        print(f"  HAOS 版本  : {haos[0]}")
+    elif haos_banner:
+        print("  HAOS 版本  : 横幅存在（Welcome to Home Assistant），版本未随串口输出")
+    else:
+        print("  HAOS 版本  : 未检测到")
     print(f"  登录提示   : {login[0] if login else '未检测到'} (出现 login: 提示)")
     print(f"  最终状态   : {final_status}")
     print()

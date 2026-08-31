@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""serial_tool.py - AI 可调用的串口交互工具
+"""serial_tool.py - board-terminal 技能：AI 可调用的串口交互工具
 
 通过串口终端与开发板交互（执行命令、查看输出、诊断启动问题），
 专为 AI/脚本调用设计（纯单命令模式）：
@@ -9,6 +9,9 @@
   - 执行命令：发送命令并等待输出（直到提示符再次出现或超时）
   - 可选登录流程（用户名/密码，均可为空）
   - 收发内容自动保存到日志目录
+
+共享组件（日志/ANSI 清理/日志路径）见同目录 common.py；
+SSH 通道见同目录 ssh_tool.py。
 
 用法:
     # 1) 仅探测终端状态（AI 先确认设备/提示符）
@@ -41,11 +44,12 @@
 """
 
 import argparse
-import datetime
 import os
 import re
 import sys
 import time
+
+from common import SessionLogger, clear_ansi, make_log_path
 
 try:
     import serial
@@ -56,15 +60,6 @@ except ImportError:
 
 # 默认提示符集（--prompt 未指定时使用）
 DEFAULT_PROMPTS = ["# ", "$ ", "> ", "ha > ", "login: "]
-
-# 终端控制字符（用于清理回显中的颜色/光标控制）
-ANSI_RE = re.compile(r"\x1b\[[0-9;?]*[a-zA-Z]|\x1b\][^\x07]*\x07|\x1b[()][0-9A-B]")
-CTRL_RE = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]")
-
-
-def clear_ansi(data):
-    """清理 ANSI 转义和大部分控制字符。"""
-    return ANSI_RE.sub("", data)
 
 
 def detect_prompt(data, prompts):
@@ -222,54 +217,6 @@ def check_access(port):
     return True
 
 
-def make_log_path(log_dir, port, tag="serial"):
-    """生成带毫秒时间戳的日志路径，避免同秒多次运行互相覆盖。"""
-    os.makedirs(log_dir, exist_ok=True)
-    now = datetime.datetime.now()
-    ts = now.strftime("%Y%m%d-%H%M%S") + "-%03d" % (now.microsecond // 1000)
-    return os.path.join(log_dir, f"{tag}-{ts}.log")
-
-
-class SerialLogger:
-    """实时输出管理：串口数据边收边打印（flush），并实时追加到日志文件。
-
-    - rx()   : 串口原始数据，既打印（非 quiet）也写日志（\r 转义）
-    - log()  : 元数据行（PROBE/CMD/LOGIN 等），只写日志
-    - close(): 确保日志落盘
-    """
-
-    def __init__(self, log_path, quiet):
-        self.quiet = quiet
-        self.log_file = open(log_path, "a", encoding="utf-8")
-        self._write("=== session start %s ===" %
-                    datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S"))
-
-    def _write(self, line):
-        self.log_file.write(f"[{time.strftime('%H:%M:%S')}] {line}\n")
-        self.log_file.flush()
-
-    def log(self, tag, text):
-        """写入元数据行（仅日志，不打印）。"""
-        safe = str(text).replace("\r", "\\r")
-        for line in safe.split("\n"):
-            self._write(f"{tag} {line}")
-
-    def rx(self, text, tag="RX"):
-        """写入串口原始数据：实时打印 + 实时日志（\r 转义）。"""
-        safe = text.replace("\r", "\\r")
-        for line in safe.split("\n"):
-            self._write(f"{tag} {line}")
-        if not self.quiet:
-            sys.stdout.write(text)
-            sys.stdout.flush()
-
-    def close(self):
-        if self.log_file is not None:
-            self.log_file.flush()
-            self.log_file.close()
-            self.log_file = None
-
-
 def main():
     ap = argparse.ArgumentParser(
         description="AI 可调用的串口交互工具",
@@ -306,8 +253,8 @@ def main():
         sys.exit(1)
 
     # 串口成功打开后再建立实时日志（边收边写，异常也不丢）
-    log_path = make_log_path(args.log_dir, args.port)
-    logger = SerialLogger(log_path, args.quiet)
+    log_path = make_log_path(args.log_dir, args.port, tag="serial")
+    logger = SessionLogger(log_path, args.quiet)
 
     status = 1
     try:

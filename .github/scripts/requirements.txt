@@ -2,6 +2,8 @@
 # 安装: pip install -r .github/scripts/requirements.txt
 #
 # 目录结构:
-#   serial/serial_tool.py         串口交互调试工具
-#   bootlog/analyze_bootlog.py    启动日志分析工具
+#   board-terminal/serial_tool.py   串口交互调试工具
+#   board-terminal/ssh_tool.py      SSH 远程执行工具（依赖系统 sshpass，非 pip）
+#   board-terminal/common.py        串口/SSH 共享组件
+#   bootlog/analyze_bootlog.py      启动日志分析工具
 pyserial>=3.5

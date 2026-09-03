@@ -1,0 +1,28 @@
+config BR2_PACKAGE_SEEKWAVE_SKW6621S
+	bool "seekwave SWT6621S WiFi/BT driver (K11C, from source)"
+	depends on BR2_LINUX_KERNEL
+	help
+	  SEEKWAVE SWT6621S WiFi/BT driver for KICKPI K11C, built from source
+	  against the HAOS kernel (same method as the Rockchip SDK).
+
+	  The K11C SKW6621 module actually contains a SEEKWAVE vs6621s
+	  chip (SDIO vendor 1ffe:6621), NOT a Broadcom part - bcmdhd
+	  reads vendor 0xffff and fails against it.
+
+	  Builds skw_sdio_lite + swt6621s_wifi + skwbt from the bundled
+	  seekwave-skw6621s-1.1.0.tar.gz (SDK external/rkwifibt snapshot)
+	  so the module ABI matches the running kernel. CONFIG_SKW_BT=m is
+	  passed so skwbt.ko (SDIO BT, hci0) is built - the same one-line fix
+	  applied to the SDK's post-wifibt.sh. Installs the SWT6621S + BT NV
+	  firmware into /lib/firmware and a systemd service (seekwave-wifi)
+	  that loads WiFi + BT modules at boot.
+
+	  The wireless-wlan dts node is disabled via
+	  kernel-patches/0002 and CONFIG_BCMDHD is off so bcmdhd never
+	  probes the SEEKWAVE chip.
+
+if BR2_PACKAGE_SEEKWAVE_SKW6621S
+
+comment "WiFi + Bluetooth (skw_sdio_lite / swt6621s_wifi / skwbt)"
+
+endif # BR2_PACKAGE_SEEKWAVE_SKW6621S

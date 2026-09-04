@@ -63,6 +63,14 @@ BR2_PACKAGE_DHCP=y
 BR2_PACKAGE_DHCP_CLIENT=y
 BR2_PACKAGE_DROPBEAR=y
 BR2_PACKAGE_DROPBEAR_DISABLE_REVERSEDNS=y
+# Full OpenSSH toolset (K11C): provides /usr/libexec/sftp-server for
+# dropbear's SFTP subsystem plus ssh/scp/sftp/ssh-keygen/ssh-copy-id/
+# ssh-keyscan. sshd(22) is installed but NOT enabled (dropbear:22222 stays
+# the HAOS-managed entry). Only affects this board.
+BR2_PACKAGE_OPENSSH=y
+BR2_PACKAGE_OPENSSH_CLIENT=y
+BR2_PACKAGE_OPENSSH_SERVER=y
+BR2_PACKAGE_OPENSSH_KEY_UTILS=y
 # BR2_PACKAGE_IFUPDOWN_SCRIPTS is not set
 BR2_PACKAGE_IPROUTE2=y
 BR2_PACKAGE_IPTABLES_NFTABLES=y

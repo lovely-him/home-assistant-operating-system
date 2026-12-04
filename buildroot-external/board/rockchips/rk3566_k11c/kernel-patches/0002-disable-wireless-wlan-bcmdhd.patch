@@ -1,0 +1,23 @@
+--- a/arch/arm64/boot/dts/rockchip/rk3566-kickpi-wifibt.dtsi
++++ b/arch/arm64/boot/dts/rockchip/rk3566-kickpi-wifibt.dtsi
+@@ -21,12 +21,19 @@
+ 	wireless-wlan {
+ 		compatible = "wlan-platdata";
+ 		rockchip,grf = <&grf>;
++		/*
++		 * K11C SKW6621 module contains a SEEKWAVE SWT6621S chip
++		 * (SDIO 1ffe:6621), NOT Broadcom ap6255. Disable this
++		 * rkwifi/bcmdhd platform node: bcmdhd reads vendor 0xffff
++		 * and fails. seekwave-wifi package (skw_sdio_lite +
++		 * swt6621s_wifi) drives the chip via SDIO auto-probe.
++		 */
+ 		wifi_chip_type = "ap6255";
+ 		pinctrl-names = "default";
+ 		pinctrl-0 = <&wifi_host_wake_irq>;
+ 		WIFI,host_wake_irq = <&gpio0 RK_PC4 GPIO_ACTIVE_HIGH>;
+ 		// WIFI,poweren_gpio = <&gpio0 RK_PC0 GPIO_ACTIVE_HIGH>;
+-		status = "okay";
++		status = "disabled";
+ 	};
+ 
+ 	wireless-bluetooth {

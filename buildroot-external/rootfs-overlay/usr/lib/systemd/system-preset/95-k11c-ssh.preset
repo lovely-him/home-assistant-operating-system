@@ -1,0 +1,11 @@
+# K11C: OpenSSH 只用于提供 /usr/libexec/sftp-server（供 dropbear 的 SFTP
+# 子系统调用），host 层不需要 sshd —— HAOS 的标准 SSH 入口是 dropbear，
+# 监听 22222（见 dropbear.service.d/haos.conf）。
+#
+# 若不禁用，sshd 会尝试在 /etc/ssh 生成 host key，而 HAOS 只为 /etc/dropbear
+# 提供了可写 bind mount（etc-dropbear.mount），/etc/ssh 位于只读 rootfs 上，
+# 于是 ssh-keygen 失败、sshd 以 "no hostkeys available" 退出，导致 systemd
+# 进入 degraded 状态。
+#
+# 文件名前缀 95 保证在 90-systemd.preset 之后加载，覆盖内置默认策略。
+disable sshd.service

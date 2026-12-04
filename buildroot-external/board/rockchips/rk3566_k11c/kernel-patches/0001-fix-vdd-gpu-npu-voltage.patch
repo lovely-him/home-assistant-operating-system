@@ -1,0 +1,26 @@
+--- a/arch/arm64/boot/dts/rockchip/rk3566-kickpi-rk809.dtsi
++++ b/arch/arm64/boot/dts/rockchip/rk3566-kickpi-rk809.dtsi
+@@ -143,9 +143,8 @@
+
+ 			vdd_gpu: DCDC_REG2 {
+ 				regulator-always-on;
+-				regulator-boot-on;
+-				regulator-min-microvolt = <500000>;
+-				regulator-max-microvolt = <1350000>;
++				regulator-min-microvolt = <900000>;
++				regulator-max-microvolt = <900000>;
+ 				regulator-init-microvolt = <900000>;
+ 				regulator-ramp-delay = <6001>;
+ 				regulator-initial-mode = <0x2>;
+@@ -167,9 +166,8 @@
+
+ 			vdd_npu: DCDC_REG4 {
+ 				regulator-always-on;
+-				regulator-boot-on;
+-				regulator-min-microvolt = <500000>;
+-				regulator-max-microvolt = <1350000>;
++				regulator-min-microvolt = <900000>;
++				regulator-max-microvolt = <900000>;
+ 				regulator-init-microvolt = <900000>;
+ 				regulator-ramp-delay = <6001>;
+ 				regulator-initial-mode = <0x2>;

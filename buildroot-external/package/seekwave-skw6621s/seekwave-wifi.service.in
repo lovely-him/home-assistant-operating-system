@@ -1,0 +1,32 @@
+[Unit]
+Description=SEEKWAVE SWT6621S WiFi/BT driver (K11C)
+# SDIO/mmc must be up; finish before NetworkManager so wlan0 exists
+# when NetworkManager starts.
+After=systemd-modules-load.service
+Before=NetworkManager.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+# Modules are built from source with the HAOS kernel, so vermagic/ABI match
+# and no force flag is needed. Load order matters: skw_sdio_lite boots the
+# chip (WiFi + BT coprocessor) and downloads the firmware, then
+# swt6621s_wifi provides the netdev, then skwbt exposes hci0.
+ExecStart=/sbin/insmod /lib/modules/@KERNEL_VER@/skw_sdio_lite.ko
+ExecStart=/sbin/insmod /lib/modules/@KERNEL_VER@/swt6621s_wifi.ko
+# Wait for wlan0 to appear (chip boot + firmware download ~1-2s)
+ExecStart=/bin/sh -c 'for i in $(seq 1 50); do [ -e /sys/class/net/wlan0 ] && exit 0; sleep 0.2; done; exit 0'
+# --- Bluetooth: SEEKWAVE SWT6621S SDIO BT via skwbt.ko ---
+# bluetooth.ko provides the HCI core (kernel CONFIG_BT=m). skwbt.ko registers
+# the "btseekwave" platform driver which binds to the BT service that
+# skw_sdio_lite started on the SDIO LOOPCHECK channel, then registers hci0.
+# (mirrors the fixed SDK wifibt-init.sh order: skw_sdio_lite -> wifi -> skwbt)
+ExecStart=/sbin/modprobe bluetooth
+ExecStart=/sbin/insmod /lib/modules/@KERNEL_VER@/skwbt.ko
+# Wait for hci0, then bring it up (hdev open triggers the sv6160lite.nvbin
+# download). bluetoothd picks the controller up afterwards.
+ExecStart=/bin/sh -c 'for i in $(seq 1 50); do [ -e /sys/class/bluetooth/hci0 ] && exit 0; sleep 0.2; done; exit 0'
+ExecStart=/bin/sh -c '[ -x /usr/bin/hciconfig ] && hciconfig hci0 up || true'
+
+[Install]
+WantedBy=multi-user.target

@@ -41,6 +41,24 @@ endif
 HASSIO_CONTAINER_IMAGES_ARCH = supervisor dns audio observer core \
 	$(call qstrip,$(BR2_PACKAGE_HASSIO_EXTRA_IMAGES))
 
+# Whether to preload the full Home Assistant Core image into the data
+# partition. When enabled the first boot works without network access, but
+# the resulting image grows by several GB. Override on the command line to
+# build a lean image that pulls Core on first boot instead:
+#
+#   make O=output/rk3566_k11c rk3566_k11c HASSIO_CORE_FULL=n
+#
+# Note that changing this value does not retrigger the package build, so run
+# "make O=output/rk3566_k11c hassio-dirclean" before rebuilding.
+HASSIO_CORE_FULL ?= y
+
+ifeq ($(HASSIO_CORE_FULL),y)
+define HASSIO_CONFIGURE_CMDS
+	# Deploy full Core image so first boot doesn't need network to pull it
+	# Set .core to the actual version from .homeassistant.{machine} instead of "landingpage"
+	curl -s $(HASSIO_VERSION_URL)$(HASSIO_VERSION_CHANNEL)".json" | jq --arg machine "$(BR2_PACKAGE_HASSIO_MACHINE)" '.core = .homeassistant[$$machine]' > $(@D)/version.json
+endef
+else
 define HASSIO_CONFIGURE_CMDS
 	curl -fsSL -o $(@D)/version-source.json '$(HASSIO_VERSION_JSON_URL)'
 	# Deploy only landing page for "core" by setting version to "landingpage"
@@ -52,6 +70,7 @@ define HASSIO_CONFIGURE_CMDS
 		-f $(BR2_EXTERNAL_HAOS_PATH)/package/hassio/os-release.jq \
 		$(@D)/version.json > $(@D)/os-release.supervisor
 endef
+endif
 
 define HASSIO_BUILD_CMDS
 	$(Q)mkdir -p $(@D)/images

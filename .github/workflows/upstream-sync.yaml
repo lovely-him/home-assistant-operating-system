@@ -1,0 +1,321 @@
+# 上游同步 → 构建验证 → 发布
+#
+# 流程:
+#   1. sync    : 检查最近连续失败次数; 上游有新提交则 rebase 到临时分支 fork-sync-test
+#                (冲突则本次失败, 主分支保持不变)
+#   2. build   : 在临时分支上构建 core 与 std 两种变体
+#   3. publish : 构建成功后才 force-push 主分支、打 tag、创建 GitHub Release
+#
+# 失败保护:
+#   连续 3 次运行失败后，定时触发的运行会自动跳过（不消耗构建时间）。
+#   计数通过查询本 workflow 的历史运行结果得出，不依赖 Issue 或任何外部存储。
+#
+# 人工介入:
+#   - 手动触发一次: Actions → "Sync upstream and release" → Run workflow
+#                   （手动触发总是强制执行，并重置连续失败计数）
+#   - 强制重建(上游无更新也构建): 勾选 force_build
+#   - 上游冲突: sync 失败，主分支不变; 本地解决后 push 到 him/rk3566_k11c
+name: Sync upstream and release
+
+on:
+  schedule:
+    - cron: '0 3 * * *'        # 每天 UTC 03:00 = 北京时间 11:00
+  workflow_dispatch:
+    inputs:
+      force_build:
+        description: '即使上游无更新也强制构建'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  actions: write
+
+env:
+  TARGET: rk3566_k11c
+  SYNC_BRANCH: fork-sync-test
+  UPSTREAM_REPO: home-assistant/operating-system
+
+jobs:
+  # ────────────────────────── 1. 同步 ──────────────────────────
+  sync:
+    runs-on: ubuntu-22.04
+    outputs:
+      updated: ${{ steps.check.outputs.updated }}
+      version: ${{ steps.version.outputs.version }}
+    steps:
+      - name: Check pause guard
+        id: pause
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3  # v9.0.0
+        with:
+          script: |
+            // 手动触发时忽略连续失败保护（同时用于恢复）
+            if (context.eventName === 'workflow_dispatch') {
+              core.info('手动触发，跳过连续失败检查');
+              core.setOutput('paused', 'false');
+              return;
+            }
+
+            const res = await github.rest.actions.listWorkflowRuns({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              workflow_id: 'upstream-sync.yaml',
+              status: 'completed',
+              per_page: 20,
+            });
+
+            // 从最近一次往前数连续失败的次数（本次运行尚未完成，不在列表中）
+            let streak = 0;
+            for (const r of res.data.workflow_runs) {
+              if (r.conclusion === 'failure') streak++;
+              else break;
+            }
+
+            const paused = streak >= 3;
+            if (paused) {
+              core.warning(`最近已连续失败 ${streak} 次，暂停自动同步。手动触发可强制运行。`);
+            } else {
+              core.info(`最近连续失败次数: ${streak}（达到 3 次将暂停）`);
+            }
+            core.setOutput('paused', paused ? 'true' : 'false');
+
+      - name: Checkout personal branch
+        if: steps.pause.outputs.paused != 'true'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          ref: him/rk3566_k11c
+          fetch-depth: 0
+
+      - name: Fetch upstream main
+        if: steps.pause.outputs.paused != 'true'
+        run: |
+          git remote add upstream "https://github.com/${UPSTREAM_REPO}.git"
+          git fetch upstream main
+
+      - name: Sync fork main to upstream
+        if: steps.pause.outputs.paused != 'true'
+        run: |
+          # fork 的 main 是纯上游镜像(无本地提交)，普通 push 即为 fast-forward。
+          # 将来若 main 上出现本地提交，这里会被拒绝并跳过，绝不会强推覆盖。
+          if git push origin "upstream/main:refs/heads/main"; then
+            echo "fork main 已同步到 upstream/main ($(git rev-parse --short upstream/main))"
+          else
+            echo "::warning::fork main 无法 fast-forward 到 upstream/main，已跳过（本地可能有提交）"
+          fi
+
+      - name: Check if upstream advanced
+        id: check
+        if: steps.pause.outputs.paused != 'true'
+        run: |
+          AHEAD="$(git rev-list --count HEAD..upstream/main)"
+          echo "上游领先 $AHEAD 个提交"
+          if [ "$AHEAD" -eq 0 ] && [ "${{ inputs.force_build }}" != "true" ]; then
+            echo "upstream 无更新，跳过构建"
+            echo "updated=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "updated=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Rebase onto upstream
+        if: steps.check.outputs.updated == 'true'
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rebase upstream/main
+
+      - name: Read version from meta
+        id: version
+        if: steps.check.outputs.updated == 'true'
+        run: |
+          # shellcheck disable=SC1091
+          . buildroot-external/meta
+          if [ -z "${VERSION_SUFFIX}" ]; then
+            VER="${VERSION_MAJOR}.${VERSION_MINOR}"
+          else
+            VER="${VERSION_MAJOR}.${VERSION_MINOR}.${VERSION_SUFFIX}"
+          fi
+          echo "version=${VER}" >> "$GITHUB_OUTPUT"
+          echo "本次版本: ${VER}"
+
+      - name: Push temporary sync branch
+        if: steps.check.outputs.updated == 'true'
+        run: git push origin "HEAD:${SYNC_BRANCH}" --force
+
+  # ────────────────────────── 2. 构建 ──────────────────────────
+  build:
+    needs: sync
+    if: needs.sync.outputs.updated == 'true'
+    runs-on: ubuntu-22.04
+    strategy:
+      fail-fast: false
+      matrix:
+        variant: [core, std]
+    steps:
+      - name: Checkout sync branch
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          ref: ${{ env.SYNC_BRANCH }}
+          submodules: true
+          persist-credentials: false
+
+      - name: Build builder image
+        run: docker build -t hassos:local .
+
+      - name: Restore signing key
+        env:
+          HASSOS_CERT_PEM: ${{ secrets.HASSOS_CERT_PEM }}
+          HASSOS_KEY_PEM: ${{ secrets.HASSOS_KEY_PEM }}
+        run: |
+          # 使用固定的长期签名密钥（存放于仓库 Secrets），而非每次构建现场生成。
+          # 否则每次构建的 raucb 由不同密钥签名，板子上旧镜像 keyring 无法验证，
+          # 跨版本 OTA 必然失败。
+          if [ -z "${HASSOS_KEY_PEM}" ] || [ -z "${HASSOS_CERT_PEM}" ]; then
+            echo "::error::缺少 HASSOS_KEY_PEM / HASSOS_CERT_PEM Secret，无法签名"
+            exit 1
+          fi
+          printf '%s\n' "${HASSOS_CERT_PEM}" > cert.pem
+          printf '%s\n' "${HASSOS_KEY_PEM}"  > key.pem
+          chmod 600 cert.pem key.pem
+          echo "已恢复固定签名密钥:"
+          openssl x509 -in cert.pem -noout -subject -fingerprint -sha256
+
+      - name: Free space and prepare output
+        run: |
+          df -h
+          sudo rm -rf /usr/local/lib/android/sdk/ndk /opt/hostedtoolcache/CodeQL
+          sudo mkdir -p /mnt/cache/cc /mnt/output
+          sudo ln -sfn /mnt/output "${GITHUB_WORKSPACE}/output"
+          OWNER="$(stat -c '%U:%G' "${GITHUB_WORKSPACE}")"
+          sudo chown -R "${OWNER}" /mnt/cache /mnt/output
+          df -h
+
+      - name: Restore ccache
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9  # v6.1.0
+        with:
+          path: /mnt/cache/cc
+          key: haos-cc-${{ env.TARGET }}-${{ matrix.variant }}-${{ github.run_id }}
+          restore-keys: |
+            haos-cc-${{ env.TARGET }}-${{ matrix.variant }}-
+            haos-cc-${{ env.TARGET }}-
+            haos-cc-
+
+      - name: Build image
+        run: |
+          if [ "${{ matrix.variant }}" = "core" ]; then
+            CORE_FULL=y
+          else
+            CORE_FULL=n
+          fi
+          docker run --rm --privileged \
+            -e BUILDER_UID="$(id -u)" -e BUILDER_GID="$(id -g)" \
+            -v "${GITHUB_WORKSPACE}:/build" \
+            -v "/mnt/cache:/cache" \
+            -v "/mnt/output:/build/output" \
+            hassos:local \
+            bash -c "
+              set -e
+              # buildroot 对所有 Go 包硬编码 GOPROXY=direct，而 gopkg.in 存在间歇性
+              # 502，导致 go mod download 随机失败并拖垮整个构建。改用 Go 官方模块
+              # 代理绕过；仅在本次构建的容器内生效，不修改仓库中的子模块。
+              sed -i 's|GOPROXY=direct|GOPROXY=https://proxy.golang.org,direct|' \
+                buildroot/package/pkg-golang.mk
+              make ${TARGET}_defconfig
+              make HASSIO_CORE_FULL=${CORE_FULL}
+            "
+
+      - name: Save ccache
+        if: always() && matrix.variant == 'core'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9  # v6.1.0
+        with:
+          path: /mnt/cache/cc
+          key: haos-cc-${{ env.TARGET }}-${{ matrix.variant }}-${{ github.run_id }}
+
+      - name: Upload image
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: haos-${{ matrix.variant }}
+          path: output/images/haos_${{ env.TARGET }}-*.img.xz
+          if-no-files-found: error
+          retention-days: 7
+
+      - name: Upload RAUC bundle
+        if: matrix.variant == 'core'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: haos-raucb
+          path: output/images/haos_${{ env.TARGET }}-*.raucb
+          if-no-files-found: error
+          retention-days: 7
+
+  # ────────────────────────── 3. 发布 ──────────────────────────
+  publish:
+    needs: [sync, build]
+    if: needs.sync.outputs.updated == 'true' && success()
+    runs-on: ubuntu-22.04
+    steps:
+      - name: Checkout personal branch
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          ref: him/rk3566_k11c
+          fetch-depth: 0
+
+      - name: Download artifacts
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333  # v8.0.2
+        with:
+          pattern: haos-*
+          path: dist
+
+      - name: Configure git identity
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+      - name: Rename assets
+        run: |
+          V="${{ needs.sync.outputs.version }}"
+          mv "dist/haos-core/"*.img.xz  "dist/haos_${TARGET}-${V}-core.img.xz"
+          mv "dist/haos-std/"*.img.xz   "dist/haos_${TARGET}-${V}-std.img.xz"
+          mv "dist/haos-raucb/"*.raucb  "dist/haos_${TARGET}-${V}.raucb"
+          rm -rf dist/haos-core dist/haos-std dist/haos-raucb
+          ls -lh dist
+
+      - name: Add signing certificate to release assets
+        env:
+          HASSOS_CERT_PEM: ${{ secrets.HASSOS_CERT_PEM }}
+        run: |
+          # 一并发布签名证书：板端若运行的是用其它证书构建的旧镜像，
+          # 需要把本证书 bind mount 到 /etc/rauc/keyring.pem 才能完成一次
+          # 迁移性 OTA。证书是公开信息，不含私钥。
+          printf '%s\n' "${HASSOS_CERT_PEM}" > dist/haos-signing-cert.pem
+          openssl x509 -in dist/haos-signing-cert.pem -noout -subject -fingerprint -sha256
+
+      - name: Fast-forward main branch to verified branch
+        run: |
+          git fetch origin "${SYNC_BRANCH}"
+          git reset --hard "origin/${SYNC_BRANCH}"
+          git push origin "HEAD:him/rk3566_k11c" --force-with-lease
+
+      - name: Create tag and release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          V="${{ needs.sync.outputs.version }}"
+          if gh release view "${V}" >/dev/null 2>&1; then
+            echo "Release ${V} 已存在，跳过发布"
+            exit 0
+          fi
+          git tag -a "${V}" -m "HAOS ${V} for KICKPI K11C (RK3566)"
+          git push origin "${V}"
+
+          NOTES="自动构建发布（已通过构建验证后合并到主分支）。
+
+          产物：
+          - haos_${TARGET}-${V}-core.img.xz（预载 Core，首启免联网）
+          - haos_${TARGET}-${V}-std.img.xz（不含 Core，首启联网拉取）
+          - haos_${TARGET}-${V}.raucb（OTA 升级包）
+
+          烧录：xz -dc <img.xz> | sudo dd of=/dev/sdX bs=4M status=progress conv=fsync"
+
+          gh release create "${V}" dist/* \
+            --title "HAOS ${V} for KICKPI K11C (RK3566)" \
+            --notes "${NOTES}"

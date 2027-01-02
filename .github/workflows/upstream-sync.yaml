@@ -14,6 +14,7 @@
 #   - 手动触发一次: Actions → "Sync upstream and release" → Run workflow
 #                   （手动触发总是强制执行，并重置连续失败计数）
 #   - 强制重建(上游无更新也构建): 勾选 force_build
+#   - 只重发已有构建产物(不重编): 填 republish_run_id=<构建 run 的 id>
 #   - 上游冲突: sync 失败，主分支不变; 本地解决后 push 到 him/rk3566_k11c
 name: Sync upstream and release
 
@@ -26,6 +27,10 @@ on:
         description: '即使上游无更新也强制构建'
         type: boolean
         default: false
+      republish_run_id:
+        description: '只重发该 run 的已有构建产物（不构建）；留空则走正常同步/构建流程'
+        type: string
+        default: ''
 
 permissions:
   contents: write
@@ -39,6 +44,7 @@ env:
 jobs:
   # ────────────────────────── 1. 同步 ──────────────────────────
   sync:
+    if: github.event_name != 'workflow_dispatch' || inputs.republish_run_id == ''
     runs-on: ubuntu-22.04
     outputs:
       updated: ${{ steps.check.outputs.updated }}
@@ -303,27 +309,65 @@ jobs:
           git reset --hard "origin/${SYNC_BRANCH}"
           git push origin "HEAD:him/rk3566_k11c" --force-with-lease
 
-      - name: Create tag and release
+      - name: Create tag and release (idempotent)
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # 用 PAT: GITHUB_TOKEN 调 POST /releases 持续返回 HTTP 500（2027-01-01 实测）
+          GH_TOKEN: ${{ secrets.SYNC_TOKEN }}
+          V: ${{ needs.sync.outputs.version }}
+        run: bash .github/scripts/publish-release.sh
+
+  # ──────────────── 4. 重发（不重编，幂等） ────────────────
+  # 触发: Actions → Run workflow → republish_run_id=<构建 run 的 id>
+  # 用途: 构建成功但发布失败（或 Release 被删/不完整）时，直接用该 run 的
+  #       artifacts 重新发布——不重编；与 publish 共用幂等发布脚本（tag 存在
+  #       则复用，release 存在则更新标题/说明并覆盖上传资产）。
+  republish:
+    if: github.event_name == 'workflow_dispatch' && inputs.republish_run_id != ''
+    runs-on: ubuntu-22.04
+    steps:
+      - name: Checkout personal branch
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          ref: him/rk3566_k11c
+          fetch-depth: 0
+          token: ${{ secrets.SYNC_TOKEN }}
+
+      - name: Download artifacts from build run
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333  # v8.0.2
+        with:
+          pattern: haos-*
+          path: dist
+          repository: ${{ github.repository }}
+          run-id: ${{ inputs.republish_run_id }}
+          github-token: ${{ github.token }}
+
+      - name: Configure git identity
         run: |
-          V="${{ needs.sync.outputs.version }}"
-          if gh release view "${V}" >/dev/null 2>&1; then
-            echo "Release ${V} 已存在，跳过发布"
-            exit 0
-          fi
-          git tag -a "${V}" -m "HAOS ${V} for KICKPI K11C (RK3566)"
-          git push origin "${V}"
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-          NOTES="自动构建发布（已通过构建验证后合并到主分支）。
+      - name: Rename assets and detect version
+        run: |
+          CORE_FILE="$(ls dist/haos-core/*.img.xz)"
+          BASE="$(basename "${CORE_FILE}")"   # 构建产物原名 haos_<target>-<ver>.img.xz
+          V="${BASE#haos_${TARGET}-}"
+          V="${V%.img.xz}"
+          echo "从产物文件名解析到版本: ${V}"
+          echo "V=${V}" >> "$GITHUB_ENV"
+          mv "${CORE_FILE}" "dist/haos_${TARGET}-${V}-core.img.xz"
+          mv "dist/haos-std/"*.img.xz "dist/haos_${TARGET}-${V}-std.img.xz"
+          mv "dist/haos-raucb/"*.raucb "dist/haos_${TARGET}-${V}.raucb"
+          rm -rf dist/haos-core dist/haos-std dist/haos-raucb
+          ls -lh dist
 
-          产物：
-          - haos_${TARGET}-${V}-core.img.xz（预载 Core，首启免联网）
-          - haos_${TARGET}-${V}-std.img.xz（不含 Core，首启联网拉取）
-          - haos_${TARGET}-${V}.raucb（OTA 升级包）
+      - name: Add signing certificate to release assets
+        env:
+          HASSOS_CERT_PEM: ${{ secrets.HASSOS_CERT_PEM }}
+        run: |
+          printf '%s\n' "${HASSOS_CERT_PEM}" > dist/haos-signing-cert.pem
+          openssl x509 -in dist/haos-signing-cert.pem -noout -subject -fingerprint -sha256
 
-          烧录：xz -dc <img.xz> | sudo dd of=/dev/sdX bs=4M status=progress conv=fsync"
-
-          gh release create "${V}" dist/* \
-            --title "HAOS ${V} for KICKPI K11C (RK3566)" \
-            --notes "${NOTES}"
+      - name: Publish release (idempotent)
+        env:
+          GH_TOKEN: ${{ secrets.SYNC_TOKEN }}
+        run: bash .github/scripts/publish-release.sh

@@ -85,6 +85,8 @@ jobs:
         with:
           ref: him/rk3566_k11c
           fetch-depth: 0
+          # PAT（需 workflows 权限）：GITHUB_TOKEN 无法推送含 .github/workflows/* 改动的分支
+          token: ${{ secrets.SYNC_TOKEN }}
 
       - name: Fetch upstream main
         if: steps.pause.outputs.paused != 'true'
@@ -97,8 +99,12 @@ jobs:
         run: |
           # fork 的 main 是纯上游镜像(无本地提交)，普通 push 即为 fast-forward。
           # 将来若 main 上出现本地提交，这里会被拒绝并跳过，绝不会强推覆盖。
-          if git push origin "upstream/main:refs/heads/main"; then
+          set -o pipefail
+          if git push origin "upstream/main:refs/heads/main" 2>&1 | tee "$RUNNER_TEMP/sync-main-push.log"; then
             echo "fork main 已同步到 upstream/main ($(git rev-parse --short upstream/main))"
+          elif grep -q "remote rejected" "$RUNNER_TEMP/sync-main-push.log"; then
+            echo "::error::fork main 同步被 GitHub 拒绝（非 fast-forward 问题）。检查 SYNC_TOKEN 是否带 workflows 权限"
+            exit 1
           else
             echo "::warning::fork main 无法 fast-forward 到 upstream/main，已跳过（本地可能有提交）"
           fi
@@ -258,6 +264,8 @@ jobs:
         with:
           ref: him/rk3566_k11c
           fetch-depth: 0
+          # PAT（需 workflows 权限）：publish 的 force-push/tag 同样会涉及 workflow 文件
+          token: ${{ secrets.SYNC_TOKEN }}
 
       - name: Download artifacts
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333  # v8.0.2

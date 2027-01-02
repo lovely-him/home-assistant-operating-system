@@ -11,3 +11,6 @@ BOOT_ENV_SIZE=0x8000
 DISK_SIZE=3G
 SUPERVISOR_MACHINE=qemuarm-64
 SUPERVISOR_ARCH=aarch64
+# 上游 prune_unused_firmware 仅在 validated_kernels(6.18) 上验证过；
+# 本板使用 Rockchip 6.1.141 内核，按板关闭 rtw89 固件裁剪（rootfs-layer.sh 的 PRUNE_FIRMWARE 开关）
+PRUNE_FIRMWARE=false

@@ -54,9 +54,18 @@ HASSIO_CORE_FULL ?= y
 
 ifeq ($(HASSIO_CORE_FULL),y)
 define HASSIO_CONFIGURE_CMDS
+	curl -fsSL -o $(@D)/version-source.json '$(HASSIO_VERSION_JSON_URL)'
 	# Deploy full Core image so first boot doesn't need network to pull it
 	# Set .core to the actual version from .homeassistant.{machine} instead of "landingpage"
-	curl -s $(HASSIO_VERSION_URL)$(HASSIO_VERSION_CHANNEL)".json" | jq --arg machine "$(BR2_PACKAGE_HASSIO_MACHINE)" '.core = .homeassistant[$$machine]' > $(@D)/version.json
+	jq --arg machine '$(call qstrip,$(BR2_PACKAGE_HASSIO_MACHINE))' \
+		'.core = .homeassistant[$$machine]' \
+		$(@D)/version-source.json > $(@D)/version.json
+	# os-release fields read by post-build.sh and create-data-partition.sh
+	jq -e -r --arg arch '$(call qstrip,$(BR2_PACKAGE_HASSIO_ARCH))' \
+		--arg version_url '$(HASSIO_SUPERVISOR_VERSION_URL)' \
+		--arg os_update_repo '$(HASSIO_OS_UPDATE_REPO)' \
+		-f $(BR2_EXTERNAL_HAOS_PATH)/package/hassio/os-release.jq \
+		$(@D)/version.json > $(@D)/os-release.supervisor
 endef
 else
 define HASSIO_CONFIGURE_CMDS
